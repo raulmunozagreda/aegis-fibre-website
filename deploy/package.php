@@ -5,9 +5,10 @@
 // Search engines are told not to list the site. Only when it is really published, add --public
 //
 // dist/htdocs/    goes inside the host's htdocs folder
-// dist/table.sql  is imported in the host's phpMyAdmin
+// dist/tables.sql is imported in the host's phpMyAdmin
 //
-// The password is never included: config/config.php is written on the host.
+// The passwords are never included: the user puts config/config.php and config/panel.php on
+// the host.
 
 declare(strict_types=1);
 
@@ -63,12 +64,15 @@ if (!$isPublic) {
 }
 file_put_contents("$dist/htdocs/.htaccess", $htaccess);
 
-// The host creates the database and its user, so only the table is needed. The collation
+// The host creates the database and its user, so only the tables are needed. The collation
 // is one that both MySQL and MariaDB have.
-preg_match('/CREATE TABLE.*?\n\);/s', file_get_contents("$root/sql/schema.sql"), $found);
-$table = replaceOnce($found[0], 'aegis_web.', '');
-$table = replaceOnce($table, "\n);", "\n) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n");
-file_put_contents("$dist/table.sql", $table);
+preg_match_all('/CREATE TABLE.*?\n\);/s', file_get_contents("$root/sql/schema.sql"), $found);
+$tables = array_map(fn ($sql) => replaceOnce(
+    replaceOnce($sql, 'aegis_web.', ''),
+    "\n);",
+    "\n) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n"
+), $found[0]);
+file_put_contents("$dist/tables.sql", implode("\n", $tables));
 
 echo "dist/ is ready for $url\n";
 echo $isPublic ? '' : "TEST version: search engines are told not to list it.\n";

@@ -1,5 +1,6 @@
 # Passwords: never in git. The template is config/config.example.php
 config/config.php
+config/panel.php
 .claude/settings.local.json
 
 # User uploads and logs

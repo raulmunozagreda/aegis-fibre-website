@@ -11,6 +11,9 @@ const SERVICES = ['ducts', 'cabling', 'installs'];
 // What the form accepts as type of work: one of them, or a job that mixes several.
 const WORK_TYPES = [...SERVICES, 'several'];
 
+// What can happen to a message in the panel, in order.
+const STATUSES = ['new', 'contacted', 'closed'];
+
 // Makes a value safe to print in HTML: <script> becomes text.
 function e(string|int|null $value): string
 {
@@ -90,6 +93,46 @@ function companyData(): array
 function phoneHref(string $phone): string
 {
     return 'tel:' . preg_replace('/[^\d+]/', '', str_replace('(0)', '', $phone));
+}
+
+// Without encoding it, an address like 'a?bcc=b@example.com' would add a hidden recipient.
+function emailHref(string $email): string
+{
+    return 'mailto:' . str_replace('%40', '@', rawurlencode($email));
+}
+
+// Date of the database, which is in UTC, as a clock in London shows it.
+function londonTime(string $date): string
+{
+    return (new DateTimeImmutable($date, new DateTimeZone('UTC')))
+        ->setTimezone(new DateTimeZone('Europe/London'))->format('d/m/Y H:i');
+}
+
+// Address of a page with its parameters: pageUrl('panel_message', ['id' => 3]).
+function pageUrl(string $page, array $query, ?string $lang = null): string
+{
+    return url($page, $lang) . ($query === [] ? '' : '?' . http_build_query($query));
+}
+
+// Files with keys. The tests point APP_CONFIG to another config.php, so that neither it nor
+// the files next to it are ever the real ones.
+function configFile(string $name): string
+{
+    $config = getenv('APP_CONFIG') ?: dirname(__DIR__, 2) . '/config/config.php';
+    return $name === 'config.php' ? $config : dirname($config) . "/$name";
+}
+
+// Some hosts receive the HTTPS visit in another machine, which passes it on with a header.
+function isHttps(array $server): bool
+{
+    return !in_array($server['HTTPS'] ?? '', ['', 'off'], true)
+        || ($server['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
+
+// Type of work in the panel. The form calls the last one 'Several of these', after the others.
+function workName(string $service): string
+{
+    return t($service === 'several' ? 'panel.several' : "service.$service.title");
 }
 
 // Path of a CSS, JS or image file. The date makes browsers fetch it again when it changes.

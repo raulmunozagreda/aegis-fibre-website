@@ -11,8 +11,10 @@ ini_set('display_errors', PHP_SAPI === 'cli-server' ? '1' : '0');
 session_start([
     'cookie_httponly' => true, // JS cannot read the cookie
     'cookie_samesite' => 'Lax',
-    'cookie_secure' => !empty($_SERVER['HTTPS']),
+    'cookie_secure' => isHttps($_SERVER),
     'use_strict_mode' => true,
+    // PHP may delete sessions after 24 minutes, and the panel promises 30
+    'gc_maxlifetime' => Auth::IDLE_SECONDS,
 ]);
 
 $router = new Router(routes());

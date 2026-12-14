@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 abstract class Controller
 {
+    protected string $layout = 'layout';
+
     // $page is the route name. The layout needs it for the language switch.
     public function __construct(protected string $page)
     {
@@ -16,7 +18,7 @@ abstract class Controller
         $data['page'] = $this->page;
 
         $content = $this->render("pages/$view", $data);
-        echo $this->render('layout', $data + ['content' => $content]);
+        echo $this->render($this->layout, $data + ['content' => $content]);
     }
 
     // 303 makes the browser ask for the new page with GET, so reloading sends nothing again.
