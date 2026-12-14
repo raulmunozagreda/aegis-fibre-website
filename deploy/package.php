@@ -1,0 +1,74 @@
+<?php
+// Prepares dist/ with what has to be uploaded to the host:
+//   C:/xampp/php/php.exe deploy/package.php https://the-address-of-the-site
+//
+// Search engines are told not to list the site. Only when it is really published, add --public
+//
+// dist/htdocs/    goes inside the host's htdocs folder
+// dist/table.sql  is imported in the host's phpMyAdmin
+//
+// The password is never included: config/config.php is written on the host.
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+$dist = "$root/dist";
+$url = rtrim($argv[1] ?? '', '/');
+$isPublic = ($argv[2] ?? '') === '--public';
+
+if (!preg_match('#^https?://[a-z0-9.-]+(:\d+)?$#i', $url)) {
+    exit("Usage: php deploy/package.php https://the-address-of-the-site [--public]\n");
+}
+if (file_exists($dist)) {
+    exit("dist/ already exists. Delete it first, so no old files are left inside.\n");
+}
+
+$texts = file_get_contents("$root/app/lang/en.php") . file_get_contents("$root/app/lang/es.php");
+if ($isPublic && str_contains($texts, '[PENDING')) {
+    exit("There is still a [PENDING] in the texts: it cannot be published.\n");
+}
+
+function copyFolder(string $from, string $to): void
+{
+    mkdir($to, 0777, true);
+    foreach (array_diff(scandir($from), ['.', '..']) as $name) {
+        is_dir("$from/$name") ? copyFolder("$from/$name", "$to/$name") : copy("$from/$name", "$to/$name");
+    }
+}
+
+function replaceOnce(string $text, string $search, string $replace): string
+{
+    if (substr_count($text, $search) !== 1) {
+        exit("Expected exactly one: $search\n");
+    }
+    return str_replace($search, $replace, $text);
+}
+
+copyFolder("$root/public", "$dist/htdocs/public");
+copyFolder("$root/app", "$dist/htdocs/app");
+mkdir("$dist/htdocs/config");
+copy("$root/config/config.example.php", "$dist/htdocs/config/config.example.php");
+$company = file_get_contents("$root/config/company.php");
+file_put_contents("$dist/htdocs/config/company.php", replaceOnce($company, "'http://localhost:8000'", "'$url'"));
+
+// Second lock, in case the rules of the main .htaccess ever stop working
+foreach (['app', 'config'] as $folder) {
+    file_put_contents("$dist/htdocs/$folder/.htaccess", "Require all denied\n");
+}
+
+// Hidden unless asked otherwise, so a test version is never listed by mistake
+$htaccess = file_get_contents("$root/deploy/root.htaccess");
+if (!$isPublic) {
+    $htaccess .= "\n<IfModule mod_headers.c>\n    Header always set X-Robots-Tag \"noindex, nofollow\"\n</IfModule>\n";
+}
+file_put_contents("$dist/htdocs/.htaccess", $htaccess);
+
+// The host creates the database and its user, so only the table is needed. The collation
+// is one that both MySQL and MariaDB have.
+preg_match('/CREATE TABLE.*?\n\);/s', file_get_contents("$root/sql/schema.sql"), $found);
+$table = replaceOnce($found[0], 'aegis_web.', '');
+$table = replaceOnce($table, "\n);", "\n) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n");
+file_put_contents("$dist/table.sql", $table);
+
+echo "dist/ is ready for $url\n";
+echo $isPublic ? '' : "TEST version: search engines are told not to list it.\n";

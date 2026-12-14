@@ -208,3 +208,17 @@ longer under the pointer. Now the error waits until the mouse is released.
 **The marked section** was the one crossing the middle of the screen. On tall windows a short
 section never got there. Now it is the last one that has gone past a line near the top, and
 Contact when the page ends.
+
+## Uploading it to a host
+
+`deploy/package.php` makes `dist/`, with exactly what has to be uploaded. Free hosts show the
+whole uploaded folder to the browser, so a `.htaccess` sends every request into `public/`, and
+`app/` and `config/` have a second lock of their own. The password is never in the package.
+
+The package tells search engines not to list the site. Only `--public` removes that, and it refuses
+while any text still has a `[PENDING`.
+
+`.htaccess` files are settings for Apache, the server most hosts use. PHP's own server, the one
+used while developing, ignores them, so they were tested with a temporary Apache.
+
+On a free host the database has a single user with every permission, not our limited one.

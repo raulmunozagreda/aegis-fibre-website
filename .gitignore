@@ -6,3 +6,6 @@ config/config.php
 storage/
 *.log
 Thumbs.db
+
+# Made by deploy/package.php
+dist/

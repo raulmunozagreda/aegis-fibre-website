@@ -49,6 +49,7 @@ app/views/        PHP templates
 app/lang/         en.php and es.php: every visible text
 config/           company.php and config.example.php in git · config.php with keys, not in git
 sql/              schema.sql (from scratch) and numbered files with each later change
+deploy/           package.php makes dist/, the folder that is uploaded to the host
 tests/            *.test.php and *.test.mjs
 docs/specs/       one folder per feature
 ```

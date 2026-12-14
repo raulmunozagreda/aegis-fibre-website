@@ -31,7 +31,7 @@ Each feature with its tasks, and the decisions taken along the way.
 - The form is validated live with JS and again in PHP, which is the one that protects.
 - Stock photos with a free licence, never presented as the company's own work.
 - What the company does, in the user's words: reading plans, TRR, A55, re-routing, redesign,
-  cabling, splicing and installations (indoor cabling, socket and router), all with its own
+  cabling, blowing, splicing and installations (indoor cabling, socket and router), all with its own
   team. Nothing else is claimed.
 - **Two different surveys.** Field work: survey on site first, and the TRR later. Homes and
   businesses: survey and, if all is well, installation the same day; if not, only the survey.
@@ -40,7 +40,8 @@ Each feature with its tasks, and the decisions taken along the way.
   for example when the TRR finds a blockage and the rope cannot pass.
 - **Customers: fibre contractors that subcontract work.** Not households, and no quotes.
   Homes and businesses are only connected when a contractor asks.
-- "How we work" is one short paragraph, not a list of steps (asked by the user).
+- The contractors already know the trade: the services are short lists without explanations and
+  "How we work" is one sentence (asked by the user).
 - Messages that do not become a job are deleted after 12 months, as the privacy policy says.
   Nothing does it automatically yet: by hand in Workbench until the panel exists.
 - Civils: the company can arrange them through its contacts, so the site says "arranged", not

@@ -1,0 +1,22 @@
+# For Apache, the server of most hosts. PHP's own server, used while developing, ignores it.
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^\.ht">
+    Require all denied
+</FilesMatch>
+
+# What is a real file is served as it is. Everything else goes to the app.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # validation.js is loaded by form.js without a version, so the browser must always ask
+    <FilesMatch "\.js$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
