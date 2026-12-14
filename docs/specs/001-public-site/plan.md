@@ -15,7 +15,7 @@ browser → public/index.php → Router → Controller → Service → Model →
 | Page | English | Spanish |
 |---|---|---|
 | Home | `/` | `/es` |
-| Send request (POST) | `/quote` | `/es/presupuesto` |
+| Send the form (POST) | `/contact` | `/es/contacto` |
 | Confirmation | `/thank-you` | `/es/gracias` |
 | Privacy | `/privacy` | `/es/privacidad` |
 | Legal information | `/legal` | `/es/legal` |
@@ -34,30 +34,30 @@ errors, the home page is shown again with what was typed and the messages.
 | `app/lang/en.php`, `es.php` | every text | 10 |
 | `config/company.php` | phone, email, area and legal details, in one place | 1, 6, 8 |
 | `app/controllers/PageController.php` | home, confirmation and legal pages | 1, 2, 6 |
-| `app/controllers/QuoteController.php` | receives the form | 3, 4, 5 |
-| `app/services/QuoteValidator.php` | form rules, without a database | 4, 6 |
-| `app/models/QuoteRequest.php` | the `INSERT` | 3 |
+| `app/controllers/ContactController.php` | receives the form | 3, 4, 5 |
+| `app/services/ContactValidator.php` | form rules, without a database | 4, 6 |
+| `app/models/ContactRequest.php` | the `INSERT` | 3 |
 | `app/views/` | shared layout, home by sections, legal pages | 1, 2, 7, 8 |
 | `public/css/style.css` | styles | 1, 7 |
 | `public/js/menu.js`, `animations.js` | menu and dynamic parts | 7, 9 |
 | `public/js/validation.js` | form rules in JS, pure functions | 12 |
 | `public/js/form.js` | listens to the fields and paints the errors | 12 |
 | `tests/form-cases.json` | good and bad values, to test PHP and JS | 4, 12 |
-| `sql/schema.sql` | the table | 3 |
+| `sql/schema.sql` | the database from scratch | 3 |
 | `docs/brand/photo-credits.md` | author, link and licence | 11 |
 
-## Table `quote_requests`
+## Table `contact_requests`
 
 | Column | Type | Note |
 |---|---|---|
 | `id` | INT UNSIGNED, auto-increment | primary key |
-| `name` | VARCHAR(100) | |
+| `company` | VARCHAR(100) | |
+| `name` | VARCHAR(100) | person to talk to |
 | `phone` | VARCHAR(20) | text: it holds `+44` and leading zeros |
-| `email` | VARCHAR(255) NULL | |
-| `service` | ENUM('street','home','business') | |
-| `location` | VARCHAR(100) | town or postcode |
+| `email` | VARCHAR(255) | |
+| `service` | ENUM('ducts','cabling','installs','several') | |
 | `message` | TEXT NULL | 1000 characters at most, checked in PHP |
-| `language` | ENUM('en','es') | to know which language to call back in |
+| `language` | ENUM('en','es') | to know which language to reply in |
 | `status` | ENUM('new','contacted','closed') | starts as `new`; the panel will use it |
 | `privacy_accepted_at` | DATETIME | when they accepted |
 | `created_at` | DATETIME | now, by default |

@@ -1,15 +1,15 @@
 <?php
-// Rules of the quote form. public/js/validation.js repeats them for the live messages:
+// Rules of the contact form. public/js/validation.js repeats them for the live messages:
 // tests/form-cases.json is run against both, so they cannot drift apart.
 
 declare(strict_types=1);
 
-final class QuoteValidator
+final class ContactValidator
 {
-    public const FIELDS = ['name', 'phone', 'email', 'service', 'location', 'message', 'privacy'];
+    public const FIELDS = ['company', 'name', 'phone', 'email', 'service', 'message', 'privacy'];
 
-    private const MAX_LENGTH = ['name' => 100, 'phone' => 20, 'email' => 255, 'location' => 100, 'message' => 1000];
-    private const REQUIRED = ['name', 'phone', 'service', 'location', 'privacy'];
+    private const MAX_LENGTH = ['company' => 100, 'name' => 100, 'phone' => 20, 'email' => 255, 'message' => 1000];
+    private const REQUIRED = ['company', 'name', 'phone', 'email', 'service', 'privacy'];
 
     // Keeps only the known fields, as trimmed text. A field sent as a list becomes ''.
     public static function clean(array $post): array
@@ -38,6 +38,7 @@ final class QuoteValidator
         return $errors;
     }
 
+    // Patterns list the characters they accept. \s and the like mean different things in JS.
     public static function errorFor(string $field, string $value): ?string
     {
         if ($value === '') {
@@ -48,8 +49,8 @@ final class QuoteValidator
         }
         return match ($field) {
             'phone' => self::phoneError($value),
-            'email' => preg_match('/^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/Du', $value) ? null : 'email_invalid',
-            'service' => in_array($value, SERVICES, true) ? null : 'service_required',
+            'email' => preg_match('/^[!-?A-~]+@([A-Za-z0-9-]+\.)+[A-Za-z0-9-]{2,}$/D', $value) ? null : 'email_invalid',
+            'service' => in_array($value, WORK_TYPES, true) ? null : 'service_required',
             'privacy' => $value === '1' ? null : 'privacy_required',
             default => null,
         };

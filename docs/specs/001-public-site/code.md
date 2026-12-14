@@ -75,10 +75,10 @@ it keeps the gap and the text does not jump when the photo arrives.
 
 ## T5 · Home page
 
-**One list of services.** `SERVICES`, in `helpers.php`, draws the three blocks and the options
-of the form. In T6 it will also decide which values are accepted.
+**One list of services.** `SERVICES`, in `helpers.php`, draws the three blocks. `WORK_TYPES` adds
+"several" and is what the form shows and accepts.
 
-**The button of each service** leads to `/?service=business#quote`. The first part travels to
+**The button of each service** leads to `/?service=cabling#form`. The first part travels to
 PHP, which selects the option; the part after `#` never leaves the browser, which uses it to
 scroll. That is why it works without JS.
 
@@ -91,7 +91,7 @@ whole screen, but the content stays centred at 1200 px, with no extra `<div>`.
 
 ## T6 · The form reaches PHP
 
-`QuoteController::send()` checks four things, in this order:
+`ContactController::send()` checks four things, in this order:
 
 **1. The trap.** There is a "Website" field that people cannot see. Simple bots fill in
 everything, so if it has text, the request is thrown away. The bot is shown the thank-you page,
@@ -102,10 +102,10 @@ the form is on *another* site, so another page could send requests in your name.
 carries a secret value that is also kept in the session. The other page cannot read it, so its
 request is rejected.
 
-**3. The rules**, in `QuoteValidator`. It knows nothing about the database or HTML: text goes in
+**3. The rules**, in `ContactValidator`. It knows nothing about the database or HTML: text goes in
 and an error code such as `phone_short` comes out. The message for each code is in `app/lang/`.
 
-**4. Saving**, in `QuoteRequest`. The query carries `:name` instead of the value, and MySQL
+**4. Saving**, in `ContactRequest`. The query carries `:name` instead of the value, and MySQL
 receives the two separately. That is what stops SQL injection. If it fails, the visitor sees the
 phone number and the technical reason goes only to the log.
 
@@ -183,3 +183,28 @@ does: if the form asks for something new, or analytics are added, **this page ha
 
 **The only cookie** is the session one, which the CSRF token needs. It is strictly necessary, so
 the law does not ask for a cookie banner.
+
+## T12 · Changes after the first review
+
+**Changing a table that already exists.** `schema.sql` creates everything from scratch, so it is
+no use once the database exists. Each later change goes in a numbered file in `sql/`, which takes an existing
+database from one version to the next. This is called a migration.
+
+**The trap with `?:`.** `$message ?: null` looks like "if it is empty, null", but for PHP the
+text `"0"` also counts as empty. A message with just a 0 was lost. Now it compares with `''`.
+
+**The email rule** used `\s` (any space), which does not cover exactly the same characters in PHP
+and JS. Now it lists the ones it accepts, and the shared cases check the three that failed.
+
+**`/contact` with GET** leads back to the form. After an error that address stays in the bar, and
+opening it again used to give a 404.
+
+## T11 · Changes after the full review
+
+**The lost click.** A browser only sends a click if the mouse is pressed and released over the
+same element. Leaving a field showed its error, the form moved down, and the button was no
+longer under the pointer. Now the error waits until the mouse is released.
+
+**The marked section** was the one crossing the middle of the screen. On tall windows a short
+section never got there. Now it is the last one that has gone past a line near the top, and
+Contact when the page ends.

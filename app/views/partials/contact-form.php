@@ -1,18 +1,18 @@
 <?php
 // Receives $values (what was typed), $errors (field => error) and $notice (text key or null).
 $inputs = [
+    'company' => ['type' => 'text', 'autocomplete' => 'organization', 'required' => true],
     'name' => ['type' => 'text', 'autocomplete' => 'name', 'required' => true],
     'phone' => ['type' => 'tel', 'autocomplete' => 'tel', 'required' => true],
-    'email' => ['type' => 'email', 'autocomplete' => 'email', 'required' => false],
-    'location' => ['type' => 'text', 'autocomplete' => 'postal-code', 'required' => true],
+    'email' => ['type' => 'email', 'autocomplete' => 'email', 'required' => true],
 ];
 $messages = [];
-foreach (['name_required', 'name_long', 'phone_required', 'phone_long', 'phone_chars', 'phone_short', 'email_long', 'email_invalid', 'service_required', 'location_required', 'location_long', 'message_long', 'privacy_required'] as $code) {
+foreach (['company_required', 'company_long', 'name_required', 'name_long', 'phone_required', 'phone_long', 'phone_chars', 'phone_short', 'email_required', 'email_long', 'email_invalid', 'service_required', 'message_long', 'privacy_required'] as $code) {
     $messages[$code] = t("error.$code");
 }
 ?>
-<form class="quote-form" id="quote" method="post" action="<?= e(url('quote')) ?>#quote" data-messages="<?= e(json_encode($messages)) ?>">
-  <h3><?= e(t('nav.quote')) ?></h3>
+<form class="contact-form" id="form" method="post" action="<?= e(url('contact')) ?>#form" data-messages="<?= e(json_encode($messages)) ?>">
+  <h3><?= e(t('form.title')) ?></h3>
 <?php if ($notice !== null): ?>
   <p class="notice" role="alert"><?= e(t($notice)) ?><?php if ($notice === 'form.not_saved'): ?> <a href="<?= e(phoneHref(company('phone'))) ?>"><?= e(company('phone')) ?></a><?php endif ?></p>
 <?php endif ?>
@@ -23,17 +23,17 @@ foreach (['name_required', 'name_long', 'phone_required', 'phone_long', 'phone_c
     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
 
-<?php foreach (['name', 'phone', 'email', 'service', 'location', 'message', 'privacy'] as $field): ?>
-  <div class="field<?php if (in_array($field, ['location', 'message', 'privacy'], true)): ?> field--wide<?php endif ?><?php if ($field === 'privacy'): ?> field--check<?php endif ?><?php if (isset($errors[$field])): ?> is-wrong<?php endif ?>">
+<?php foreach (['company', 'name', 'phone', 'email', 'service', 'message', 'privacy'] as $field): ?>
+  <div class="field<?php if (in_array($field, ['service', 'message', 'privacy'], true)): ?> field--wide<?php endif ?><?php if ($field === 'privacy'): ?> field--check<?php endif ?><?php if (isset($errors[$field])): ?> is-wrong<?php endif ?>">
 <?php if ($field === 'privacy'): ?>
     <input id="privacy" name="privacy" type="checkbox" value="1" required aria-describedby="privacy-error" aria-invalid="<?= e(isset($errors[$field]) ? 'true' : 'false') ?>"<?php if ($values[$field] === '1'): ?> checked<?php endif ?>>
     <label for="privacy"><?= e(t('form.privacy')) ?> <a href="<?= e(url('privacy')) ?>" target="_blank"><?= e(t('privacy.title')) ?></a></label>
 <?php else: ?>
-    <label for="<?= e($field) ?>"><?= e(t("form.$field")) ?><?php if ($field === 'email' || $field === 'message'): ?> <span><?= e(t('form.optional')) ?></span><?php endif ?></label>
+    <label for="<?= e($field) ?>"><?= e(t("form.$field")) ?><?php if ($field === 'message'): ?> <span><?= e(t('form.optional')) ?></span><?php endif ?></label>
 <?php if ($field === 'service'): ?>
     <select id="service" name="service" required aria-describedby="service-error" aria-invalid="<?= e(isset($errors[$field]) ? 'true' : 'false') ?>">
       <option value=""><?= e(t('form.choose')) ?></option>
-<?php foreach (SERVICES as $name): ?>
+<?php foreach (WORK_TYPES as $name): ?>
       <option value="<?= e($name) ?>"<?php if ($name === $values['service']): ?> selected<?php endif ?>><?= e(t("service.$name.title")) ?></option>
 <?php endforeach ?>
     </select>

@@ -5,8 +5,11 @@ declare(strict_types=1);
 
 const LANGUAGES = ['en', 'es'];
 
-// In the order they are shown. Also the only values the form accepts.
-const SERVICES = ['home', 'business', 'street'];
+// The blocks of the home page, in order. Each one has its photo and its texts.
+const SERVICES = ['ducts', 'cabling', 'installs'];
+
+// What the form accepts as type of work: one of them, or a job that mixes several.
+const WORK_TYPES = [...SERVICES, 'several'];
 
 // Makes a value safe to print in HTML: <script> becomes text.
 function e(string|int|null $value): string
@@ -35,7 +38,7 @@ function t(string $key): string
     return texts()[$key] ?? throw new OutOfBoundsException("Missing text '$key' in " . lang() . '.php');
 }
 
-// Numbered texts: tList('service.home.item') returns item_1, item_2... as many as there are.
+// Numbered texts: tList('service.ducts.item') returns item_1, item_2... as many as there are.
 function tList(string $prefix): array
 {
     $list = [];

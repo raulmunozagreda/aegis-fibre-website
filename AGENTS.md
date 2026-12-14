@@ -1,7 +1,8 @@
 # AGENTS.md — FibraWeb
 
-Website of **Aegis Fibre Networks Ltd**, a UK-registered company that installs fibre
-optics: street rollout, homes and businesses. FibraWeb is only the folder name.
+Website of **Aegis Fibre Networks Ltd**, a UK-registered company that does fibre
+work for fibre contractors: TRR, A55, cabling, splicing and customer installations. It does not
+work for households or give quotes. FibraWeb is only the folder name.
 Logo: `docs/brand/original-logo.jpg`.
 
 Read [`docs/constitution.md`](docs/constitution.md) before touching code. If anything here
@@ -47,7 +48,7 @@ app/models/       ALL the SQL
 app/views/        PHP templates
 app/lang/         en.php and es.php: every visible text
 config/           company.php and config.example.php in git · config.php with keys, not in git
-sql/              schema.sql
+sql/              schema.sql (from scratch) and numbered files with each later change
 tests/            *.test.php and *.test.mjs
 docs/specs/       one folder per feature
 ```

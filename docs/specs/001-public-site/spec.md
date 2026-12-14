@@ -1,24 +1,26 @@
-# 001 · Public site and quote request
+# 001 · Public site and contact form
 
-**State:** approved by the user on 14/12/2026.
+**State:** approved by the user on 14/12/2026. Changed the same day with their answers: the
+customers are fibre contractors, there are no quotes, and the form is a contact form.
 
 ## Why
 
-So that anyone who needs a fibre installation finds the company, understands what it does
-and leaves their details to be called back. Every request is stored in the database.
+So that a fibre contractor looking for a team sees that the company does the work it needs and
+gets in touch. Every message is stored in the database. The company does not work for households.
 
 ## Requirements
 
 **R1 · Home page.** Explains what the company does and leads to the form.
-- [ ] At 375 px, the "Get a quote" button is visible without scrolling.
+- [ ] At 375 px, the "Contact us" button is visible without scrolling.
 - [ ] The phone number is a `tel:` link that starts the call on a mobile.
 
-**R2 · Services.** Three: street rollout, homes and businesses.
+**R2 · Services.** Three: plans, TRR and A55 · cabling and splicing · installations for the
+contractor's customers, in homes and businesses.
 - [ ] Each one explains what it includes and has a button that opens the form with that
       service already selected.
 
-**R3 · Form.** Name, phone, email (optional), service, town or postcode, and message
-(optional).
+**R3 · Form.** Company, name, phone, email, type of work and message (optional). The type of work
+is one of the three services, or several of them.
 - [ ] A valid submission creates one row in the database, with its date and status `new`.
 - [ ] A confirmation is shown afterwards, and reloading the page does not send it again.
 
@@ -26,7 +28,7 @@ and leaves their details to be called back. Every request is stored in the datab
 skipped.
 - [ ] Without a required field nothing is stored, and the error appears next to its field.
 - [ ] When there are errors, what the user had typed is still there.
-- [ ] A service that is not one of the three is rejected.
+- [ ] A type of work that is not on the list is rejected.
 - [ ] If the database fails, a normal message with the phone number is shown, with no
       technical details.
 
@@ -41,11 +43,11 @@ skipped.
 - [ ] The legal information has room for what a UK Ltd must show: legal name, registration
       number, place of registration and registered office.
 
-**R7 · Always-visible menu.** Fixed top bar with the logo, Services, How we work, Contact, the
-phone and the "Get a quote" button.
+**R7 · Always-visible menu.** Fixed top bar with the logo, Services, How we work, the language,
+the phone and the "Contact us" button, which leads to the contact section.
 - [ ] It stays visible while scrolling, on every page.
 - [ ] Clicking a link scrolls to its section, and the bar does not cover the heading.
-- [ ] At 375 px the links fold into a menu button; the phone and "Get a quote" stay visible.
+- [ ] At 375 px the links fold into a menu button; the phone and "Contact us" stay visible.
 - [ ] The mobile menu can also be opened and closed with the keyboard, and closes when a link
       is chosen.
 
@@ -85,17 +87,14 @@ are the company's own.
 
 ## Out of scope
 
+Quotes, and anything aimed at households.
+
 Detailing how the company works step by step: the user wants it only mentioned (14/12/2026).
 
 Login and panel (next spec), email notifications, online prices, blog and putting the site on
-a host. Until there is a panel, requests are read in Workbench.
+a host. Until there is a panel, messages are read in Workbench.
 
 ## Details pending from the user
 
-They do not hold up the build: they are shown as `[PENDING: ...]`.
-
-- Phone, email and working area
-- Registration number, place of registration and registered office
-- Main customer. Meanwhile the home page speaks to homes and businesses, and street rollout
-  is the third service
-- Own photos
+- Hosting provider, shown as `[PENDING: ...]` in the privacy policy
+- Own photos, to replace the stock ones

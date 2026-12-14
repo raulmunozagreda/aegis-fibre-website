@@ -25,18 +25,27 @@ if (!calm) {
 // 2. The menu marks the section being viewed --------------------------------
 
 const links = new Map()
-for (const link of document.querySelectorAll('.site-nav a[href*="#"]')) {
+for (const link of document.querySelectorAll('.site-header a[href*="#"]')) {
   const section = document.querySelector(link.hash)
   if (section) links.set(section, link)
 }
 
-// The margins leave a thin strip near the middle of the screen. The section that crosses it
-// is the current one, so there is never more than one.
-const viewing = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries) {
-    if (isIntersecting) links.get(target).setAttribute('aria-current', 'location')
-    else links.get(target).removeAttribute('aria-current')
-  }
-}, { rootMargin: '-45% 0px -54% 0px' })
+// The current section is the last one whose top has gone above a line near the top of the
+// window. The end of the page is a special case: on tall windows the last section never gets
+// that far up.
+function markCurrent() {
+  const line = Math.min(window.innerHeight * 0.3, 300)
+  const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+  const sections = [...links.keys()]
+  const current = atEnd ? sections.at(-1) : sections.findLast((section) => section.getBoundingClientRect().top <= line)
+  links.forEach((link, section) => {
+    if (section === current) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  })
+}
 
-links.forEach((_, section) => viewing.observe(section))
+if (links.size > 0) {
+  window.addEventListener('scroll', markCurrent, { passive: true })
+  window.addEventListener('resize', markCurrent)
+  markCurrent()
+}

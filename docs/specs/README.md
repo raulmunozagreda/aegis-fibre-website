@@ -18,7 +18,7 @@ form without a phone shows the error next to the field" can.
 
 | # | Spec | State |
 |---|---|---|
-| 001 | [Public site and quote request](001-public-site/spec.md) | approved |
+| 001 | [Public site and contact form](001-public-site/spec.md) | approved |
 | — | Private panel: login, see requests and change their status | pending |
 | — | Job sheets: installation, technician, photos and materials | idea |
 

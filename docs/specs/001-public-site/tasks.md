@@ -15,7 +15,7 @@ date.
       Done when: every photo in `public/img/` has its line in `photo-credits.md`.
 - [x] **T5 · Home page.** Hero, services, how we work and contact, with the form drawn.
       *(R1, R2, R8)*
-      Done when: at 375 px "Get a quote" is visible without scrolling, and each service opens
+      Done when: at 375 px "Contact us" is visible without scrolling, and each service opens
       the form with its own option selected.
 - [x] **T6 · Server validation and protection.** *(R4, R5, R6)*
       Done when: there is a test for every criterion of R4 and R5 that does not need MySQL.
@@ -30,7 +30,10 @@ date.
       Done when: its five criteria are met, also without JS and with reduced motion.
 - [x] **T10 · Privacy and legal information.** *(R6)*
       Done when: they exist in both languages and what is missing shows as `[PENDING]`.
-- [ ] **T11 · Review.** The `reviewer` goes through every R and the security.
+- [x] **T12 · Change of audience.** Services, texts, form and table for fibre contractors, and
+      the four bugs found by the first, partial review. *(R1, R2, R3, R7, R12)*
+      Done when: `tests/submit.php` passes.
+- [x] **T11 · Review.** The `reviewer` goes through every R and the security.
       Done when: `VERDICT: APPROVED`.
 
 | R | Tasks | | R | Tasks |

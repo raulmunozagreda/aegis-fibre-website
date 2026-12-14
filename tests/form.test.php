@@ -1,5 +1,5 @@
 <?php
-// The quote form: its rules, and the whole trip over HTTP. It starts its own server with a
+// The contact form: its rules, and the whole trip over HTTP. It starts its own server with a
 // database that does not exist, so it needs no MySQL and can never store anything.
 
 declare(strict_types=1);
@@ -7,7 +7,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 
 const TEST_URL = 'http://127.0.0.1:8099';
-const GOOD_FORM = ['name' => 'Test Person', 'phone' => '07700 900123', 'email' => 'test@example.com', 'service' => 'home', 'location' => 'SW1A 1AA', 'message' => '', 'privacy' => '1'];
+const GOOD_FORM = ['company' => 'Example Fibre Ltd', 'name' => 'Test Person', 'phone' => '07700 900123', 'email' => 'test@example.com', 'service' => 'ducts', 'message' => '', 'privacy' => '1'];
 
 function startTestServer(): void
 {
@@ -35,7 +35,7 @@ function startTestServer(): void
 }
 
 // Opens the form to get its cookie and token, and sends it. Returns [status, location, html].
-function submit(array $form, string $page = '/', string $action = '/quote', bool $withToken = true): array
+function submit(array $form, string $page = '/', string $action = '/contact', bool $withToken = true): array
 {
     startTestServer();
     $curl = curl_init();
@@ -53,17 +53,17 @@ function submit(array $form, string $page = '/', string $action = '/quote', bool
 return [
     'PHP accepts and rejects the shared cases' => function () {
         $cases = json_decode(file_get_contents(__DIR__ . '/form-cases.json'), true, flags: JSON_THROW_ON_ERROR);
-        same(QuoteValidator::FIELDS, array_keys($cases));
+        same(ContactValidator::FIELDS, array_keys($cases));
         foreach ($cases as $field => $list) {
             foreach ($list as $case) {
                 $value = str_repeat($case['value'], $case['repeat'] ?? 1);
-                $clean = QuoteValidator::clean([$field => $value])[$field];
-                same($case['error'], QuoteValidator::errorFor($field, $clean), "$field '{$case['value']}':");
+                $clean = ContactValidator::clean([$field => $value])[$field];
+                same($case['error'], ContactValidator::errorFor($field, $clean), "$field '{$case['value']}':");
             }
         }
     },
     'odd data does not break the cleaning' => function () {
-        $data = QuoteValidator::clean(['name' => ['a', 'b'], 'phone' => "\xff\xfe", 'extra' => 'x']);
+        $data = ContactValidator::clean(['name' => ['a', 'b'], 'phone' => "\xff\xfe", 'extra' => 'x']);
         same('', $data['name']);
         same(false, isset($data['extra']));
     },
@@ -74,8 +74,8 @@ return [
         same(1, preg_match('/id="name-error"[^>]*><\/p>/', $html));
     },
     'R4: what was typed is still there after an error' => function () {
-        [, , $html] = submit(['phone' => 'abc', 'service' => 'street', 'message' => 'Two floors'] + GOOD_FORM);
-        foreach (['value="Test Person"', 'value="abc"', 'value="street" selected', '>Two floors</textarea>', ' checked>'] as $piece) {
+        [, , $html] = submit(['phone' => 'abc', 'service' => 'several', 'message' => 'Two floors'] + GOOD_FORM);
+        foreach (['value="Test Person"', 'value="abc"', 'value="several" selected', 'value="Example Fibre Ltd"', '>Two floors</textarea>', ' checked>'] as $piece) {
             same(true, str_contains($html, $piece), "$piece:");
         }
     },
@@ -85,7 +85,7 @@ return [
     'R4: if the database fails, the phone is shown and no technical details' => function () {
         [$status, , $html] = submit(GOOD_FORM);
         same(503, $status);
-        same(true, str_contains($html, 'We could not receive your request') && str_contains($html, company('phone')));
+        same(true, str_contains($html, 'We could not receive your message') && str_contains($html, company('phone')));
         same(0, preg_match('/PDO|SQLSTATE|secret_|Exception|Warning|\.php/i', $html));
     },
     'R5: without a valid token it is rejected' => function () {
@@ -106,7 +106,7 @@ return [
         same(0, preg_match('/name="privacy"[^>]* checked/', file_get_contents(TEST_URL . '/')));
     },
     'R10: errors come in the language of the page' => function () {
-        [$status, , $html] = submit(['name' => ''] + GOOD_FORM, '/es', '/es/presupuesto');
+        [$status, , $html] = submit(['name' => ''] + GOOD_FORM, '/es', '/es/contacto');
         same(422, $status);
         same(true, str_contains($html, '>Escribe tu nombre.</p>') && str_contains($html, '<html lang="es">'));
     },
