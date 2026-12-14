@@ -11,7 +11,7 @@ Each feature with its tasks, and the decisions taken along the way.
 - [x] T1 · Login, with a limit of attempts
 - [x] T2 · List with filters, and each message
 - [x] T3 · Change the status and delete
-- [ ] T4 · Security review
+- [x] T4 · Security review
 
 **Spec 001 · public site and contact form** · [spec](docs/specs/001-public-site/spec.md) ·
 [plan](docs/specs/001-public-site/plan.md) · [tasks](docs/specs/001-public-site/tasks.md) ·
@@ -55,3 +55,4 @@ Each feature with its tasks, and the decisions taken along the way.
   The panel marks them and the user deletes them: one that became a job may have to be kept.
 - Civils: the company can arrange them through its contacts, so the site says "arranged", not
   that its own team does them.
+- Look: the curved bands of the shield on every photo, strong navy blocks and large headings. No line drawn over the home photo (user, 14/12).

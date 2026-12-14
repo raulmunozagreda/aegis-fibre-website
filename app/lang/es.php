@@ -15,7 +15,8 @@ return [
     'nav.switch_label' => 'View this page in English',
 
     'home.title' => 'Subcontrata de fibra óptica en Londres',
-    'home.heading' => 'Tu proyecto de fibra, de los planos al router',
+    'home.heading' => 'Tu proyecto de fibra,',
+    'home.heading_accent' => 'de los planos al router',
     'home.lead' => 'Trabajamos para contratistas de fibra en Londres y alrededores. Un solo equipo para TRR, A55, cableado, blowing, fusión e instalaciones.',
     'home.photo_alt' => 'Hilera de casas adosadas de ladrillo con cables de teléfono por encima',
     'home.services' => 'Qué hacemos',

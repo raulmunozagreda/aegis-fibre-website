@@ -6,7 +6,7 @@
       Done when: R2, R3 and R7 are met with real rows in the local database.
 - [x] **T3 · Status and delete.**
       Done when: R4 and R5 are met, and the 12-month mark shows on an old row.
-- [ ] **T4 · Review and upload.** Reviewer agent for security, then the test version online.
+- [x] **T4 · Review and upload.** Reviewer agent for security, then the test version online.
       Done when: the user logs in online and sees the test message.
 
 **From the user:** run `sql/003-panel.sql` in Workbench, create the password with the command

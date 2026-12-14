@@ -19,7 +19,7 @@ form without a phone shows the error next to the field" can.
 | # | Spec | State |
 |---|---|---|
 | 001 | [Public site and contact form](001-public-site/spec.md) | done |
-| 002 | [Private panel](002-private-panel/spec.md) | approved |
+| 002 | [Private panel](002-private-panel/spec.md) | done |
 | — | Job sheets: installation, technician, photos and materials | idea |
 
 Those without a number get one when they are written.

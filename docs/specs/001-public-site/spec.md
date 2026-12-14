@@ -56,7 +56,8 @@ working area and the form.
 - [ ] Phone and email can be clicked (`tel:` and `mailto:`).
 
 **R9 · Dynamic page with JS.** No libraries.
-- [ ] On the home page, a fibre line draws itself from the street to the house.
+- [ ] On the home page, the bands of the shield slide in from under the navy. (They replace the
+      fibre line drawn over the photo, which the user did not like, 14/12/2026.)
 - [ ] Sections appear smoothly as they are reached.
 - [ ] The menu marks the section being viewed.
 - [ ] With JS disabled, all the content can be read and the form can be sent.

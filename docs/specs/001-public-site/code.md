@@ -209,6 +209,23 @@ longer under the pointer. Now the error waits until the mouse is released.
 section never got there. Now it is the last one that has gone past a line near the top, and
 Contact when the page ends.
 
+## The design of the shield
+
+Asked by the user: more personality, closer to their logo.
+
+**One drawing for everything.** `partials/sweep.php` is an SVG with the curve and the three bands.
+`preserveAspectRatio="none"` lets it stretch to the size of each photo, so the same file is used
+on the home photo and on the three services, on a phone and on a large screen.
+
+**It is turned, not mirrored.** When the photo is on the left the curve must go on the other side.
+A mirror would make the bands lean the opposite way to the logo; `rotate(180deg)` keeps the slope.
+
+**The background colour** of the curve comes from a CSS variable, `--sweep`. Each service sets its
+own, and the SVG inside picks it up.
+
+`logo-light.svg` and `shield-dark.svg` are the same drawings as `logo.svg` and `shield.svg`, with
+the colours changed so that they can be seen on navy.
+
 ## Uploading it to a host
 
 `deploy/package.php` makes `dist/`, with exactly what has to be uploaded. Free hosts show the

@@ -15,7 +15,8 @@ return [
     'nav.switch_label' => 'Ver esta página en español',
 
     'home.title' => 'Fibre subcontractor in London',
-    'home.heading' => 'Your fibre project, from the plans to the router',
+    'home.heading' => 'Your fibre project,',
+    'home.heading_accent' => 'from the plans to the router',
     'home.lead' => 'We work for fibre contractors in London and around. One team for TRR, A55, cabling, blowing, splicing and customer installations.',
     'home.photo_alt' => 'Row of brick terraced houses with telephone lines overhead',
     'home.services' => 'What we do',
