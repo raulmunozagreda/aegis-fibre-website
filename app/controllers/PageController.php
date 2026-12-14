@@ -6,7 +6,19 @@ final class PageController extends Controller
 {
     public function home(): void
     {
-        $this->view('home', ['title' => t('home.title')]);
+        // Comes from the buttons of each service. Anything not on the list is ignored.
+        $service = $_GET['service'] ?? null;
+        $this->view('home', [
+            'title' => t('home.title'),
+            'values' => QuoteValidator::clean(['service' => in_array($service, SERVICES, true) ? $service : '']),
+            'errors' => [],
+            'notice' => null,
+        ]);
+    }
+
+    public function thanks(): void
+    {
+        $this->view('thanks', ['title' => t('thanks.title')]);
     }
 
     public function privacy(): void

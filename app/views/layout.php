@@ -15,6 +15,9 @@
   <!-- Runs before painting: without JS the menu links must stay visible -->
   <script>document.documentElement.classList.add('js')</script>
   <script src="<?= e(asset('js/menu.js')) ?>" defer></script>
+<?php if ($page === 'home'): ?>
+  <script src="<?= e(asset('js/form.js')) ?>" type="module"></script>
+<?php endif ?>
 </head>
 <body>
   <a class="skip-link" href="#main"><?= e(t('nav.skip')) ?></a>

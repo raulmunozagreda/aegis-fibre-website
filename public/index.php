@@ -8,6 +8,13 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 // Error details are for the developer. On a real host they only go to the log.
 ini_set('display_errors', PHP_SAPI === 'cli-server' ? '1' : '0');
 
+session_start([
+    'cookie_httponly' => true, // JS cannot read the cookie
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => !empty($_SERVER['HTTPS']),
+    'use_strict_mode' => true,
+]);
+
 $router = new Router(routes());
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
 $match = $router->match($_SERVER['REQUEST_METHOD'], $path);

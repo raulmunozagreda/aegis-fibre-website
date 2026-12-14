@@ -11,10 +11,10 @@ Each feature with its tasks, and the decisions taken along the way.
 - [x] T1 · Skeleton in English and Spanish
 - [x] T2 · Visual base and logo
 - [x] T3 · Fixed menu and footer
-- [ ] T4 · Photos, with their credits
-- [ ] T5 · Home page
-- [ ] T6 · Server validation and protection
-- [ ] T7 · Live validation with JS
+- [x] T4 · Photos, with their credits
+- [x] T5 · Home page
+- [x] T6 · Server validation and protection
+- [x] T7 · Live validation with JS
 - [ ] T8 · Store in MySQL
 - [ ] T9 · Dynamic parts
 - [ ] T10 · Privacy and legal information
@@ -29,3 +29,11 @@ Each feature with its tasks, and the decisions taken along the way.
 - Outside `htdocs`, with PHP's own server, so only `public/` is exposed.
 - The form is validated live with JS and again in PHP, which is the one that protects.
 - Stock photos with a free licence, never presented as the company's own work.
+- What the company does, in the user's words: reading plans, TRR, A55, re-routing, redesign,
+  cabling, splicing and router installation, all with its own team. Nothing else is claimed.
+- Trade terms, as the user explains them. **TRR** (Test, Rod and Rope): getting a rope through
+  the duct from one chamber to the next. **A55**: document made when civils are needed to go on,
+  for example when the TRR finds a blockage and the rope cannot pass.
+- "How we work" is one short paragraph, not a list of steps (asked by the user).
+- Civils: the company can arrange them through its contacts, so the site says "arranged", not
+  that its own team does them.

@@ -57,7 +57,6 @@ working area and the form.
 - [ ] On the home page, a fibre line draws itself from the street to the house.
 - [ ] Sections appear smoothly as they are reached.
 - [ ] The menu marks the section being viewed.
-- [ ] "How we work" shows the steps of an installation, and they can be clicked through.
 - [ ] With JS disabled, all the content can be read and the form can be sent.
 - [ ] With "reduce motion" on in the system, there are no animations.
 
@@ -86,6 +85,8 @@ are the company's own.
 
 ## Out of scope
 
+Detailing how the company works step by step: the user wants it only mentioned (14/12/2026).
+
 Login and panel (next spec), email notifications, online prices, blog and putting the site on
 a host. Until there is a panel, requests are read in Workbench.
 
@@ -97,5 +98,4 @@ They do not hold up the build: they are shown as `[PENDING: ...]`.
 - Registration number, place of registration and registered office
 - Main customer. Meanwhile the home page speaks to homes and businesses, and street rollout
   is the third service
-- Real steps of an installation. Meanwhile, generic ones marked as pending
 - Own photos

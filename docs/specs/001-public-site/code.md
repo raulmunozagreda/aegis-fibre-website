@@ -62,3 +62,74 @@ button.
 **Without JS.** A one-line script in the `<head>` adds the class `js` to the page. If JS does
 not run, the class is missing, and the CSS shows the links in a second row instead of hiding
 them behind a button that would do nothing.
+
+## T4 · Photos
+
+They are stored in `public/img/photos/` as WebP, which weighs much less than JPG. The main one
+exists in two sizes, and `srcset` lets the browser choose: a phone does not download the big
+one. `loading="lazy"` leaves the rest for when the visitor gets near them. The main photo does
+not have it on purpose, because it is seen straight away.
+
+`width` and `height` in the `<img>` do not fix its size: they tell the browser its shape, so
+it keeps the gap and the text does not jump when the photo arrives.
+
+## T5 · Home page
+
+**One list of services.** `SERVICES`, in `helpers.php`, draws the three blocks and the options
+of the form. In T6 it will also decide which values are accepted.
+
+**The button of each service** leads to `/?service=business#quote`. The first part travels to
+PHP, which selects the option; the part after `#` never leaves the browser, which uses it to
+scroll. That is why it works without JS.
+
+**The trap:** `?service=` can be changed by anyone in the address bar. `PageController` only
+accepts it if it is in the list, and the third `true` in `in_array` compares without converting
+types.
+
+**`max(var(--gutter), (100% - 1200px) / 2 + ...)`** in `.section`: the background fills the
+whole screen, but the content stays centred at 1200 px, with no extra `<div>`.
+
+## T6 · The form reaches PHP
+
+`QuoteController::send()` checks four things, in this order:
+
+**1. The trap.** There is a "Website" field that people cannot see. Simple bots fill in
+everything, so if it has text, the request is thrown away. The bot is shown the thank-you page,
+so it does not know it failed.
+
+**2. The CSRF token.** Your browser sends its cookies to our site even when
+the form is on *another* site, so another page could send requests in your name. Our form
+carries a secret value that is also kept in the session. The other page cannot read it, so its
+request is rejected.
+
+**3. The rules**, in `QuoteValidator`. It knows nothing about the database or HTML: text goes in
+and an error code such as `phone_short` comes out. The message for each code is in `app/lang/`.
+
+**4. Saving**, in `QuoteRequest`. The query carries `:name` instead of the value, and MySQL
+receives the two separately. That is what stops SQL injection. If it fails, the visitor sees the
+phone number and the technical reason goes only to the log.
+
+**Why it redirects at the end.** If PHP showed the thank-you page directly, reloading would send
+the form again. The 303 redirect makes the browser ask for a new page.
+
+**The trap with errors:** the form is drawn again with what was typed, so that text goes back to
+the page. Without `e()`, a name containing `<script>` would run.
+
+## T7 · Live messages
+
+**`validation.js`** has the rules and does not touch the page. **`form.js`** listens to the
+fields and paints. Keeping them apart is what allows testing the rules without a browser.
+
+**When each message appears.** `isShownWhileTyping()` decides. A letter in the phone is wrong
+from the first moment. "Too short" is not: everyone starts with a short number, so it waits until
+the user leaves the field. From then on it is checked on every key, and goes away when fixed.
+
+**The rules are written twice**, in PHP and JS, and that is dangerous: one could be changed and
+the other forgotten. `tests/form-cases.json` is a list of good and bad values that both must
+answer the same. If they drift apart, a test fails.
+
+**The trap:** in JS, `'😀'.length` is 2 and PHP counts 1. That is why it uses
+`[...value].length`.
+
+**For screen readers:** `aria-invalid` says the field is wrong, `aria-describedby` links it to
+its message and `aria-live` reads the message when it appears.

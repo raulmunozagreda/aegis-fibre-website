@@ -27,7 +27,7 @@
     </span>
 <?php endif ?>
 
-    <a class="button site-header__quote" href="<?= e(url('home')) ?>#contact">
+    <a class="button site-header__quote" href="<?= e(url('home')) ?>#quote">
       <span class="only-narrow"><?= e(t('nav.quote_short')) ?></span>
       <span class="only-wide"><?= e(t('nav.quote')) ?></span>
     </a>

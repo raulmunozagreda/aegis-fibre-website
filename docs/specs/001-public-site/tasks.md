@@ -11,23 +11,23 @@ date.
 - [x] **T3 · Fixed menu and footer.** *(R7, R6, R10)*
       Done when: the four criteria of R7 are met and the switch leads to the same page in the
       other language.
-- [ ] **T4 · Photos.** Find them, download them and note their licences. *(R11)*
+- [x] **T4 · Photos.** Find them, download them and note their licences. *(R11)*
       Done when: every photo in `public/img/` has its line in `photo-credits.md`.
-- [ ] **T5 · Home page.** Hero, services, how we work and contact, with the form drawn.
+- [x] **T5 · Home page.** Hero, services, how we work and contact, with the form drawn.
       *(R1, R2, R8)*
       Done when: at 375 px "Get a quote" is visible without scrolling, and each service opens
       the form with its own option selected.
-- [ ] **T6 · Server validation and protection.** *(R4, R5, R6)*
+- [x] **T6 · Server validation and protection.** *(R4, R5, R6)*
       Done when: there is a test for every criterion of R4 and R5 that does not need MySQL.
-- [ ] **T7 · Live validation with JS.** *(R12)*
+- [x] **T7 · Live validation with JS.** *(R12)*
       Done when: its seven criteria are met, and PHP and JS pass the same cases.
 - [ ] **T8 · Store in MySQL.** The user creates the database in Workbench with the script and
       puts their password in `config/config.php`. *(R3, R4)*
       Done when: `tests/submit.php` finds the request in the table, and with MySQL badly
       configured the normal message is shown.
-- [ ] **T9 · Dynamic parts.** Fibre line, sections appearing, menu marking the section, and
-      steps. *(R9)*
-      Done when: its six criteria are met, also without JS and with reduced motion.
+- [ ] **T9 · Dynamic parts.** Fibre line, sections appearing, and menu marking the
+      section. *(R9)*
+      Done when: its five criteria are met, also without JS and with reduced motion.
 - [ ] **T10 · Privacy and legal information.** *(R6)*
       Done when: they exist in both languages and what is missing shows as `[PENDING]`.
 - [ ] **T11 · Review.** The `reviewer` goes through every R and the security.

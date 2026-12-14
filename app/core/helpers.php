@@ -5,6 +5,9 @@ declare(strict_types=1);
 
 const LANGUAGES = ['en', 'es'];
 
+// In the order they are shown. Also the only values the form accepts.
+const SERVICES = ['home', 'business', 'street'];
+
 // Makes a value safe to print in HTML: <script> becomes text.
 function e(string|int|null $value): string
 {
@@ -29,10 +32,25 @@ function otherLang(): string
 // Text in the current language. A missing key is a bug, so it fails loudly.
 function t(string $key): string
 {
+    return texts()[$key] ?? throw new OutOfBoundsException("Missing text '$key' in " . lang() . '.php');
+}
+
+// Numbered texts: tList('service.home.item') returns item_1, item_2... as many as there are.
+function tList(string $prefix): array
+{
+    $list = [];
+    for ($n = 1; isset(texts()["{$prefix}_$n"]); $n++) {
+        $list[] = texts()["{$prefix}_$n"];
+    }
+    return $list;
+}
+
+// Every text in the current language.
+function texts(): array
+{
     static $texts = [];
     $lang = lang();
-    $texts[$lang] ??= require dirname(__DIR__) . "/lang/$lang.php";
-    return $texts[$lang][$key] ?? throw new OutOfBoundsException("Missing text '$key' in $lang.php");
+    return $texts[$lang] ??= require dirname(__DIR__) . "/lang/$lang.php";
 }
 
 function routes(): array
@@ -76,4 +94,22 @@ function asset(string $path): string
 {
     $file = dirname(__DIR__, 2) . "/public/$path";
     return "/$path?v=" . filemtime($file);
+}
+
+// Secret of this visit. Another site can make a visitor's browser send our form, but it
+// cannot read this value, so its request is rejected.
+function csrfToken(): string
+{
+    return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+}
+
+function csrfField(): string
+{
+    return '<input type="hidden" name="csrf" value="' . e(csrfToken()) . '">';
+}
+
+function csrfIsValid(mixed $sent): bool
+{
+    // hash_equals takes the same time whether the value is close or not, so it gives no clues
+    return is_string($sent) && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $sent);
 }
