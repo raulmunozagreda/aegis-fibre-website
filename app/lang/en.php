@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'meta.description' => 'Fibre optic installation for homes, businesses and street rollout.',
+    'meta.description' => 'Full fibre installation for homes, businesses and street rollout. Ask for a quote.',
 
     'nav.label' => 'Main menu',
     'nav.skip' => 'Skip to content',
@@ -16,11 +16,80 @@ return [
     'nav.switch' => 'Español',
     'nav.switch_label' => 'Ver esta página en español',
 
-    'home.title' => 'Fibre optic installation',
-    'home.heading' => 'Fibre, installed from the street to your door',
-    'home.services' => 'Services',
+    'home.title' => 'Full fibre installation',
+    'home.heading' => 'Full fibre, from the street to your door',
+    'home.lead' => 'We install the fibre that keeps homes, businesses and whole streets connected. One team, from reading the plans to connecting the router.',
+    'home.photo_alt' => 'Row of brick terraced houses with telephone lines overhead',
+    'home.services' => 'What we install',
     'home.how' => 'How we work',
     'home.contact' => 'Contact',
+
+    'service.home.title' => 'Homes',
+    'service.home.text' => 'Video calls, films and homework at the same time. We bring the fibre indoors and leave it where you need it.',
+    'service.home.item_1' => 'Fibre cable from the street to your home',
+    'service.home.item_2' => 'Neat indoor cabling and a fitted socket',
+    'service.home.item_3' => 'Router installed and connected',
+    'service.home.button' => 'Quote for my home',
+    'service.home.photo_alt' => 'Brick houses on a residential street',
+
+    'service.business.title' => 'Businesses',
+    'service.business.text' => 'Card payments, calls and files depend on your connection. We install fibre that is ready for a full working day.',
+    'service.business.item_1' => 'Fibre to offices, shops and warehouses',
+    'service.business.item_2' => 'Cabling between rooms, floors and buildings',
+    'service.business.item_3' => 'Router installed and connected',
+    'service.business.button' => 'Quote for my business',
+    'service.business.photo_alt' => 'Yellow fibre cables plugged into a panel',
+
+    'service.street.title' => 'Street rollout',
+    'service.street.text' => 'Everything it takes to bring full fibre to a whole area, from the plans to the last splice.',
+    'service.street.item_1' => 'Plans read and route checked on site',
+    'service.street.item_2' => 'TRR (Test, Rod and Rope) from chamber to chamber',
+    'service.street.item_3' => 'A55 documents when a blockage needs civils',
+    'service.street.item_4' => 'Re-routing and redesign when the way is blocked',
+    'service.street.item_5' => 'Cabling',
+    'service.street.item_6' => 'Splicing',
+    'service.street.item_7' => 'Civils arranged when they are needed',
+    'service.street.button' => 'Quote for a rollout',
+    'service.street.photo_alt' => 'Person in a helmet working on the cables of a pole',
+
+    'how.text' => 'We do the whole job with our own team. We read the plans, find the best route, run and splice the fibre, and connect the router. You only deal with us.',
+
+    'contact.text' => 'Tell us about your home, your business or your project. Call us or send the form and we will call you back.',
+    'contact.phone' => 'Phone',
+    'contact.email' => 'Email',
+    'contact.area' => 'Where we work',
+    'contact.area_text' => 'London and the surrounding area. Further away for long-term projects.',
+
+    'form.name' => 'Name',
+    'form.phone' => 'Phone',
+    'form.email' => 'Email',
+    'form.optional' => '(optional)',
+    'form.service' => 'What do you need?',
+    'form.choose' => 'Choose a service',
+    'form.location' => 'Town or postcode',
+    'form.message' => 'Tell us about the job',
+    'form.privacy' => 'I have read and accept the',
+    'form.send' => 'Send request',
+    'form.expired' => 'The form was open for too long. Your details are still here: send it again.',
+    'form.has_errors' => 'There is something to fix before we can receive your request.',
+    'form.not_saved' => 'We could not receive your request. Please try again in a while or call us:',
+
+    'thanks.title' => 'We have your request',
+    'thanks.text' => 'Thank you. We will call you back to talk about the job.',
+
+    'error.name_required' => 'Enter your name.',
+    'error.name_long' => 'Use 100 characters or fewer.',
+    'error.phone_required' => 'Enter a phone number so we can call you.',
+    'error.phone_long' => 'That number is too long. Use 20 characters or fewer.',
+    'error.phone_chars' => 'Use only numbers and spaces, with a + at the start if you need it.',
+    'error.phone_short' => 'That number is too short. Enter it in full, with the area code.',
+    'error.email_long' => 'Use 255 characters or fewer.',
+    'error.email_invalid' => 'Enter the full email, like name@example.com.',
+    'error.service_required' => 'Choose one of the services.',
+    'error.location_required' => 'Enter your town or postcode.',
+    'error.location_long' => 'Use 100 characters or fewer.',
+    'error.message_long' => 'The message is too long. Use 1000 characters or fewer.',
+    'error.privacy_required' => 'Tick the box so we can use your details to call you.',
 
     'privacy.title' => 'Privacy policy',
     'legal.title' => 'Legal information',
@@ -31,4 +100,5 @@ return [
     'not_found.back' => 'Go to the home page',
 
     'footer.label' => 'Legal',
+    'footer.photos' => 'Photographs are for illustration.',
 ];

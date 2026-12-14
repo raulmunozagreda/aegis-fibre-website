@@ -4,9 +4,8 @@
 
 return [
     'name' => 'Aegis Fibre Networks Ltd',
-    'phone' => null,
-    'email' => null,
-    'area' => null,
+    'phone' => '+44 7570 010433',
+    'email' => 'raulmunoz@aegis-network.co.uk',
     'registration_number' => null,
     'registration_place' => null,
     'registered_office' => null,

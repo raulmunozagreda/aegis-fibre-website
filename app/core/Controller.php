@@ -19,6 +19,12 @@ abstract class Controller
         echo $this->render('layout', $data + ['content' => $content]);
     }
 
+    // 303 makes the browser ask for the new page with GET, so reloading sends nothing again.
+    protected function redirect(string $path): void
+    {
+        header("Location: $path", true, 303);
+    }
+
     private function render(string $view, array $data): string
     {
         extract($data, EXTR_SKIP);

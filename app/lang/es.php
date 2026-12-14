@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'meta.description' => 'Instalación de fibra óptica en casas, negocios y despliegue en calle.',
+    'meta.description' => 'Instalación de fibra óptica en casas, negocios y despliegue en calle. Pide presupuesto.',
 
     'nav.label' => 'Menú principal',
     'nav.skip' => 'Saltar al contenido',
@@ -17,10 +17,79 @@ return [
     'nav.switch_label' => 'View this page in English',
 
     'home.title' => 'Instalación de fibra óptica',
-    'home.heading' => 'Fibra instalada desde la calle hasta tu puerta',
-    'home.services' => 'Servicios',
+    'home.heading' => 'Fibra óptica, de la calle a tu puerta',
+    'home.lead' => 'Instalamos la fibra que conecta casas, negocios y calles enteras. Un solo equipo, desde leer los planos hasta conectar el router.',
+    'home.photo_alt' => 'Hilera de casas adosadas de ladrillo con cables de teléfono por encima',
+    'home.services' => 'Qué instalamos',
     'home.how' => 'Cómo trabajamos',
     'home.contact' => 'Contacto',
+
+    'service.home.title' => 'Casas',
+    'service.home.text' => 'Videollamadas, películas y deberes a la vez. Metemos la fibra en casa y la dejamos donde la necesitas.',
+    'service.home.item_1' => 'Cable de fibra desde la calle hasta tu casa',
+    'service.home.item_2' => 'Cableado interior limpio y roseta instalada',
+    'service.home.item_3' => 'Router instalado y conectado',
+    'service.home.button' => 'Presupuesto para mi casa',
+    'service.home.photo_alt' => 'Casas de ladrillo en una calle residencial',
+
+    'service.business.title' => 'Negocios',
+    'service.business.text' => 'Los cobros, las llamadas y los archivos dependen de tu conexión. Instalamos fibra lista para una jornada completa.',
+    'service.business.item_1' => 'Fibra en oficinas, tiendas y naves',
+    'service.business.item_2' => 'Cableado entre salas, plantas y edificios',
+    'service.business.item_3' => 'Router instalado y conectado',
+    'service.business.button' => 'Presupuesto para mi negocio',
+    'service.business.photo_alt' => 'Cables de fibra amarillos conectados a un panel',
+
+    'service.street.title' => 'Despliegue en calle',
+    'service.street.text' => 'Todo lo necesario para llevar la fibra a una zona entera, desde los planos hasta la última fusión.',
+    'service.street.item_1' => 'Lectura de planos y revisión del recorrido',
+    'service.street.item_2' => 'TRR (Test, Rod and Rope) de arqueta a arqueta',
+    'service.street.item_3' => 'Documento A55 cuando un bloqueo exige obra civil',
+    'service.street.item_4' => 'Cambio de ruta y rediseño si el paso está bloqueado',
+    'service.street.item_5' => 'Cableado',
+    'service.street.item_6' => 'Fusión de fibra',
+    'service.street.item_7' => 'Gestión de la obra civil si hace falta',
+    'service.street.button' => 'Presupuesto para un despliegue',
+    'service.street.photo_alt' => 'Persona con casco trabajando en los cables de un poste',
+
+    'how.text' => 'Hacemos todo el trabajo con nuestro propio equipo. Leemos los planos, buscamos la mejor ruta, pasamos y fusionamos la fibra, y conectamos el router. Solo tratas con nosotros.',
+
+    'contact.text' => 'Cuéntanos cómo es tu casa, tu negocio o tu proyecto. Llámanos o envía el formulario y te devolvemos la llamada.',
+    'contact.phone' => 'Teléfono',
+    'contact.email' => 'Email',
+    'contact.area' => 'Dónde trabajamos',
+    'contact.area_text' => 'Londres y alrededores. Más lejos si el proyecto es de larga duración.',
+
+    'form.name' => 'Nombre',
+    'form.phone' => 'Teléfono',
+    'form.email' => 'Email',
+    'form.optional' => '(opcional)',
+    'form.service' => '¿Qué necesitas?',
+    'form.choose' => 'Elige un servicio',
+    'form.location' => 'Localidad o código postal',
+    'form.message' => 'Cuéntanos el trabajo',
+    'form.privacy' => 'He leído y acepto la',
+    'form.send' => 'Enviar solicitud',
+    'form.expired' => 'El formulario ha estado abierto demasiado tiempo. Tus datos siguen aquí: envíalo otra vez.',
+    'form.has_errors' => 'Hay algo que corregir antes de que podamos recibir tu solicitud.',
+    'form.not_saved' => 'No hemos podido recibir tu solicitud. Prueba dentro de un rato o llámanos:',
+
+    'thanks.title' => 'Ya tenemos tu solicitud',
+    'thanks.text' => 'Gracias. Te llamaremos para hablar del trabajo.',
+
+    'error.name_required' => 'Escribe tu nombre.',
+    'error.name_long' => 'Usa 100 caracteres como máximo.',
+    'error.phone_required' => 'Escribe un teléfono para que podamos llamarte.',
+    'error.phone_long' => 'Ese número es demasiado largo. Usa 20 caracteres como máximo.',
+    'error.phone_chars' => 'Usa solo números y espacios, con un + al principio si hace falta.',
+    'error.phone_short' => 'Ese número es demasiado corto. Escríbelo completo, con el prefijo.',
+    'error.email_long' => 'Usa 255 caracteres como máximo.',
+    'error.email_invalid' => 'Escribe el email completo, como nombre@ejemplo.com.',
+    'error.service_required' => 'Elige uno de los servicios.',
+    'error.location_required' => 'Escribe tu localidad o código postal.',
+    'error.location_long' => 'Usa 100 caracteres como máximo.',
+    'error.message_long' => 'El mensaje es demasiado largo. Usa 1000 caracteres como máximo.',
+    'error.privacy_required' => 'Marca la casilla para que podamos usar tus datos y llamarte.',
 
     'privacy.title' => 'Política de privacidad',
     'legal.title' => 'Información legal',
@@ -31,4 +100,5 @@ return [
     'not_found.back' => 'Ir al inicio',
 
     'footer.label' => 'Legal',
+    'footer.photos' => 'Las fotografías son ilustrativas.',
 ];

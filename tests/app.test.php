@@ -14,6 +14,13 @@ function missingTexts(array $a, array $b): array
     ));
 }
 
+function renderPage(string $method): string
+{
+    ob_start();
+    (new PageController($method))->$method();
+    return ob_get_clean();
+}
+
 return [
     'each URL leads to its page and language' => function () {
         $router = new Router(routes());
@@ -54,6 +61,36 @@ return [
     'the language switch leads to the same page' => function () {
         same('/es/privacidad', url('privacy', 'es'));
         same('/es', url('not_found', 'es'));
+    },
+    'every page renders in both languages' => function () {
+        foreach (LANGUAGES as $lang) {
+            lang($lang);
+            foreach (['home', 'thanks', 'privacy', 'legal', 'notFound'] as $method) {
+                $html = renderPage($method);
+                same(true, str_contains($html, "<html lang=\"$lang\">") && str_contains($html, '</html>'), "$method $lang:");
+            }
+        }
+        lang('en');
+    },
+    'a service button opens the form with it selected, and a made-up one selects none' => function () {
+        $_GET = ['service' => 'business'];
+        same(1, preg_match('/<option value="business" selected>/', renderPage('home')));
+        foreach (['nope', ['home']] as $bad) {
+            $_GET = ['service' => $bad];
+            same(0, preg_match('/<option[^>]* selected>/', renderPage('home')));
+        }
+        $_GET = [];
+    },
+    'every photo has its credits' => function () {
+        $credits = file_get_contents(dirname(__DIR__) . '/docs/brand/photo-credits.md');
+        $photos = array_map('basename', glob(dirname(__DIR__) . '/public/img/photos/*'));
+        same([], array_values(array_filter($photos, fn ($photo) => !str_contains($credits, "`$photo`"))));
+    },
+    'tList() returns every numbered text, in order' => function () {
+        lang('en');
+        same(7, count(tList('service.street.item')));
+        same(t('service.street.item_1'), tList('service.street.item')[0]);
+        same([], tList('nope'));
     },
     'e() turns HTML into text' => function () {
         same('&lt;script&gt;&quot;&#039;', e('<script>"\''));

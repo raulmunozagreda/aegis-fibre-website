@@ -59,9 +59,11 @@ a { color: var(--teal-dark); }
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
+  border: 0;
   border-radius: var(--radius);
   background: var(--teal-dark);
   color: #fff;
+  font: inherit; /* <button> does not inherit the font on its own */
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
@@ -191,24 +193,120 @@ a { color: var(--teal-dark); }
 
 /* Page ------------------------------------------------------------------- */
 
-.section {
-  max-width: 1200px;
-  min-height: 60vh;
-  margin: 0 auto;
-  padding: 56px var(--gutter);
-}
+h3 { margin: 0 0 0.5rem; color: var(--navy); font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+img { max-width: 100%; }
+
+.lead { max-width: 38ch; margin: 0 0 1.75rem; font-size: 1.1875rem; }
+
+.button--large { min-height: 52px; padding: 0 28px; font-size: 1.125rem; }
+.button--quiet { border: 2px solid var(--teal-dark); background: none; color: var(--teal-dark); }
+.button--quiet:hover { border-color: var(--navy); color: #fff; }
+.button:disabled { background: #6b7d89; cursor: not-allowed; }
+
+/* Full-width background, with the content centred at 1200 px */
+.section { padding: 64px max(var(--gutter), (100% - 1200px) / 2 + var(--gutter)); }
 .section--first { min-height: 70vh; padding-top: 72px; }
 .section--first p { max-width: 60ch; margin: 0 0 1.5rem; }
+.section--navy { background: var(--navy); color: #c9dbe6; }
+.section--navy h2, .section--navy h3 { color: #fff; }
+
+.hero__text { padding: 40px var(--gutter); }
+.hero__photo { display: block; width: 100%; height: 56vw; object-fit: cover; }
+
+.services { display: grid; gap: 48px; margin-top: 32px; }
+.service { display: flex; flex-direction: column; align-items: flex-start; }
+.service img { width: 100%; height: auto; margin-bottom: 20px; border-radius: var(--radius); }
+.service p { margin: 0 0 0.75rem; }
+.service ul { margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.service li { position: relative; padding: 6px 0 6px 28px; }
+/* A short piece of fibre instead of a bullet */
+.service li::before { content: ''; position: absolute; top: 1.15em; left: 0; width: 16px; height: 3px; border-radius: 2px; background: var(--teal); }
+.service .button { margin-top: auto; }
+
+.section--navy .lead { max-width: 60ch; margin: 0; }
+
+.contact { display: grid; gap: 40px; }
+.contact dl { margin: 24px 0 0; }
+.contact dt { color: var(--navy); font-weight: 700; }
+.contact dd { margin: 0 0 16px; }
+
+.quote-form { display: grid; align-content: start; gap: 20px; padding: 24px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.quote-form h3 { margin: 0; font-size: 1.5rem; }
+.field label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 600; }
+.field label span { color: var(--text); font-weight: 400; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #7c8d99;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--navy);
+  font: inherit; /* 16 px or more: below that, iPhones zoom in on focus */
+}
+.field textarea { resize: vertical; }
+.field--check { display: flex; gap: 12px; align-items: flex-start; }
+.field--check input { flex: none; width: 24px; min-height: 24px; margin: 1px 0 0; accent-color: var(--teal-dark); }
+.field--check label { margin: 0; font-weight: 400; }
+
+@media (max-width: 359px) {
+  .site-header__bar { gap: 4px; }
+  .service .button { padding: 0 12px; }
+  .quote-form { padding: 24px 16px; }
+  h1 { font-size: 2rem; }
+}
+
+@media (min-width: 640px) {
+  .quote-form { grid-template-columns: 1fr 1fr; padding: 32px; }
+  .quote-form h3, .field--wide { grid-column: 1 / -1; }
+  .quote-form .button { justify-self: start; }
+}
+
+@media (min-width: 960px) {
+  .section { padding-block: 96px; }
+  .hero { display: grid; grid-template-columns: 45fr 55fr; align-items: center; }
+  .hero__text { padding: 48px 48px 48px max(var(--gutter), (100vw - 1200px) / 2 + var(--gutter)); }
+  .hero__photo { height: min(640px, calc(100vh - var(--header-height))); }
+  .hero h1 { font-size: clamp(2.75rem, 4.4vw, 4rem); }
+  .services { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .contact { grid-template-columns: 2fr 3fr; gap: 72px; }
+}
 
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
+  gap: 16px 32px;
   justify-content: space-between;
   padding: 32px max(var(--gutter), (100% - 1200px) / 2 + var(--gutter));
+  border-top: 1px solid #2f5a7b;
   background: var(--navy);
   color: #c9dbe6;
 }
 .site-footer p { margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .site-footer a { color: #fff; }
+
+/* Form messages ---------------------------------------------------------- */
+
+:root {
+  --wrong: #b3261e;
+  --right: #1b7a43;
+}
+
+/* Out of sight, but not display:none, which some bots know how to avoid */
+.trap { position: absolute; left: -9999px; }
+
+.notice { grid-column: 1 / -1; margin: 0; padding: 12px 16px; border-left: 4px solid var(--wrong); background: #fdeeec; color: #5c1410; }
+
+.field { position: relative; }
+.field__error { margin: 0; color: var(--wrong); font-size: 1rem; line-height: 1.4; }
+.field__error:not(:empty) { margin-top: 6px; }
+/* Sign and border as well as colour, for people who do not tell red from green */
+.field__error:not(:empty)::before { content: '⚠ ' / ''; }
+.is-wrong :is(input, select, textarea) { border: 2px solid var(--wrong); }
+.is-right :is(input, select, textarea) { border-color: var(--right); }
+.is-right:not(.field--check) label::after { content: ' ✓' / ''; color: var(--right); }
+.field--check { flex-wrap: wrap; }
+.field--check label { flex: 1; }
+.field--check .field__error { width: 100%; }
+.notice a { color: inherit; white-space: nowrap; }

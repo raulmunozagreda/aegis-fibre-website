@@ -1,0 +1,59 @@
+{
+  "name": [
+    { "value": "Ana Pérez", "error": null },
+    { "value": "", "error": "name_required" },
+    { "value": "   ", "error": "name_required" },
+    { "value": "\u00a0\u2003", "error": "name_required" },
+    { "value": "é", "repeat": 100, "error": null },
+    { "value": "😀", "repeat": 100, "error": null },
+    { "value": "a", "repeat": 101, "error": "name_long" }
+  ],
+  "phone": [
+    { "value": "07700 900123", "error": null },
+    { "value": "+44 (0)20 7946 0123", "error": null },
+    { "value": "020-7946.0123", "error": null },
+    { "value": "", "error": "phone_required" },
+    { "value": "+", "error": "phone_short" },
+    { "value": "07700 90", "error": "phone_short" },
+    { "value": "07700 9001a3", "error": "phone_chars" },
+    { "value": "07700+900123", "error": "phone_chars" },
+    { "value": "٠٧٧٠٠٩٠٠١٢٣", "error": "phone_chars" },
+    { "value": "1", "repeat": 21, "error": "phone_long" }
+  ],
+  "email": [
+    { "value": "", "error": null },
+    { "value": "ana@example.com", "error": null },
+    { "value": "ana.p+web@mail.example.co.uk", "error": null },
+    { "value": "ana", "error": "email_invalid" },
+    { "value": "ana@example", "error": "email_invalid" },
+    { "value": "ana@example.c", "error": "email_invalid" },
+    { "value": "ana@.com", "error": "email_invalid" },
+    { "value": "ana@exa..com", "error": "email_invalid" },
+    { "value": "ana maria@example.com", "error": "email_invalid" },
+    { "value": "ana@@example.com", "error": "email_invalid" },
+    { "value": "a", "repeat": 256, "error": "email_long" }
+  ],
+  "service": [
+    { "value": "home", "error": null },
+    { "value": "business", "error": null },
+    { "value": "street", "error": null },
+    { "value": "", "error": "service_required" },
+    { "value": "television", "error": "service_required" }
+  ],
+  "location": [
+    { "value": "SW1A 1AA", "error": null },
+    { "value": "", "error": "location_required" },
+    { "value": "a", "repeat": 101, "error": "location_long" }
+  ],
+  "message": [
+    { "value": "", "error": null },
+    { "value": "Line one\r\nLine two", "error": null },
+    { "value": "a\r\n", "repeat": 500, "error": null },
+    { "value": "a", "repeat": 1001, "error": "message_long" }
+  ],
+  "privacy": [
+    { "value": "1", "error": null },
+    { "value": "", "error": "privacy_required" },
+    { "value": "no", "error": "privacy_required" }
+  ]
+}
