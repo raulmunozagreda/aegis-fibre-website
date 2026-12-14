@@ -1,0 +1,23 @@
+<?php
+// Entry point: every page request goes through here.
+
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/app/bootstrap.php';
+
+// Error details are for the developer. On a real host they only go to the log.
+ini_set('display_errors', PHP_SAPI === 'cli-server' ? '1' : '0');
+
+$router = new Router(routes());
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+$match = $router->match($_SERVER['REQUEST_METHOD'], $path);
+
+if ($match === null) {
+    lang(Router::languageOf($path));
+    (new PageController('not_found'))->notFound();
+    exit;
+}
+
+lang($match['lang']);
+[$controller, $method] = explode('@', $match['action']);
+(new $controller($match['name']))->$method();

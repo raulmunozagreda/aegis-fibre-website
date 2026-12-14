@@ -1,0 +1,79 @@
+<?php
+// Small functions used by views and controllers.
+
+declare(strict_types=1);
+
+const LANGUAGES = ['en', 'es'];
+
+// Makes a value safe to print in HTML: <script> becomes text.
+function e(string|int|null $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+// Current language. Called with a value, it changes it.
+function lang(?string $new = null): string
+{
+    static $current = 'en';
+    if ($new !== null) {
+        $current = $new;
+    }
+    return $current;
+}
+
+function otherLang(): string
+{
+    return lang() === 'en' ? 'es' : 'en';
+}
+
+// Text in the current language. A missing key is a bug, so it fails loudly.
+function t(string $key): string
+{
+    static $texts = [];
+    $lang = lang();
+    $texts[$lang] ??= require dirname(__DIR__) . "/lang/$lang.php";
+    return $texts[$lang][$key] ?? throw new OutOfBoundsException("Missing text '$key' in $lang.php");
+}
+
+function routes(): array
+{
+    static $routes = null;
+    return $routes ??= require dirname(__DIR__) . '/routes.php';
+}
+
+// URL of a page. Pages without a route of their own, like the 404, lead to the home page.
+function url(string $page, ?string $lang = null): string
+{
+    $route = routes()[$page] ?? routes()['home'];
+    return $route[$lang ?? lang()];
+}
+
+// Company detail, or a visible [PENDING: ...] while the user has not provided it.
+function company(string $key): string
+{
+    return companyData()[$key] ?? "[PENDING: $key]";
+}
+
+function hasCompany(string $key): bool
+{
+    return isset(companyData()[$key]);
+}
+
+function companyData(): array
+{
+    static $data = null;
+    return $data ??= require dirname(__DIR__, 2) . '/config/company.php';
+}
+
+// '+44 (0)20 1234 5678' → 'tel:+442012345678'. The (0) is not dialled after a prefix.
+function phoneHref(string $phone): string
+{
+    return 'tel:' . preg_replace('/[^\d+]/', '', str_replace('(0)', '', $phone));
+}
+
+// Path of a CSS, JS or image file. The date makes browsers fetch it again when it changes.
+function asset(string $path): string
+{
+    $file = dirname(__DIR__, 2) . "/public/$path";
+    return "/$path?v=" . filemtime($file);
+}
