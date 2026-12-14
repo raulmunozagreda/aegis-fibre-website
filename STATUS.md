@@ -4,6 +4,10 @@ Each feature with its tasks, and the decisions taken along the way.
 
 ## Features
 
+**Spec 002 · private panel** · [spec](docs/specs/002-private-panel/spec.md) ·
+[plan](docs/specs/002-private-panel/plan.md) · [tasks](docs/specs/002-private-panel/tasks.md).
+Written, **waiting for the user to approve it**. Nothing is coded yet.
+
 **Spec 001 · public site and contact form** · [spec](docs/specs/001-public-site/spec.md) ·
 [plan](docs/specs/001-public-site/plan.md) · [tasks](docs/specs/001-public-site/tasks.md) ·
 [code explained](docs/specs/001-public-site/code.md)
