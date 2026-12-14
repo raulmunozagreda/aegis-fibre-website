@@ -25,6 +25,7 @@ abstract class PrivateController extends Controller
             while (ob_get_level() > 0) {
                 ob_end_clean();
             }
+            $this->page = 'panel'; // the language switch cannot lead to a POST address
             error_log('Panel: ' . $error::class . ' ' . $error->getCode());
             $this->view('panel/error', ['title' => t('panel.failed')], 503);
         });

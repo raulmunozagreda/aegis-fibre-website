@@ -162,6 +162,15 @@ check('the fifth wrong password still answers', $guesser->status === 422);
 $guesser->post('/panel/login', ['password' => PASSWORD]);
 check('after five, not even the right one gets in', $guesser->status === 429 && $guesser->get('/panel')->location === '/panel/login');
 check('insisting does not make the wait longer', (int) $db->query("SELECT COUNT(*) FROM login_attempts WHERE ip = '127.0.0.1'")->fetchColumn() === 5);
+$tryAfter = function (array $minutesAgo) use ($db, $guesser): int {
+    (new LoginAttempt())->deleteFrom('127.0.0.1');
+    foreach ($minutesAgo as $minutes) {
+        $db->exec("INSERT INTO login_attempts (ip, created_at) VALUES ('127.0.0.1', NOW() - INTERVAL $minutes MINUTE)");
+    }
+    return $guesser->get('/panel/login')->post('/panel/login', ['password' => 'wrong'])->status;
+};
+check('the block lasts 15 minutes from the last attempt', $tryAfter([27, 26, 25, 24, 14]) === 429);
+check('and then it ends', $tryAfter([27, 26, 25, 24, 16]) === 422);
 (new LoginAttempt())->deleteFrom('127.0.0.1');
 
 // On the user's computer the site has its own database user. A host usually has a single one
