@@ -1,0 +1,214 @@
+/* Mobile first: the base is the phone, and @media adds what a wider screen needs. */
+
+@font-face {
+  font-family: Figtree;
+  src: url('/fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  /* From the logo */
+  --navy: #144164;
+  --teal: #138194;
+  --paper: #f9f8f6;
+
+  --teal-dark: #0f6f80; /* the logo's teal, darkened so white text on it is readable */
+  --text: #4a5f70;
+  --line: #dde3e6;
+
+  --gutter: 16px;
+  --header-height: 64px;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Links to a section stop below the fixed bar instead of under it */
+  scroll-padding-top: calc(var(--header-height) + 24px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif;
+}
+
+h1, h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 { max-width: 16ch; font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 750; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; }
+
+a { color: var(--teal-dark); }
+
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  background: var(--teal-dark);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button:hover { background: var(--navy); }
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--navy);
+  color: #fff;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Fixed menu ------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1200px;
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.site-header__logo { margin-right: auto; }
+.site-header__logo img { display: block; width: auto; height: 36px; }
+
+.site-header__phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* Only the icon fits on a phone. The number stays available to screen readers. */
+.site-header__phone span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.site-header__quote { padding: 0 14px; font-size: 1rem; }
+.only-wide { display: none; }
+
+.site-header__toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.site-header__toggle span { width: 24px; height: 2px; background: var(--navy); }
+.site-header__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.site-header__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.site-header__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.site-nav a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-nav a:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 6px; }
+
+@media (max-width: 959px) {
+  /* Without JS the links are a second row, always visible */
+  html:not(.js) { --header-height: 112px; }
+  html:not(.js) .site-header__bar { flex-wrap: wrap; }
+  html:not(.js) .site-nav { display: flex; order: 5; gap: 20px; width: 100%; overflow-x: auto; white-space: nowrap; }
+
+  .js .site-header__toggle { display: flex; }
+  .js .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    max-height: calc(100dvh - var(--header-height));
+    padding: 8px var(--gutter) 16px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 16px 24px rgb(20 65 100 / 12%);
+  }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav a { display: block; padding: 14px 0; border-top: 1px solid var(--line); font-size: 1.125rem; }
+  .js .site-nav a:first-child { border-top: 0; }
+}
+
+@media (min-width: 960px) {
+  :root { --header-height: 76px; --gutter: 32px; }
+  .site-header__bar { gap: 24px; }
+  .site-header__logo img { height: 44px; }
+  .site-nav { display: flex; gap: 28px; }
+  .site-header__phone span { position: static; width: auto; height: auto; clip-path: none; }
+  .site-header__quote { padding: 0 20px; }
+  .only-narrow { display: none; }
+  .only-wide { display: inline; }
+}
+
+/* Page ------------------------------------------------------------------- */
+
+.section {
+  max-width: 1200px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 56px var(--gutter);
+}
+.section--first { min-height: 70vh; padding-top: 72px; }
+.section--first p { max-width: 60ch; margin: 0 0 1.5rem; }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  justify-content: space-between;
+  padding: 32px max(var(--gutter), (100% - 1200px) / 2 + var(--gutter));
+  background: var(--navy);
+  color: #c9dbe6;
+}
+.site-footer p { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-footer a { color: #fff; }

@@ -1,0 +1,101 @@
+# 001 · Public site and quote request
+
+**State:** approved by the user on 14/12/2026.
+
+## Why
+
+So that anyone who needs a fibre installation finds the company, understands what it does
+and leaves their details to be called back. Every request is stored in the database.
+
+## Requirements
+
+**R1 · Home page.** Explains what the company does and leads to the form.
+- [ ] At 375 px, the "Get a quote" button is visible without scrolling.
+- [ ] The phone number is a `tel:` link that starts the call on a mobile.
+
+**R2 · Services.** Three: street rollout, homes and businesses.
+- [ ] Each one explains what it includes and has a button that opens the form with that
+      service already selected.
+
+**R3 · Form.** Name, phone, email (optional), service, town or postcode, and message
+(optional).
+- [ ] A valid submission creates one row in the database, with its date and status `new`.
+- [ ] A confirmation is shown afterwards, and reloading the page does not send it again.
+
+**R4 · Server-side errors.** This is the validation that counts: the browser one can be
+skipped.
+- [ ] Without a required field nothing is stored, and the error appears next to its field.
+- [ ] When there are errors, what the user had typed is still there.
+- [ ] A service that is not one of the three is rejected.
+- [ ] If the database fails, a normal message with the phone number is shown, with no
+      technical details.
+
+**R5 · Protection.**
+- [ ] Without a valid CSRF token, the submission is rejected.
+- [ ] An invisible trap field discards submissions from simple bots.
+- [ ] `<script>` typed into a field is shown as text and does not run.
+
+**R6 · Privacy.**
+- [ ] It cannot be sent without accepting the privacy policy, and the box is not pre-ticked.
+- [ ] There are legal information and privacy pages, linked from every page.
+- [ ] The legal information has room for what a UK Ltd must show: legal name, registration
+      number, place of registration and registered office.
+
+**R7 · Always-visible menu.** Fixed top bar with the logo, Services, How we work, Contact, the
+phone and the "Get a quote" button.
+- [ ] It stays visible while scrolling, on every page.
+- [ ] Clicking a link scrolls to its section, and the bar does not cover the heading.
+- [ ] At 375 px the links fold into a menu button; the phone and "Get a quote" stay visible.
+- [ ] The mobile menu can also be opened and closed with the keyboard, and closes when a link
+      is chosen.
+
+**R8 · Contact.** Section at the end of the home page, reached from the menu: phone, email,
+working area and the form.
+- [ ] Phone and email can be clicked (`tel:` and `mailto:`).
+
+**R9 · Dynamic page with JS.** No libraries.
+- [ ] On the home page, a fibre line draws itself from the street to the house.
+- [ ] Sections appear smoothly as they are reached.
+- [ ] The menu marks the section being viewed.
+- [ ] "How we work" shows the steps of an installation, and they can be clicked through.
+- [ ] With JS disabled, all the content can be read and the form can be sent.
+- [ ] With "reduce motion" on in the system, there are no animations.
+
+**R10 · English and Spanish.** English at `/`, Spanish at `/es`.
+- [ ] The language switch is in the menu and leads to the same page in the other language.
+- [ ] Texts, form errors, confirmation and legal pages exist in both.
+- [ ] A test fails if a text exists in one language and not in the other.
+- [ ] Every page states its language and its version in the other, for search engines.
+
+**R11 · Photos.** From stock sites with a licence that is free for commercial use, until there
+are the company's own.
+- [ ] The author, link and licence of every photo are written down.
+- [ ] No text suggests that they show the company's work, team or customers.
+- [ ] All of them are stored on the site, not linked from another page.
+
+**R12 · Live validation with JS.** The user sees what is wrong while filling in the form.
+- [ ] What is already wrong is flagged while typing: letters in the phone, text too long.
+- [ ] What may be unfinished is flagged on leaving the field: incomplete email, short phone,
+      empty required field.
+- [ ] The error goes away as soon as it is fixed, and the field is marked as correct.
+- [ ] The message says how to fix it, in the page's language, and does not rely on colour
+      alone.
+- [ ] Submitting with errors does not send, and the cursor goes to the first wrong field.
+- [ ] A screen reader reads the error of each field.
+- [ ] JS and the server accept and reject the same things.
+
+## Out of scope
+
+Login and panel (next spec), email notifications, online prices, blog and putting the site on
+a host. Until there is a panel, requests are read in Workbench.
+
+## Details pending from the user
+
+They do not hold up the build: they are shown as `[PENDING: ...]`.
+
+- Phone, email and working area
+- Registration number, place of registration and registered office
+- Main customer. Meanwhile the home page speaks to homes and businesses, and street rollout
+  is the third service
+- Real steps of an installation. Meanwhile, generic ones marked as pending
+- Own photos

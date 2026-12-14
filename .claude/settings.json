@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/xampp/php/php.exe tests/run.php)",
+      "PowerShell(C:/xampp/php/php.exe tests/run.php)",
+      "Bash(node --test)",
+      "PowerShell(node --test)"
+    ],
+    "ask": [
+      "Edit(/sql/schema.sql)",
+      "Bash(git push:*)",
+      "PowerShell(git push:*)"
+    ],
+    "deny": [
+      "Read(/config/config.php)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/status-up-to-date.mjs\"" }
+        ]
+      }
+    ]
+  }
+}

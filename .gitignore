@@ -1,0 +1,8 @@
+# Passwords: never in git. The template is config/config.example.php
+config/config.php
+.claude/settings.local.json
+
+# User uploads and logs
+storage/
+*.log
+Thumbs.db

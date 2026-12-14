@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+abstract class Controller
+{
+    // $page is the route name. The layout needs it for the language switch.
+    public function __construct(protected string $page)
+    {
+    }
+
+    // Renders a view and places it inside the layout.
+    protected function view(string $view, array $data = [], int $status = 200): void
+    {
+        http_response_code($status);
+        $data['page'] = $this->page;
+
+        $content = $this->render("pages/$view", $data);
+        echo $this->render('layout', $data + ['content' => $content]);
+    }
+
+    private function render(string $view, array $data): string
+    {
+        extract($data, EXTR_SKIP);
+        ob_start();
+        require dirname(__DIR__) . "/views/$view.php";
+        return ob_get_clean();
+    }
+}
