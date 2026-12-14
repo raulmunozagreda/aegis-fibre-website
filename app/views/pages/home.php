@@ -13,12 +13,31 @@
   </div>
 </section>
 
+<section class="section about" id="about">
+  <div>
+    <p class="eyebrow"><?= e(t('nav.about')) ?></p>
+    <h2><?= e(t('about.title')) ?></h2>
+<?php foreach (tList('about.text') as $text): ?>
+    <p><?= e($text) ?></p>
+<?php endforeach ?>
+  </div>
+  <dl class="facts">
+<?php foreach (tList('about.fact') as $i => $fact): ?>
+    <div>
+      <dt><?= e($fact) ?></dt>
+      <dd><?= e(t('about.fact_' . ($i + 1) . '_text')) ?></dd>
+    </div>
+<?php endforeach ?>
+  </dl>
+</section>
+
 <section class="services" id="services">
+  <p class="eyebrow"><?= e(t('nav.services')) ?></p>
   <h2><?= e(t('home.services')) ?></h2>
 <?php foreach (SERVICES as $name): ?>
   <article class="service">
     <div class="service__picture">
-      <img src="/img/photos/<?= e($name) ?>.webp" width="800" height="600" alt="<?= e(t("service.$name.photo_alt")) ?>" loading="lazy">
+      <img src="<?= e(asset("img/photos/$name.webp")) ?>" width="800" height="600" alt="<?= e(t("service.$name.photo_alt")) ?>" loading="lazy">
 <?php require dirname(__DIR__) . '/partials/sweep.php' ?>
     </div>
     <div class="service__text">
@@ -28,18 +47,20 @@
         <li><?= e($item) ?></li>
 <?php endforeach ?>
       </ul>
-      <a class="button" href="<?= e(url('home') . "?service=$name#form") ?>"><?= e(t("service.$name.button")) ?></a>
+      <a class="button" href="<?= e(url('home') . "?service=$name#form") ?>" aria-label="<?= e(t('service.button') . ': ' . t("service.$name.title")) ?>"><?= e(t('service.button')) ?></a>
     </div>
   </article>
 <?php endforeach ?>
 </section>
 <section class="section section--navy how" id="how-we-work">
+  <p class="eyebrow"><?= e(t('nav.how')) ?></p>
   <h2><?= e(t('home.how')) ?></h2>
   <p class="lead"><?= e(t('how.text')) ?></p>
 </section>
 
 <section class="section contact" id="contact">
   <div>
+    <p class="eyebrow"><?= e(t('contact.label')) ?></p>
     <h2><?= e(t('home.contact')) ?></h2>
     <p><?= e(t('contact.text')) ?></p>
     <dl>

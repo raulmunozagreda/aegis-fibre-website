@@ -191,9 +191,13 @@ a { color: var(--teal-dark); }
   :root { --header-height: 76px; --gutter: 32px; }
   .site-header__bar { gap: 24px; }
   .site-header__logo img { height: 44px; }
-  .site-nav { display: flex; gap: 28px; }
-  .site-header__phone span { position: static; width: auto; height: auto; clip-path: none; }
+  .site-nav { display: flex; gap: 28px; white-space: nowrap; }
   .site-header__contact { padding: 0 20px; }
+}
+
+/* Below this the links and the number do not fit in one line */
+@media (min-width: 1180px) {
+  .site-header__phone span { position: static; width: auto; height: auto; clip-path: none; }
 }
 
 /* Page ------------------------------------------------------------------- */
@@ -215,6 +219,9 @@ img { max-width: 100%; }
 .section--navy { background: var(--navy); color: #c9dbe6; }
 .section--navy h2, .section--navy h3 { color: #fff; }
 
+/* Small label over a heading */
+.eyebrow { margin: 0 0 8px; color: var(--teal-dark); font-size: 1rem; font-weight: 700; }
+
 /* The bands of the shield ------------------------------------------------
    The sign of the site: the colour of the text ends in a curve over the photo, followed by three
    teal bands. The slope is always the one of the logo, so for the opposite side the drawing is
@@ -228,7 +235,7 @@ img { max-width: 100%; }
 
 .hero { background: var(--navy); color: #d7e5ed; }
 .hero h1 { color: #fff; font-weight: 800; }
-.hero h1 span { color: var(--teal-light); }
+.hero h1 span { display: block; color: var(--teal-light); }
 .hero :focus-visible { outline-color: #fff; }
 .button--light { background: #fff; color: var(--navy); }
 .button--light:hover { background: var(--teal-light); }
@@ -238,8 +245,19 @@ img { max-width: 100%; }
 /* 1 px more on each side: without it a thread of the photo can show through */
 .hero__picture .sweep { top: -1px; left: -1px; width: 78%; height: 62%; }
 
+.about { display: grid; gap: 40px; }
+.about p:not(.eyebrow) { max-width: 60ch; margin: 0 0 1rem; }
+.facts { display: grid; align-content: center; gap: 0; margin: 0; }
+.facts > div { padding: 18px 0 18px 20px; border-left: 6px solid var(--teal); }
+.facts > div:nth-child(2) { border-color: #2c9fb2; }
+.facts > div:nth-child(3) { border-color: var(--teal-light); }
+.facts > div:nth-child(4) { border-color: var(--navy); }
+.facts dt { color: var(--navy); font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.facts dd { margin: 2px 0 0; }
+
 .services { padding-top: 64px; background: #fff; }
-.services > h2 { padding: 0 max(var(--gutter), (100% - 1200px) / 2 + var(--gutter)); margin-bottom: 32px; }
+.services > h2, .services > .eyebrow { padding: 0 max(var(--gutter), (100% - 1200px) / 2 + var(--gutter)); }
+.services > h2 { margin-bottom: 40px; }
 .service { --sweep: #fff; background: var(--sweep); }
 .service:nth-of-type(even) { --sweep: var(--paper); }
 .service__picture { position: relative; height: 64vw; overflow: hidden; }
@@ -256,8 +274,9 @@ img { max-width: 100%; }
 /* The shield, so big that only a part fits */
 .how::after { content: ''; position: absolute; top: 50%; right: -150px; width: 300px; aspect-ratio: 1; background: url('/img/shield-dark.svg') center / contain no-repeat; transform: translateY(-50%); }
 .how > * { position: relative; z-index: 1; }
-.how h2 { color: var(--teal-light); font-size: 1.25rem; letter-spacing: 0; }
-.how .lead { max-width: min(24ch, 82%); margin: 0; color: #fff; font-size: clamp(1.625rem, 5.5vw, 2.5rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.how .eyebrow { color: var(--teal-light); }
+.how h2 { max-width: min(18ch, 85%); font-size: clamp(1.875rem, 6.4vw, 3.25rem); font-weight: 800; }
+.how .lead { max-width: min(38ch, 80%); margin: 0; color: #d7e5ed; }
 .contact { display: grid; gap: 40px; }
 .contact dl { margin: 24px 0 0; }
 .contact dt { color: var(--navy); font-weight: 700; }
@@ -303,6 +322,7 @@ img { max-width: 100%; }
   .hero__picture .sweep { width: 52%; height: calc(100% + 2px); }
   /* It goes into the next column, where the curve still leaves navy behind it */
   .hero h1 { margin-right: -110px; font-size: clamp(2.75rem, 4.2vw, 3.75rem); }
+  .about { grid-template-columns: 3fr 2fr; gap: 80px; }
   .services { padding-top: 96px; }
   .service { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
   .service__picture { height: 440px; }
