@@ -11,12 +11,19 @@ final class LoginAttempt
         return (int) $db->lastInsertId();
     }
 
-    public function countRecent(string $ip): int
+    // Attempts before this one, up to 15 minutes before the last of them. The time counts from
+    // that last one, so a block always lasts 15 minutes, and not less if the first was old.
+    public function countBefore(int $id, string $ip): int
     {
         $statement = Database::connection()->prepare(
-            'SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND created_at > NOW() - INTERVAL 15 MINUTE'
+            'SELECT COUNT(*)
+             FROM login_attempts AS a
+             JOIN (SELECT MAX(created_at) AS latest FROM login_attempts WHERE ip = ? AND id <> ?) AS b
+             WHERE a.ip = ? AND a.id <> ?
+               AND b.latest > NOW() - INTERVAL 15 MINUTE
+               AND a.created_at > b.latest - INTERVAL 15 MINUTE'
         );
-        $statement->execute([$ip]);
+        $statement->execute([$ip, $id, $ip, $id]);
         return (int) $statement->fetchColumn();
     }
 

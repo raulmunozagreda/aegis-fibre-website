@@ -64,11 +64,12 @@ if (!$isPublic) {
 }
 file_put_contents("$dist/htdocs/.htaccess", $htaccess);
 
-// The host creates the database and its user, so only the tables are needed. The collation
+// The host creates the database and its user, so only the tables are needed. The ones
+// that are already there stay as they are. The collation
 // is one that both MySQL and MariaDB have.
 preg_match_all('/CREATE TABLE.*?\n\);/s', file_get_contents("$root/sql/schema.sql"), $found);
 $tables = array_map(fn ($sql) => replaceOnce(
-    replaceOnce($sql, 'aegis_web.', ''),
+    replaceOnce($sql, 'CREATE TABLE aegis_web.', 'CREATE TABLE IF NOT EXISTS '),
     "\n);",
     "\n) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n"
 ), $found[0]);

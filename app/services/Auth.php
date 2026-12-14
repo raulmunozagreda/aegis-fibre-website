@@ -22,7 +22,7 @@ final class Auth
         $origin = self::origin($address);
         $attempts->deleteOld();
         $id = $attempts->add($origin);
-        if ($attempts->countRecent($origin) > self::MAX_ATTEMPTS) {
+        if ($attempts->countBefore($id, $origin) >= self::MAX_ATTEMPTS) {
             $attempts->delete($id); // insisting while blocked does not make the wait longer
             return 'panel.blocked';
         }
