@@ -21,4 +21,55 @@ final class ContactRequest
             'language' => $language,
         ]);
     }
+
+    // ['new' => 3, 'contacted' => 0, 'closed' => 12]
+    public function countByStatus(): array
+    {
+        $found = Database::connection()
+            ->query('SELECT status, COUNT(*) FROM contact_requests GROUP BY status')
+            ->fetchAll(PDO::FETCH_KEY_PAIR);
+        return array_map('intval', $found) + array_fill_keys(STATUSES, 0);
+    }
+
+    // Newest first. $status null means all of them.
+    public function page(?string $status, int $limit, int $offset): array
+    {
+        $where = $status === null ? '' : 'WHERE status = :status';
+        $statement = Database::connection()->prepare(
+            "SELECT id, company, name, service, status, created_at,
+                    created_at < NOW() - INTERVAL 12 MONTH AS is_old
+             FROM contact_requests $where
+             ORDER BY created_at DESC, id DESC
+             LIMIT :limit OFFSET :offset"
+        );
+        if ($status !== null) {
+            $statement->bindValue('status', $status);
+        }
+        // execute() would send them as text, and LIMIT only accepts numbers
+        $statement->bindValue('limit', $limit, PDO::PARAM_INT);
+        $statement->bindValue('offset', $offset, PDO::PARAM_INT);
+        $statement->execute();
+        return $statement->fetchAll();
+    }
+
+    public function find(int $id): ?array
+    {
+        $statement = Database::connection()->prepare(
+            'SELECT *, created_at < NOW() - INTERVAL 12 MONTH AS is_old FROM contact_requests WHERE id = ?'
+        );
+        $statement->execute([$id]);
+        return $statement->fetch() ?: null;
+    }
+
+    public function setStatus(int $id, string $status): void
+    {
+        Database::connection()
+            ->prepare('UPDATE contact_requests SET status = ? WHERE id = ?')
+            ->execute([$status, $id]);
+    }
+
+    public function delete(int $id): void
+    {
+        Database::connection()->prepare('DELETE FROM contact_requests WHERE id = ?')->execute([$id]);
+    }
 }

@@ -5,8 +5,13 @@ Each feature with its tasks, and the decisions taken along the way.
 ## Features
 
 **Spec 002 · private panel** · [spec](docs/specs/002-private-panel/spec.md) ·
-[plan](docs/specs/002-private-panel/plan.md) · [tasks](docs/specs/002-private-panel/tasks.md).
-Written, **waiting for the user to approve it**. Nothing is coded yet.
+[plan](docs/specs/002-private-panel/plan.md) · [tasks](docs/specs/002-private-panel/tasks.md) ·
+[code explained](docs/specs/002-private-panel/code.md)
+
+- [x] T1 · Login, with a limit of attempts
+- [x] T2 · List with filters, and each message
+- [x] T3 · Change the status and delete
+- [ ] T4 · Security review
 
 **Spec 001 · public site and contact form** · [spec](docs/specs/001-public-site/spec.md) ·
 [plan](docs/specs/001-public-site/plan.md) · [tasks](docs/specs/001-public-site/tasks.md) ·
@@ -47,6 +52,6 @@ Written, **waiting for the user to approve it**. Nothing is coded yet.
 - The contractors already know the trade: the services are short lists without explanations and
   "How we work" is one sentence (asked by the user).
 - Messages that do not become a job are deleted after 12 months, as the privacy policy says.
-  Nothing does it automatically yet: by hand in Workbench until the panel exists.
+  The panel marks them and the user deletes them: one that became a job may have to be kept.
 - Civils: the company can arrange them through its contacts, so the site says "arranged", not
   that its own team does them.

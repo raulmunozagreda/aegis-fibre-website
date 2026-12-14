@@ -27,8 +27,11 @@ C:/xampp/php/php.exe tests/run.php                 # PHP tests: the gate
 node --test                                        # JS tests (*.test.mjs), once there are any
 ```
 
-`C:/xampp/php/php.exe tests/submit.php` sends a made-up request and looks for it in the real
-database. Run it by hand when the form or the table changes: it leaves a test row.
+`C:/xampp/php/php.exe tests/submit.php` sends a made-up message to the real database, manages it in
+the panel and deletes it. Run it by hand when the form, the panel or the tables change.
+
+`C:/xampp/php/php.exe tools/panel-password.php` creates the password of the panel. **Only the user
+runs it.**
 
 MySQL is the Windows service `MySQL80` (port 3306), the one Workbench uses. **Do not start
 XAMPP's MySQL**: it is MariaDB and fights for the same port.
@@ -47,8 +50,9 @@ app/services/     business rules and validation
 app/models/       ALL the SQL
 app/views/        PHP templates
 app/lang/         en.php and es.php: every visible text
-config/           company.php and config.example.php in git · config.php with keys, not in git
+config/           company.php and config.example.php in git · config.php and panel.php with keys, not in git
 sql/              schema.sql (from scratch) and numbered files with each later change
+tools/            commands for the user, not uploaded to the host
 deploy/           package.php makes dist/, the folder that is uploaded to the host
 tests/            *.test.php and *.test.mjs
 docs/specs/       one folder per feature

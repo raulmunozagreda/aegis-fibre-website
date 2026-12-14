@@ -10,8 +10,7 @@ final class Database
     public static function connection(): PDO
     {
         if (self::$pdo === null) {
-            // The tests point APP_CONFIG somewhere else so they never touch the real database
-            $file = getenv('APP_CONFIG') ?: dirname(__DIR__, 2) . '/config/config.php';
+            $file = configFile('config.php');
             if (!is_file($file)) {
                 throw new RuntimeException('Missing config/config.php. Copy config/config.example.php.');
             }
@@ -26,6 +25,9 @@ final class Database
                     // Real prepared statements: MySQL receives the query and the data separately
                     PDO::ATTR_EMULATE_PREPARES => false,
                     PDO::ATTR_TIMEOUT => 5,
+                    // Each host has its own time zone. Dates are always stored in UTC and
+                    // londonTime() converts them when they are shown.
+                    PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+00:00'",
                 ]
             );
         }

@@ -19,9 +19,19 @@ CREATE TABLE aegis_web.contact_requests (
     created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- The user of the site. It can read and add requests, but not change or delete them.
+-- Wrong passwords of the panel, to block whoever keeps trying.
+CREATE TABLE aegis_web.login_attempts (
+    id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    ip         VARCHAR(45) NOT NULL, -- 45: the longest IPv6 address
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (ip, created_at)
+);
+
+-- The user of the site. It can only do what the form and the panel need: in a message it can
+-- change the status and nothing else.
 CREATE USER 'aegis_web'@'localhost' IDENTIFIED BY RANDOM PASSWORD;
-GRANT SELECT, INSERT ON aegis_web.contact_requests TO 'aegis_web'@'localhost';
+GRANT SELECT, INSERT, UPDATE (status), DELETE ON aegis_web.contact_requests TO 'aegis_web'@'localhost';
+GRANT SELECT, INSERT, DELETE ON aegis_web.login_attempts TO 'aegis_web'@'localhost';
 
 -- The result of CREATE USER shows a "generated password" column. It is shown only once:
 -- copy it to config/config.php. If it gets lost, this makes a new one:

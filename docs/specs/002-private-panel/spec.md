@@ -1,6 +1,6 @@
 # 002 · Private panel
 
-**State:** draft, waiting for the user's approval (14/12/2026).
+**State:** approved by the user on 14/12/2026.
 
 ## Why
 
@@ -15,7 +15,7 @@ without Workbench or phpMyAdmin. One single user: the owner.
 - [ ] After 5 wrong attempts from the same address, it is blocked for 15 minutes.
 - [ ] There is a button to log out, and the session closes after 30 minutes without use.
 - [ ] The password is not in git, in the chat or in the database: only its hash, in
-      `config/config.php`. The user creates it with a command and Claude never sees it.
+      `config/panel.php`, which is not in git either. The user creates it with a command and Claude never sees it.
 
 **R2 · List of messages.** Newest first: company, name, type of work, date and status.
 - [ ] It can be filtered by status, and each filter says how many there are.

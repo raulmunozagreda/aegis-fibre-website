@@ -1,5 +1,6 @@
 <?php
-// Sends a made-up request through the real form and looks for it in the real database.
+// The whole trip against the real database: sends a made-up message through the form and
+// manages it in the panel until it is deleted, so it leaves nothing behind.
 // Needs MySQL and config/config.php, so tests/run.php does not run it. Run it by hand:
 //   C:/xampp/php/php.exe tests/submit.php
 
@@ -8,6 +9,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/app/bootstrap.php';
 
 const URL = 'http://127.0.0.1:8098';
+const PASSWORD = 'only for this test';
 
 function check(string $what, bool $ok): void
 {
@@ -16,6 +18,17 @@ function check(string $what, bool $ok): void
         exit(1);
     }
 }
+
+// The real database, but with another password for the panel: nobody has to know the real one
+$folder = sys_get_temp_dir() . '/aegis-' . bin2hex(random_bytes(4));
+mkdir($folder);
+file_put_contents("$folder/config.php", '<?php return require ' . var_export(configFile('config.php'), true) . ';');
+file_put_contents("$folder/panel.php", "<?php return ['password_hash' => '" . password_hash(PASSWORD, PASSWORD_BCRYPT) . "'];");
+putenv("APP_CONFIG=$folder/config.php");
+register_shutdown_function(function () use ($folder) {
+    array_map('unlink', glob("$folder/*"));
+    rmdir($folder);
+});
 
 try {
     $db = Database::connection();
@@ -31,36 +44,134 @@ for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', 8098); $i++) {
     usleep(100_000);
 }
 
-// Accents and quotes on purpose: they are what breaks when something is badly set up
-$name = "TEST D'Águila " . bin2hex(random_bytes(4));
-$form = ['company' => 'Example Fibre Ltd', 'name' => $name, 'phone' => '+44 7700 900123', 'email' => 'test@example.com', 'service' => 'several', 'message' => "Línea 1\nLínea 2 😀", 'privacy' => '1'];
+// A browser: keeps its cookies and the last token it has seen.
+final class Visitor
+{
+    public int $status;
+    public string $location;
+    public string $html;
+    private string $token = '';
+    private CurlHandle $curl;
 
-$curl = curl_init(URL . '/es');
-curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => '', CURLOPT_TIMEOUT => 20]);
-preg_match('/name="csrf" value="(\w+)"/', curl_exec($curl), $found);
-curl_setopt_array($curl, [CURLOPT_URL => URL . '/es/contacto', CURLOPT_POSTFIELDS => http_build_query($form + ['csrf' => $found[1]])]);
-curl_exec($curl);
+    public function __construct()
+    {
+        $this->curl = curl_init();
+        curl_setopt_array($this->curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => '', CURLOPT_TIMEOUT => 20]);
+    }
 
-check('the form answers with a redirect', curl_getinfo($curl, CURLINFO_RESPONSE_CODE) === 303);
-check('it leads to the thank-you page', curl_getinfo($curl, CURLINFO_REDIRECT_URL) === URL . '/es/gracias');
+    public function get(string $path): self
+    {
+        curl_setopt($this->curl, CURLOPT_HTTPGET, true);
+        return $this->send($path);
+    }
 
-$query = $db->prepare('SELECT * FROM contact_requests WHERE name = ?');
-$query->execute([$name]);
-$rows = $query->fetchAll();
+    public function post(string $path, array $data, ?string $token = null): self
+    {
+        curl_setopt($this->curl, CURLOPT_POSTFIELDS, http_build_query($data + ['csrf' => $token ?? $this->token]));
+        return $this->send($path);
+    }
 
-check('there is exactly one row', count($rows) === 1);
-$row = $rows[0];
-check('company, phone, email and type of work are the ones sent', [$row['company'], $row['phone'], $row['email'], $row['service']] === [$form['company'], $form['phone'], $form['email'], 'several']);
-check('accents, line breaks and emoji are intact', $row['message'] === $form['message']);
-check('status is new and language is es', [$row['status'], $row['language']] === ['new', 'es']);
-check('both dates are from just now', abs(time() - (int) $db->query("SELECT UNIX_TIMESTAMP(created_at) FROM contact_requests WHERE id = {$row['id']}")->fetchColumn()) < 60 && $row['privacy_accepted_at'] !== null);
+    private function send(string $path): self
+    {
+        curl_setopt($this->curl, CURLOPT_URL, URL . $path);
+        $this->html = (string) curl_exec($this->curl);
+        $this->status = curl_getinfo($this->curl, CURLINFO_RESPONSE_CODE);
+        $this->location = str_replace(URL, '', (string) curl_getinfo($this->curl, CURLINFO_REDIRECT_URL));
+        if (preg_match('/name="csrf" value="(\w+)"/', $this->html, $found)) {
+            $this->token = $found[1];
+        }
+        return $this;
+    }
 
-try {
-    $db->exec('DELETE FROM contact_requests WHERE id = 0');
-    check('the site cannot delete requests', false);
-} catch (PDOException $error) {
-    check('the site cannot delete requests', $error->errorInfo[1] === 1142);
+    public function sessionId(): string
+    {
+        return implode(' ', curl_getinfo($this->curl, CURLINFO_COOKIELIST));
+    }
 }
 
-echo PHP_EOL, 'To remove the test row, run this in Workbench:', PHP_EOL,
-    "  DELETE FROM aegis_web.contact_requests WHERE id = {$row['id']};", PHP_EOL;
+// Accents, quotes and HTML on purpose: they are what breaks when something is badly set up
+$name = "TEST D'Águila " . bin2hex(random_bytes(4));
+$form = ['company' => '<b>Example</b> Fibre Ltd', 'name' => $name, 'phone' => '+44 7700 900123', 'email' => 'a?bcc=b@example.com', 'service' => 'several', 'message' => "Línea 1\nLínea 2 😀", 'privacy' => '1'];
+$find = $db->prepare('SELECT * FROM contact_requests WHERE name = ?');
+$read = function () use ($find, $name): array {
+    $find->execute([$name]);
+    return $find->fetchAll();
+};
+
+echo 'Form', PHP_EOL;
+$visitor = new Visitor();
+$visitor->get('/es')->post('/es/contacto', $form);
+check('the form leads to the thank-you page', [$visitor->status, $visitor->location] === [303, '/es/gracias']);
+$rows = $read();
+check('there is exactly one row', count($rows) === 1);
+$row = $rows[0];
+$id = $row['id'];
+check('every field is the one sent', array_intersect_key($row, $form) === array_intersect_key($form, $row));
+check('status is new and language is es', [$row['status'], $row['language']] === ['new', 'es']);
+check('both dates are from just now, in UTC', abs(time() - strtotime($row['created_at'] . ' UTC')) < 60 && $row['privacy_accepted_at'] === $row['created_at']);
+
+echo 'Login', PHP_EOL;
+$owner = new Visitor();
+$owner->get('/es/panel/entrar');
+$before = $owner->sessionId();
+$owner->post('/es/panel/entrar', ['password' => 'wrong']);
+check('a wrong password does not get in', $owner->status === 422 && $owner->get('/es/panel')->location === '/es/panel/entrar');
+$owner->get('/es/panel/entrar')->post('/es/panel/entrar', ['password' => PASSWORD]);
+check('the right one does', [$owner->status, $owner->location] === [303, '/es/panel']);
+check('the session number changes', $owner->sessionId() !== $before);
+check('the wrong attempts are forgotten', (int) $db->query("SELECT COUNT(*) FROM login_attempts WHERE ip = '127.0.0.1'")->fetchColumn() === 0);
+
+echo 'Panel', PHP_EOL;
+$owner->get('/es/panel');
+check('the list shows it, with its HTML as text', $owner->status === 200 && str_contains($owner->html, e($name)) && str_contains($owner->html, e($form['company'])) && !str_contains($owner->html, '<b>Example'));
+check('filtering by another status hides it', !str_contains($owner->get('/es/panel?status=closed')->html, e($name)));
+check('odd addresses do not break it', $owner->get('/es/panel?status[]=x&p=-9')->status === 200 && $owner->get('/es/panel?p=999999999')->status === 200);
+check('a message that does not exist leads to the list', $owner->get('/es/panel/mensaje?id=999999999')->location === '/es/panel' && $owner->get('/es/panel/mensaje?id[]=1')->location === '/es/panel');
+$owner->get("/es/panel/mensaje?id=$id");
+check('the message shows everything', $owner->status === 200 && str_contains($owner->html, e($form['message'])) && str_contains($owner->html, 'tel:+447700900123') && str_contains($owner->html, 'mailto:a%3Fbcc%3Db@example.com'));
+
+$owner->post('/es/panel/estado', ['id' => $id, 'status' => 'closed'], 'made-up');
+check('without a valid token the status does not change', $read()[0]['status'] === 'new');
+$owner->post('/es/panel/estado', ['id' => $id, 'status' => 'nope']);
+check('a made-up status is ignored', $read()[0]['status'] === 'new');
+$owner->post('/es/panel/estado', ['id' => $id, 'status' => 'contacted']);
+check('the status is saved', $read()[0]['status'] === 'contacted' && str_contains($owner->get("/es/panel/mensaje?id=$id")->html, 'Estado guardado'));
+
+$owner->get("/es/panel/borrar?id=$id");
+check('opening the delete page deletes nothing', $owner->status === 200 && count($read()) === 1);
+$owner->post('/es/panel/borrar', ['id' => $id], 'made-up');
+check('without a valid token it is not deleted', count($read()) === 1);
+
+$stranger = new Visitor();
+$stranger->get('/es')->post('/es/panel/borrar', ['id' => $id]);
+check('without logging in it is not deleted', $stranger->location === '/es/panel/entrar' && count($read()) === 1);
+
+$owner->get("/es/panel/borrar?id=$id")->post('/es/panel/borrar', ['id' => $id]);
+check('confirming deletes it', $owner->location === '/es/panel' && count($read()) === 0);
+
+$owner->get('/es/panel')->post('/es/panel/salir', []);
+check('after logging out the panel is closed', $owner->get('/es/panel')->location === '/es/panel/entrar');
+
+echo 'Limits', PHP_EOL;
+$guesser = new Visitor();
+$guesser->get('/panel/login');
+for ($i = 1; $i <= 5; $i++) {
+    $guesser->post('/panel/login', ['password' => "guess $i"]);
+}
+check('the fifth wrong password still answers', $guesser->status === 422);
+$guesser->post('/panel/login', ['password' => PASSWORD]);
+check('after five, not even the right one gets in', $guesser->status === 429 && $guesser->get('/panel')->location === '/panel/login');
+check('insisting does not make the wait longer', (int) $db->query("SELECT COUNT(*) FROM login_attempts WHERE ip = '127.0.0.1'")->fetchColumn() === 5);
+(new LoginAttempt())->deleteFrom('127.0.0.1');
+
+// On the user's computer the site has its own database user. A host usually has a single one
+if (str_starts_with($db->query('SELECT CURRENT_USER()')->fetchColumn(), 'aegis_web@')) {
+    try {
+        $db->exec("UPDATE contact_requests SET company = 'x' WHERE id = 0");
+        check('the site cannot rewrite messages', false);
+    } catch (PDOException $error) {
+        check('the site cannot rewrite messages', in_array($error->errorInfo[1], [1142, 1143], true));
+    }
+}
+
+echo PHP_EOL, 'Everything is fine, and the test message has been deleted.', PHP_EOL;

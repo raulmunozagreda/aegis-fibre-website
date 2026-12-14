@@ -1,6 +1,6 @@
 # 002 · Plan
 
-**State:** draft, waiting for the user's approval (14/12/2026).
+**State:** approved by the user on 14/12/2026.
 
 ## Routes
 
@@ -19,6 +19,7 @@ Addresses only carry the number of the message, never the contractor's details.
 
 | File | What it does | R |
 |---|---|---|
+| `app/core/PrivateController.php` | what the login and the panel share: HTTPS, no copies, failures | 6 |
 | `app/controllers/LoginController.php` | log in and out | 1 |
 | `app/controllers/PanelController.php` | list, message, status and delete. Its constructor asks for the session, so no page can forget it | 1–6 |
 | `app/services/Auth.php` | password, session, 30 minutes, attempts | 1 |
@@ -42,7 +43,8 @@ single user with every permission.
 
 | Decision | Rejected | Why |
 |---|---|---|
-| Password hash in `config.php` | A `users` table | One user. Nothing to register, and reading the database gives no way in |
+| Password hash in `config/panel.php`, made by the command | A `users` table | One user. Nothing to register, and reading the database gives no way in |
+| A file of its own for the hash | Inside `config.php`, as first planned | Nothing to paste by hand, and the database password is not touched |
 | Attempts counted by address | One count for everybody | Otherwise anyone could lock the owner out by failing on purpose |
 | Password of 12 characters or more | Codes by email or phone | The free host may not send email |
 | New session number at login | Keeping the visitor's | Someone who knew the old number would be inside too (session fixation) |
