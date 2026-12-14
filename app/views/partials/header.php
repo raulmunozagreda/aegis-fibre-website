@@ -8,6 +8,7 @@
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="<?= e(t('nav.label')) ?>">
+      <a href="<?= e(url('home')) ?>#about"><?= e(t('nav.about')) ?></a>
       <a href="<?= e(url('home')) ?>#services"><?= e(t('nav.services')) ?></a>
       <a href="<?= e(url('home')) ?>#how-we-work"><?= e(t('nav.how')) ?></a>
       <a href="<?= e(url($page, otherLang())) ?>" lang="<?= e(otherLang()) ?>" hreflang="<?= e(otherLang()) ?>" aria-label="<?= e(t('nav.switch_label')) ?>"><?= e(t('nav.switch')) ?></a>

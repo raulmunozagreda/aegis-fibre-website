@@ -13,7 +13,7 @@ if (!calm) {
     }
   }, { rootMargin: '0px 0px -10% 0px' })
 
-  for (const block of document.querySelectorAll('.service__text, .services > h2, .section > h2, .section > .lead, .contact > *')) {
+  for (const block of document.querySelectorAll('.service__text, .services > h2, .section > h2, .eyebrow, .about > *, .section > .lead, .contact > *')) {
     // What is already on screen is left alone: hiding it now would be a flash
     if (block.getBoundingClientRect().top < window.innerHeight) continue
     // The class is added here and not in the HTML: if this file fails, nothing stays hidden

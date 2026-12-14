@@ -55,4 +55,6 @@ Each feature with its tasks, and the decisions taken along the way.
   The panel marks them and the user deletes them: one that became a job may have to be kept.
 - Civils: the company can arrange them through its contacts, so the site says "arranged", not
   that its own team does them.
+- Texts are short, with the words of the trade and like a company, not chatty. No figures,
+  projects or certificates until there are real ones.
 - Look: the curved bands of the shield on every photo, strong navy blocks and large headings. No line drawn over the home photo (user, 14/12).

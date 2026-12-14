@@ -19,4 +19,11 @@
     <dt><?= e(t('contact.phone')) ?></dt>
     <dd><a href="<?= e(phoneHref(company('phone'))) ?>"><?= e(company('phone')) ?></a></dd>
   </dl>
+  <h2><?= e(t('legal.photos')) ?></h2>
+  <p><?= e(t('legal.photos_text')) ?></p>
+  <ul>
+<?php /* The licence of these two asks for the author, the source and the licence in sight */ ?>
+    <li><?= e(t('service.ducts.title')) ?>: <a href="https://www.flickr.com/photos/107803477@N08/14440378770">BDUK broadband</a>, btphotosbduk, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+    <li><?= e(t('service.cabling.title')) ?>: <a href="https://www.flickr.com/photos/59595815@N03/48844065221">Splicing fiber optic cables</a>, MTA C&amp;D – East Side Access, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+  </ul>
 </article>

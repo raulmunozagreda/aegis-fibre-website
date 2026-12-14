@@ -14,6 +14,10 @@ gets in touch. Every message is stored in the database. The company does not wor
 - [ ] At 375 px, the "Contact us" button is visible without scrolling.
 - [ ] The phone number is a `tel:` link that starts the call on a mobile.
 
+**R13 · About us.** Who the company is, after the first screen (asked by the user, 14/12/2026).
+- [ ] Every fact comes from the user or from the company register. No years, figures, projects or
+      certificates until they are given.
+
 **R2 · Services.** Three: plans, TRR and A55 · cabling, blowing and splicing · installations for the
 contractor's customers, in homes and businesses.
 - [ ] Each one explains what it includes and has a button that opens the form with that
@@ -43,7 +47,7 @@ skipped.
 - [ ] The legal information has room for what a UK Ltd must show: legal name, registration
       number, place of registration and registered office.
 
-**R7 · Always-visible menu.** Fixed top bar with the logo, Services, How we work, the language,
+**R7 · Always-visible menu.** Fixed top bar with the logo, About us, Services, How we work, the language,
 the phone and the "Contact us" button, which leads to the contact section.
 - [ ] It stays visible while scrolling, on every page.
 - [ ] Clicking a link scrolls to its section, and the bar does not cover the heading.
