@@ -26,6 +26,9 @@ C:/xampp/php/php.exe tests/run.php                 # PHP tests: the gate
 node --test                                        # JS tests (*.test.mjs), once there are any
 ```
 
+`C:/xampp/php/php.exe tests/submit.php` sends a made-up request and looks for it in the real
+database. Run it by hand when the form or the table changes: it leaves a test row.
+
 MySQL is the Windows service `MySQL80` (port 3306), the one Workbench uses. **Do not start
 XAMPP's MySQL**: it is MariaDB and fights for the same port.
 
@@ -75,6 +78,11 @@ Every task ends with its explanation in the spec's `code.md`.
 The main session coordinates and talks to the user. **Do small work directly and launch an agent only when it is worth it**, such as the final
 review. Agents do not see the conversation, so give them the request, the decisions and the
 paths to read. A small change (a text, a colour) is done directly, without a spec.
+
+## Git
+
+The user has approved a local commit each time a task closes, without asking (14/12/2026).
+**Pushing to GitHub always needs their OK.**
 
 ## STATUS.md
 

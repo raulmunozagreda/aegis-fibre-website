@@ -21,14 +21,14 @@ date.
       Done when: there is a test for every criterion of R4 and R5 that does not need MySQL.
 - [x] **T7 · Live validation with JS.** *(R12)*
       Done when: its seven criteria are met, and PHP and JS pass the same cases.
-- [ ] **T8 · Store in MySQL.** The user creates the database in Workbench with the script and
+- [x] **T8 · Store in MySQL.** The user creates the database in Workbench with the script and
       puts their password in `config/config.php`. *(R3, R4)*
       Done when: `tests/submit.php` finds the request in the table, and with MySQL badly
       configured the normal message is shown.
-- [ ] **T9 · Dynamic parts.** Fibre line, sections appearing, and menu marking the
+- [x] **T9 · Dynamic parts.** Fibre line, sections appearing, and menu marking the
       section. *(R9)*
       Done when: its five criteria are met, also without JS and with reduced motion.
-- [ ] **T10 · Privacy and legal information.** *(R6)*
+- [x] **T10 · Privacy and legal information.** *(R6)*
       Done when: they exist in both languages and what is missing shows as `[PENDING]`.
 - [ ] **T11 · Review.** The `reviewer` goes through every R and the security.
       Done when: `VERDICT: APPROVED`.

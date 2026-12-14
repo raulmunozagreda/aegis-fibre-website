@@ -7,6 +7,11 @@ return [
         'port' => 3306,
         'name' => 'aegis_web',
         'user' => 'aegis_web',
-        'password' => '',
+
+        // Replace only the line in the middle. Written this way, the password can have
+        // quotes or any other symbol.
+        'password' => <<<'PASSWORD'
+PASTE_IT_HERE
+PASSWORD,
     ],
 ];

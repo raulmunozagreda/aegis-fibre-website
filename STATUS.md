@@ -15,9 +15,9 @@ Each feature with its tasks, and the decisions taken along the way.
 - [x] T5 · Home page
 - [x] T6 · Server validation and protection
 - [x] T7 · Live validation with JS
-- [ ] T8 · Store in MySQL
-- [ ] T9 · Dynamic parts
-- [ ] T10 · Privacy and legal information
+- [x] T8 · Store in MySQL
+- [x] T9 · Dynamic parts
+- [x] T10 · Privacy and legal information
 - [ ] T11 · Review
 
 ## Decisions
@@ -35,5 +35,7 @@ Each feature with its tasks, and the decisions taken along the way.
   the duct from one chamber to the next. **A55**: document made when civils are needed to go on,
   for example when the TRR finds a blockage and the rope cannot pass.
 - "How we work" is one short paragraph, not a list of steps (asked by the user).
+- Requests that do not become a job are deleted after 12 months, as the privacy policy says.
+  Nothing does it automatically yet: by hand in Workbench until the panel exists.
 - Civils: the company can arrange them through its contacts, so the site says "arranged", not
   that its own team does them.

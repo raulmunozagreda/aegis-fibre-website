@@ -133,3 +133,53 @@ answer the same. If they drift apart, a test fails.
 
 **For screen readers:** `aria-invalid` says the field is wrong, `aria-describedby` links it to
 its message and `aria-live` reads the message when it appears.
+
+## T8 · The database
+
+**`sql/schema.sql`** creates the table and a user for the site. That user can only `SELECT` and
+`INSERT`: if someone got in through the site, they could not delete requests or see other
+databases. With `root` they could do anything.
+
+**`ENUM('new', 'contacted', 'closed')`**: MySQL itself rejects any other value, even if the PHP
+had a mistake. The phone is text and not a number because a number loses the `+` and the zeros at
+the start.
+
+**`Database::connection()`** connects only when it is needed, so opening the home page does not
+touch MySQL. `config/config.php` has the password and is not in git.
+
+**The trap:** `utf8mb4`. MySQL's old `utf8` cannot store emojis, and a message with one would be
+lost.
+
+**`tests/submit.php`** makes the whole trip with the real database. It is separate from the other
+tests because it leaves a row behind, which the site's user is not allowed to delete.
+
+## T9 · Dynamic parts
+
+**The fibre line** is an SVG on top of the photo, and it is animated with CSS only. The trick:
+`stroke-dasharray: 1` turns the line into a single dash as long as itself, and
+`stroke-dashoffset` pushes it out of sight. Bringing the offset back to 0 looks like drawing.
+
+**The trap:** the photo is cropped differently on each screen. The SVG uses the photo's own
+coordinates (1600 × 1400) and is cropped the same way: `slice` and `YMax` in the SVG are the
+`cover` and `100%` of the photo. If the photo changes, the path has to be drawn again.
+
+**`IntersectionObserver`**, in `animations.js`, is the browser telling us when something enters
+the screen. The old way was to listen to every scroll movement and measure, which makes phones
+slow. It is used twice: to show the sections and to mark the menu.
+
+**The rule behind it all:** the normal state is the finished one. JS adds the class that hides
+a block, so if the file fails, nothing stays hidden. And with "reduce motion" on in the system,
+the animations do not exist at all: some people get dizzy with them.
+
+## T10 · Legal pages
+
+**`legal.php`** shows what GOV.UK asks of a Ltd's website: registered name, number, where it is
+registered, registered office, and that it is a limited company. The details come from
+`config/company.php`, and a test fails if one of them is missing.
+
+**`privacy.php`** goes through a list of parts (`who`, `what`, `why`...) and prints the texts of
+each one, so both languages always have the same structure. It says only what the site really
+does: if the form asks for something new, or analytics are added, **this page has to change**.
+
+**The only cookie** is the session one, which the CSRF token needs. It is strictly necessary, so
+the law does not ask for a cookie banner.
