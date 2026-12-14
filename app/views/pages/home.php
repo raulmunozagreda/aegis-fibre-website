@@ -4,10 +4,19 @@
     <p class="lead"><?= e(t('home.lead')) ?></p>
     <a class="button button--large" href="#quote"><?= e(t('nav.quote')) ?></a>
   </div>
-  <img class="hero__photo" src="/img/photos/hero-1600.webp"
+  <div class="hero__picture">
+  <img src="/img/photos/hero-1600.webp"
        srcset="/img/photos/hero-800.webp 800w, /img/photos/hero-1600.webp 1600w"
        sizes="(min-width: 960px) 55vw, 100vw"
        width="1600" height="1400" alt="<?= e(t('home.photo_alt')) ?>" fetchpriority="high">
+    <!-- Drawn over the photo, in its same 1600 × 1400 coordinates: up the pole from the
+         street, across to the house and down to the door. A new photo needs a new path. -->
+    <svg class="fibre" viewBox="0 0 1600 1400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="fibre__edge" pathLength="1" d="M775 1330V862Q775 842 755 850Q575 925 396 874Q384 872 384 890V1130Q384 1150 366 1156L346 1164"/>
+      <path class="fibre__light" pathLength="1" d="M775 1330V862Q775 842 755 850Q575 925 396 874Q384 872 384 890V1130Q384 1150 366 1156L346 1164"/>
+      <circle class="fibre__end" cx="346" cy="1164" r="18"/>
+    </svg>
+  </div>
 </section>
 
 <section class="section" id="services">

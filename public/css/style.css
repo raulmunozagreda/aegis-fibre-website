@@ -211,7 +211,10 @@ img { max-width: 100%; }
 .section--navy h2, .section--navy h3 { color: #fff; }
 
 .hero__text { padding: 40px var(--gutter); }
-.hero__photo { display: block; width: 100%; height: 56vw; object-fit: cover; }
+.hero__picture { position: relative; height: 62vw; }
+/* Both are cropped the same way, so the line always matches the photo */
+.hero__picture img, .fibre { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__picture img { object-fit: cover; object-position: 50% 100%; }
 
 .services { display: grid; gap: 48px; margin-top: 32px; }
 .service { display: flex; flex-direction: column; align-items: flex-start; }
@@ -265,8 +268,9 @@ img { max-width: 100%; }
 @media (min-width: 960px) {
   .section { padding-block: 96px; }
   .hero { display: grid; grid-template-columns: 45fr 55fr; align-items: center; }
-  .hero__text { padding: 48px 48px 48px max(var(--gutter), (100vw - 1200px) / 2 + var(--gutter)); }
-  .hero__photo { height: min(640px, calc(100vh - var(--header-height))); }
+  /* 111.11% of this 45% column is half the page. 100vw would count the scrollbar too. */
+  .hero__text { padding: 48px 48px 48px max(var(--gutter), 111.11% - 600px + var(--gutter)); }
+  .hero__picture { height: min(640px, calc(100vh - var(--header-height))); }
   .hero h1 { font-size: clamp(2.75rem, 4.4vw, 4rem); }
   .services { grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .contact { grid-template-columns: 2fr 3fr; gap: 72px; }
@@ -310,3 +314,44 @@ img { max-width: 100%; }
 .field--check label { flex: 1; }
 .field--check .field__error { width: 100%; }
 .notice a { color: inherit; white-space: nowrap; }
+
+/* Dynamic parts ----------------------------------------------------------
+   The normal state is the finished one. Only people who accept motion see how
+   it gets there, so without animations nothing is missing. */
+
+.fibre path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.fibre__edge { stroke: rgb(20 65 100 / 75%); stroke-width: 30; }
+.fibre__light { stroke: #7df0f7; stroke-width: 14; }
+.fibre__end { fill: #fff; stroke: #7df0f7; stroke-width: 12; transform-box: fill-box; transform-origin: center; }
+
+@media (min-width: 960px) {
+  .fibre__edge { stroke-width: 18; }
+  .fibre__light { stroke-width: 8; }
+}
+
+.site-nav a[aria-current] { color: var(--teal-dark); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fibre path { animation: fibre-draw 2.6s 0.5s cubic-bezier(0.45, 0, 0.3, 1) backwards; }
+  .fibre__end { animation: fibre-arrive 0.5s 3s ease-out backwards; }
+
+  .can-appear { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .is-waiting { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes fibre-draw { from { stroke-dashoffset: 1; } }
+@keyframes fibre-arrive { from { opacity: 0; transform: scale(0.2); } 60% { transform: scale(1.5); } }
+
+/* Printing does not scroll, so nothing would ever appear */
+@media print { .is-waiting { opacity: 1; transform: none; } }
+
+/* Legal pages ------------------------------------------------------------ */
+
+.prose > * { max-width: 65ch; }
+.prose h1 { max-width: none; }
+.prose h2 { margin: 2.5rem 0 0.5rem; font-size: 1.375rem; }
+.prose ul { padding-left: 1.25rem; }
+.prose address { font-style: normal; }
+.prose a { overflow-wrap: anywhere; }
+.prose dt { color: var(--navy); font-weight: 700; }
+.prose dd { margin: 0 0 1rem; }

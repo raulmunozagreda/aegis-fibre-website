@@ -23,12 +23,12 @@ final class PageController extends Controller
 
     public function privacy(): void
     {
-        $this->view('draft', ['title' => t('privacy.title')]);
+        $this->view('privacy', ['title' => t('privacy.title')]);
     }
 
     public function legal(): void
     {
-        $this->view('draft', ['title' => t('legal.title')]);
+        $this->view('legal', ['title' => t('legal.title')]);
     }
 
     public function notFound(): void

@@ -86,6 +86,12 @@ return [
         $photos = array_map('basename', glob(dirname(__DIR__) . '/public/img/photos/*'));
         same([], array_values(array_filter($photos, fn ($photo) => !str_contains($credits, "`$photo`"))));
     },
+    'the legal page has what a UK Ltd must show' => function () {
+        $html = renderPage('legal');
+        foreach (['name', 'registration_number', 'registration_place', 'registered_office', 'vat_number'] as $key) {
+            same(true, hasCompany($key) && str_contains($html, e(company($key))), "$key:");
+        }
+    },
     'tList() returns every numbered text, in order' => function () {
         lang('en');
         same(7, count(tList('service.street.item')));

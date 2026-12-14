@@ -17,6 +17,7 @@
   <script src="<?= e(asset('js/menu.js')) ?>" defer></script>
 <?php if ($page === 'home'): ?>
   <script src="<?= e(asset('js/form.js')) ?>" type="module"></script>
+  <script src="<?= e(asset('js/animations.js')) ?>" type="module"></script>
 <?php endif ?>
 </head>
 <body>
