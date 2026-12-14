@@ -26,7 +26,6 @@
     <article class="service">
       <img src="/img/photos/<?= e($name) ?>.webp" width="800" height="600" alt="<?= e(t("service.$name.photo_alt")) ?>" loading="lazy">
       <h3><?= e(t("service.$name.title")) ?></h3>
-      <p><?= e(t("service.$name.text")) ?></p>
       <ul>
 <?php foreach (tList("service.$name.item") as $item): ?>
         <li><?= e($item) ?></li>

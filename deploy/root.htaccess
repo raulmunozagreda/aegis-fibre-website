@@ -1,0 +1,5 @@
+# Goes in htdocs/. This kind of host shows the whole folder to the browser, so every request is
+# sent into public/. That way app/ and config/ cannot be reached.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]

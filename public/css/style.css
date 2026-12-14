@@ -34,11 +34,17 @@ html {
 }
 
 body {
+  /* On short pages the content grows, so the footer stays at the bottom of the screen */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: var(--paper);
   color: var(--text);
   font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif;
 }
+
+main { flex: 1 0 auto; }
 
 h1, h2 {
   margin: 0 0 1rem;
@@ -216,7 +222,6 @@ img { max-width: 100%; }
 .services { display: grid; gap: 48px; margin-top: 32px; }
 .service { display: flex; flex-direction: column; align-items: flex-start; }
 .service img { width: 100%; height: auto; margin-bottom: 20px; border-radius: var(--radius); }
-.service p { margin: 0 0 0.75rem; }
 .service ul { margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .service li { position: relative; padding: 6px 0 6px 28px; }
 /* A short piece of fibre instead of a bullet */
