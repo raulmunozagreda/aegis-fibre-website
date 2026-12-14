@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class QuoteController extends Controller
+final class ContactController extends Controller
 {
     public function send(): void
     {
@@ -13,24 +13,30 @@ final class QuoteController extends Controller
             return;
         }
 
-        $data = QuoteValidator::clean($_POST);
+        $data = ContactValidator::clean($_POST);
+
+        // PHP throws away the whole form when it is bigger than post_max_size
+        if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+            $this->showForm($data, [], 'form.too_big', 413);
+            return;
+        }
 
         if (!csrfIsValid($_POST['csrf'] ?? null)) {
             $this->showForm($data, [], 'form.expired', 403);
             return;
         }
 
-        $errors = QuoteValidator::errors($data);
+        $errors = ContactValidator::errors($data);
         if ($errors !== []) {
             $this->showForm($data, $errors, 'form.has_errors', 422);
             return;
         }
 
         try {
-            (new QuoteRequest())->save($data, lang());
+            (new ContactRequest())->save($data, lang());
         } catch (Throwable $error) {
             // The class says what failed. The message could carry customer data.
-            error_log('Quote request not saved: ' . $error::class . ' ' . $error->getCode());
+            error_log('Contact request not saved: ' . $error::class . ' ' . $error->getCode());
             $this->showForm($data, [], 'form.not_saved', 503);
             return;
         }

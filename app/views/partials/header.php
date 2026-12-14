@@ -10,7 +10,6 @@
     <nav class="site-nav" id="site-nav" aria-label="<?= e(t('nav.label')) ?>">
       <a href="<?= e(url('home')) ?>#services"><?= e(t('nav.services')) ?></a>
       <a href="<?= e(url('home')) ?>#how-we-work"><?= e(t('nav.how')) ?></a>
-      <a href="<?= e(url('home')) ?>#contact"><?= e(t('nav.contact')) ?></a>
       <a href="<?= e(url($page, otherLang())) ?>" lang="<?= e(otherLang()) ?>" hreflang="<?= e(otherLang()) ?>" aria-label="<?= e(t('nav.switch_label')) ?>"><?= e(t('nav.switch')) ?></a>
     </nav>
 
@@ -27,10 +26,7 @@
     </span>
 <?php endif ?>
 
-    <a class="button site-header__quote" href="<?= e(url('home')) ?>#quote">
-      <span class="only-narrow"><?= e(t('nav.quote_short')) ?></span>
-      <span class="only-wide"><?= e(t('nav.quote')) ?></span>
-    </a>
+    <a class="button site-header__contact" href="<?= e(url('home')) ?>#contact"><?= e(t('nav.contact_us')) ?></a>
 
     <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="<?= e(t('nav.menu')) ?>">
       <span></span><span></span><span></span>

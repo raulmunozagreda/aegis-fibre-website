@@ -9,8 +9,12 @@ function setOpen(open) {
   toggle.setAttribute('aria-expanded', String(open))
 }
 
-toggle.addEventListener('click', () => {
-  setOpen(toggle.getAttribute('aria-expanded') === 'false')
+toggle.addEventListener('click', (event) => {
+  const open = toggle.getAttribute('aria-expanded') === 'false'
+  setOpen(open)
+  // The links come before the button in the HTML, so Tab would skip them. detail is 0 when
+  // the click comes from the keyboard.
+  if (open && event.detail === 0) nav.querySelector('a').focus()
 })
 
 nav.addEventListener('click', (event) => {

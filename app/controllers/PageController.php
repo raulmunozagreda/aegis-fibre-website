@@ -10,10 +10,16 @@ final class PageController extends Controller
         $service = $_GET['service'] ?? null;
         $this->view('home', [
             'title' => t('home.title'),
-            'values' => QuoteValidator::clean(['service' => in_array($service, SERVICES, true) ? $service : '']),
+            'values' => ContactValidator::clean(['service' => in_array($service, WORK_TYPES, true) ? $service : '']),
             'errors' => [],
             'notice' => null,
         ]);
+    }
+
+    // After an error the address bar shows the URL of the form. Opening it again leads here.
+    public function backToForm(): void
+    {
+        $this->redirect(url('home') . '#form');
     }
 
     public function thanks(): void

@@ -34,9 +34,14 @@ return [
         same(null, $router->match('GET', '/nope'));
         same(null, $router->match('POST', '/'));
     },
+    'the address of the form works with GET and POST' => function () {
+        $router = new Router(routes());
+        same('contact', $router->match('POST', '/es/contacto')['name']);
+        same('contact_back', $router->match('GET', '/es/contacto')['name']);
+    },
     'a 404 keeps the language of its URL' => function () {
         same('es', Router::languageOf('/es/nope'));
-        same('en', Router::languageOf('/estimate'));
+        same('en', Router::languageOf('/nope'));
     },
     'the missing text detector finds one on each side' => function () {
         same(['a', 'b'], missingTexts(['a' => '1', 'c' => '1'], ['b' => '1', 'c' => '1']));
@@ -73,9 +78,9 @@ return [
         lang('en');
     },
     'a service button opens the form with it selected, and a made-up one selects none' => function () {
-        $_GET = ['service' => 'business'];
-        same(1, preg_match('/<option value="business" selected>/', renderPage('home')));
-        foreach (['nope', ['home']] as $bad) {
+        $_GET = ['service' => 'cabling'];
+        same(1, preg_match('/<option value="cabling" selected>/', renderPage('home')));
+        foreach (['nope', ['cabling']] as $bad) {
             $_GET = ['service' => $bad];
             same(0, preg_match('/<option[^>]* selected>/', renderPage('home')));
         }
@@ -94,8 +99,8 @@ return [
     },
     'tList() returns every numbered text, in order' => function () {
         lang('en');
-        same(7, count(tList('service.street.item')));
-        same(t('service.street.item_1'), tList('service.street.item')[0]);
+        same(5, count(tList('service.ducts.item')));
+        same(t('service.ducts.item_1'), tList('service.ducts.item')[0]);
         same([], tList('nope'));
     },
     'e() turns HTML into text' => function () {

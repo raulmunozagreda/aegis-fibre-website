@@ -2,7 +2,7 @@
   <div class="hero__text">
     <h1><?= e(t('home.heading')) ?></h1>
     <p class="lead"><?= e(t('home.lead')) ?></p>
-    <a class="button button--large" href="#quote"><?= e(t('nav.quote')) ?></a>
+    <a class="button button--large" href="#contact"><?= e(t('nav.contact_us')) ?></a>
   </div>
   <div class="hero__picture">
   <img src="/img/photos/hero-1600.webp"
@@ -32,7 +32,7 @@
         <li><?= e($item) ?></li>
 <?php endforeach ?>
       </ul>
-      <a class="button button--quiet" href="<?= e(url('home') . "?service=$name#quote") ?>"><?= e(t("service.$name.button")) ?></a>
+      <a class="button button--quiet" href="<?= e(url('home') . "?service=$name#form") ?>"><?= e(t("service.$name.button")) ?></a>
     </article>
 <?php endforeach ?>
   </div>
@@ -70,5 +70,5 @@
       <dd><?= e(t('contact.area_text')) ?></dd>
     </dl>
   </div>
-<?php require dirname(__DIR__) . '/partials/quote-form.php' ?>
+<?php require dirname(__DIR__) . '/partials/contact-form.php' ?>
 </section>

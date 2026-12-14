@@ -9,6 +9,6 @@ They are illustrative: no text may present them as the company's own work, team 
 | File | Author | Link |
 |---|---|---|
 | `hero-800.webp`, `hero-1600.webp` | Bruce Barrow | https://unsplash.com/photos/ugt84GWfaRs |
-| `home.webp` | Samuel Regan-Asante | https://unsplash.com/photos/JJSWWpfkkkk |
-| `business.webp` | Albert Stoynov | https://unsplash.com/photos/yhJVLxcquEY |
-| `street.webp` | Compagnons | https://unsplash.com/photos/4khkLZuJEYI |
+| `installs.webp` | Samuel Regan-Asante | https://unsplash.com/photos/JJSWWpfkkkk |
+| `cabling.webp` | Albert Stoynov | https://unsplash.com/photos/yhJVLxcquEY |
+| `ducts.webp` | Kay Nauwelaerts | https://unsplash.com/photos/lXAb_GGrOBk |
