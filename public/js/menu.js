@@ -17,7 +17,9 @@ toggle.addEventListener('click', (event) => {
   if (open && event.detail === 0) nav.querySelector('a').focus()
 })
 
-nav.addEventListener('click', (event) => {
+// The whole header, not only the menu: "Contact us" is outside it, and the open menu would
+// stay over the section it leads to.
+document.querySelector('.site-header').addEventListener('click', (event) => {
   if (event.target.closest('a')) setOpen(false)
 })
 

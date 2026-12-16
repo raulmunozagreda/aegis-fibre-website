@@ -89,10 +89,14 @@ function companyData(): array
     return $data ??= require dirname(__DIR__, 2) . '/config/company.php';
 }
 
-// '+44 (0)20 1234 5678' → 'tel:+442012345678'. The (0) is not dialled after a prefix.
+// '+44 (0)20 1234 5678' → 'tel:+442012345678'. The (0) is not dialled after a country prefix
+// (+ or 00). Without one, that 0 is part of the number.
 function phoneHref(string $phone): string
 {
-    return 'tel:' . preg_replace('/[^\d+]/', '', str_replace('(0)', '', $phone));
+    if (preg_match('/^\s*(\+|00)/', $phone)) {
+        $phone = str_replace('(0)', '', $phone);
+    }
+    return 'tel:' . preg_replace('/[^\d+]/', '', $phone);
 }
 
 // Without encoding it, an address like 'a?bcc=b@example.com' would add a hidden recipient.
