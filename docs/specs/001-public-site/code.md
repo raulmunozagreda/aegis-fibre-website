@@ -59,9 +59,20 @@ it to stop earlier.
 tells screen readers whether the menu is open. Escape closes it and returns the focus to the
 button.
 
+**Choosing a link closes it.** The listener is on the whole header, because a click on a link
+travels up through its parents. The trap: "Contact us" is in the header but outside the menu. If
+only the menu listened, the page would jump to Contact and the open menu would still be on top
+of its heading. `tests/menu.test.mjs` checks this without a browser, by giving `menu.js` a very
+small stand-in page.
+
 **Without JS.** A one-line script in the `<head>` adds the class `js` to the page. If JS does
 not run, the class is missing, and the CSS shows the links in a second row instead of hiding
 them behind a button that would do nothing.
+
+**The phone link: `phoneHref()`.** A `tel:` link keeps only digits and the `+`. In
+`+44 (0)20 1234 5678` the `(0)` must go, because it is not dialled after a country prefix. In
+`(0)20 1234 5678` there is no prefix and that 0 is needed. So it is only removed when the number
+starts with `+` or `00`. The panel uses the same function for the numbers that contractors type.
 
 ## T4 · Photos
 
@@ -91,21 +102,36 @@ whole screen, but the content stays centred at 1200 px, with no extra `<div>`.
 
 ## T6 · The form reaches PHP
 
-`ContactController::send()` checks four things, in this order:
+`ContactController::send()` goes through these, in this order:
 
 **1. The trap.** There is a "Website" field that people cannot see. Simple bots fill in
 everything, so if it has text, the request is thrown away. The bot is shown the thank-you page,
 so it does not know it failed.
 
-**2. The CSRF token.** Your browser sends its cookies to our site even when
-the form is on *another* site, so another page could send requests in your name. Our form
-carries a secret value that is also kept in the session. The other page cannot read it, so its
-request is rejected.
+Next, `ContactValidator::clean()` keeps only the known fields and trims the spaces around each
+one. It runs before anything is checked, so it must cope with whatever arrives. **The trap:**
+the obvious pattern, `^x+|x+$` ("x at the start, or x at the end"), fails on a very long run of
+spaces in the middle of a text. At every space of the run it tries again to reach the end, which
+takes a very long time, or `preg_replace()` gives up and returns `null` without any warning, and
+the request ended in an error. `x++` never gives back what it has taken, and `(?<!x)` only lets
+it start at the first space of a run, so each run is read once.
 
-**3. The rules**, in `ContactValidator`. It knows nothing about the database or HTML: text goes in
+**2. Too big.** PHP has a limit for what a form can send (`post_max_size`). Above it, PHP does
+not cut the text: it throws the whole form away, and `$_POST` arrives empty, token included.
+Without this check the visitor would be told that the form had expired. It is recognised by an
+empty `$_POST` when the request says it had content (`CONTENT_LENGTH`), and it gets a notice
+asking for a shorter message. What was typed cannot be shown again: PHP never handed it over.
+
+**3. The CSRF token.** A browser sends a site's cookies even when the form is on *another*
+site, so another page could send requests in the visitor's name. Our form carries a secret value
+that is also kept in the session. The other page cannot read it, so its request is rejected.
+
+**4. The rules**, in `ContactValidator`. It knows nothing about the database or HTML: text goes in
 and an error code such as `phone_short` comes out. The message for each code is in `app/lang/`.
 
-**4. Saving**, in `ContactRequest`. The query carries `:name` instead of the value, and MySQL
+**5. The hourly limit**, explained further down.
+
+**6. Saving**, in `ContactRequest`. The query carries `:name` instead of the value, and MySQL
 receives the two separately. That is what stops SQL injection. If it fails, the visitor sees the
 phone number and the technical reason goes only to the log.
 
@@ -136,9 +162,12 @@ its message and `aria-live` reads the message when it appears.
 
 ## T8 · The database
 
-**`sql/schema.sql`** creates the table and a user for the site. That user can only `SELECT` and
-`INSERT`: if someone got in through the site, they could not delete requests or see other
-databases. With `root` they could do anything.
+**`sql/schema.sql`** creates the database, its three tables (the messages, the attempts to log
+into the panel and the attempts of the form) and a user for the site. In the messages that user
+can `SELECT`, `INSERT`, `DELETE` and `UPDATE` one column, `status`; in the other two tables,
+`SELECT`, `INSERT` and `DELETE`. So whoever got in through the site could not rewrite what a
+contractor wrote, change the tables or see other databases, although they could delete messages,
+because the panel needs that. With `root` they could do anything.
 
 **`ENUM('new', 'contacted', 'closed')`**: MySQL itself rejects any other value, even if the PHP
 had a mistake. The phone is text and not a number because a number loses the `+` and the zeros at
@@ -150,22 +179,24 @@ touch MySQL. `config/config.php` has the password and is not in git.
 **The trap:** `utf8mb4`. MySQL's old `utf8` cannot store emojis, and a message with one would be
 lost.
 
-**`tests/submit.php`** makes the whole trip with the real database. It is separate from the other
-tests because it leaves a row behind, which the site's user is not allowed to delete.
+**`tests/submit.php`** makes the whole trip with the real database: it sends a made-up message,
+manages it in the panel and deletes what it wrote. It is separate from the other tests because it
+needs MySQL running.
 
 ## T9 · Dynamic parts
 
-**The fibre line** is an SVG on top of the photo, and it is animated with CSS only. The trick:
-`stroke-dasharray: 1` turns the line into a single dash as long as itself, and
-`stroke-dashoffset` pushes it out of sight. Bringing the offset back to 0 looks like drawing.
-
-**The trap:** the photo is cropped differently on each screen. The SVG uses the photo's own
-coordinates (1600 × 1400) and is cropped the same way: `slice` and `YMax` in the SVG are the
-`cover` and `100%` of the photo. If the photo changes, the path has to be drawn again.
+**The bands of the shield** on the home photo slide in from under the navy, with CSS only.
+`@keyframes sweep-in` says where each band starts (well to the left and transparent) and the
+browser moves it to its normal place. A different `animation-delay` for each one makes them
+arrive one after another, and `backwards` keeps a band hidden while it waits. The trap:
+`:nth-of-type` counts every `path` of the drawing, the navy curve included, so the first band is
+number 2.
 
 **`IntersectionObserver`**, in `animations.js`, is the browser telling us when something enters
-the screen. The old way was to listen to every scroll movement and measure, which makes phones
-slow. It is used twice: to show the sections and to mark the menu.
+the screen. It is used to show the sections as they are reached.
+
+**The mark in the menu** works differently: on every `scroll` and `resize` it looks for the last
+section whose top has gone past a line near the top of the window.
 
 **The rule behind it all:** the normal state is the finished one. JS adds the class that hides
 a block, so if the file fails, nothing stays hidden. And with "reduce motion" on in the system,
@@ -186,9 +217,10 @@ the law does not ask for a cookie banner.
 
 ## T12 · Changes after the first review
 
-**Changing a table that already exists.** `schema.sql` creates everything from scratch, so it is
-no use once the database exists. Each later change goes in a numbered file in `sql/`, which takes an existing
-database from one version to the next. This is called a migration.
+**Changing a database that already exists.** `schema.sql` creates everything from scratch, so it
+is no use once the database exists. Each later change is a numbered file in `sql/` that goes from
+the old version to the new one, such as `sql/004-form-limit.sql`, which adds the table of the
+form limit. This is called a migration.
 
 **The trap with `?:`.** `$message ?: null` looks like "if it is empty, null", but for PHP the
 text `"0"` also counts as empty. A message with just a 0 was lost. Now it compares with `''`.
@@ -232,11 +264,15 @@ the colours changed so that they can be seen on navy.
 whole uploaded folder to the browser, so a `.htaccess` sends every request into `public/`, and
 `app/` and `config/` have a second lock of their own. The password is never in the package.
 
-The package tells search engines not to list the site. Only `--public` removes that, and it refuses
-while any text still has a `[PENDING`.
+The package tells search engines not to list the site. Only `--public` removes that, and it
+refuses while the site would show a `[PENDING`, which can happen in two ways: it is written in a
+text of `app/lang/`, or a detail in `config/company.php` is still `null` and `company()` prints
+`[PENDING: ...]` by itself. `tests/package.test.php` runs a copy of the script in a temporary
+folder, so the real `dist/` is not touched.
 
 `.htaccess` files are settings for Apache, the server most hosts use. PHP's own server, the one
-used while developing, ignores them, so they were tested with a temporary Apache.
+used while developing, ignores them, so the rules of the package were tried on a temporary
+Apache. The later change to the headers, below, was checked on the host.
 
 On a free host the database has a single user with every permission, not our limited one.
 
@@ -252,7 +288,16 @@ visitor writes, but from `company.php`. Otherwise someone could make our site re
 certificate failed, those browsers would not open the site over HTTP.
 
 The headers come from PHP because not every host has the Apache module that `.htaccess` needs.
-Images and CSS do not go through PHP, so they get neither the headers nor the redirect.
+Images, CSS, JS and fonts do not go through PHP: where the host has that module, `.htaccess`
+gives them three of the headers (`X-Content-Type-Options`, `X-Frame-Options` and
+`Referrer-Policy`). They get no `Content-Security-Policy`, no HSTS and no redirect to HTTPS.
+
+**The trap:** `.htaccess` must not add those three to the pages too. On some hosts Apache keeps
+what PHP sends apart from what `.htaccess` sets, and each header arrives twice.
+`<FilesMatch "(?<!\.php)$">` means "any file whose name does not end in `.php`". No Apache runs
+in the tests: `tests/rules.test.php` only reads the file and tries that pattern on every file of
+`public/`. On the host it was checked after uploading: a page, CSS, JavaScript, an image and a font
+get each header once.
 
 ## The limit of the form: `FormLimit` and `FormAttempt`
 

@@ -67,6 +67,15 @@ return [
         same('', $data['name']);
         same(false, isset($data['extra']));
     },
+    'a huge field full of spaces is trimmed, not an error' => function () {
+        // Trimming runs before any length is checked, so it has to cope with whatever arrives
+        foreach ([' ', "\u{a0}"] as $space) {
+            $value = 'a' . str_repeat($space, 8_000_000) . 'a';
+            $clean = ContactValidator::clean(['message' => " $value "])['message'];
+            same(strlen($value), strlen((string) $clean));
+            same('message_long', ContactValidator::errorFor('message', $clean));
+        }
+    },
     'R4: a missing field is not accepted, and its error is next to it' => function () {
         [$status, , $html] = submit(['phone' => ''] + GOOD_FORM);
         same(422, $status);

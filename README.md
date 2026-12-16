@@ -28,12 +28,12 @@ services, models and views.
 
 ## How it was built
 
-It was built with [Claude Code](https://claude.com/claude-code) using spec-driven development:
-spec, approval, plan and tasks, approval, one task at a time with its tests, and a review.
+Built with [Claude Code](https://claude.com/claude-code) using spec-driven development: spec,
+plan and tasks, code with its tests, and review.
 
-Three agents split the work:
+The project has three agents:
 
-- **planner** writes the spec, the plan and the tasks
+- **planner** writes the specs, the plans and the tasks
 - **implementer** does one task, with its test and its explanation
 - **reviewer** checks the result against the spec, and its security, without changing anything
 

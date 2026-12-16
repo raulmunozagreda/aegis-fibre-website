@@ -24,9 +24,17 @@ if (file_exists($dist)) {
     exit("dist/ already exists. Delete it first, so no old files are left inside.\n");
 }
 
-$texts = file_get_contents("$root/app/lang/en.php") . file_get_contents("$root/app/lang/es.php");
-if ($isPublic && str_contains($texts, '[PENDING')) {
-    exit("There is still a [PENDING] in the texts: it cannot be published.\n");
+// A public site must not show [PENDING: ...]. It can be written in a text, or the site prints it
+// by itself for a company detail that is still null.
+if ($isPublic) {
+    $texts = file_get_contents("$root/app/lang/en.php") . file_get_contents("$root/app/lang/es.php");
+    if (str_contains($texts, '[PENDING')) {
+        exit("There is still a [PENDING] in the texts: it cannot be published.\n");
+    }
+    $missing = array_keys(require "$root/config/company.php", null, true);
+    if ($missing !== []) {
+        exit('Missing in config/company.php: ' . implode(', ', $missing) . ". It cannot be published.\n");
+    }
 }
 
 function copyFolder(string $from, string $to): void

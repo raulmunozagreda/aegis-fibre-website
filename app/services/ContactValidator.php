@@ -20,7 +20,9 @@ final class ContactValidator
             $value = is_string($value) ? mb_scrub($value, 'UTF-8') : '';
             // Browsers send line breaks as two characters, but count them as one
             $value = str_replace("\r\n", "\n", $value);
-            $data[$field] = preg_replace('/^[\t\n\x0B\f\r\x{FEFF}\p{Z}]+|[\t\n\x0B\f\r\x{FEFF}\p{Z}]+$/Du', '', $value);
+            // ++ never gives back what it has taken, and (?<!...) only starts at the first space
+            // of a run. Without them a long run of spaces takes too long, or returns null.
+            $data[$field] = preg_replace('/^[\t\n\x0B\f\r\x{FEFF}\p{Z}]++|(?<![\t\n\x0B\f\r\x{FEFF}\p{Z}])[\t\n\x0B\f\r\x{FEFF}\p{Z}]++$/Du', '', $value);
         }
         return $data;
     }

@@ -1,5 +1,7 @@
 # Specs
 
+Updated on 16/12/2026 to match what was built.
+
 One folder per feature, `NNN-name/`, with:
 
 | File | What it says | When it is written |
@@ -9,7 +11,10 @@ One folder per feature, `NNN-name/`, with:
 | `tasks.md` | tasks in order, each with its "Done when" | with the plan |
 | `code.md` | the code explained, in the order it runs | as each task closes |
 
-States: `draft` → `approved` → `done`. One open spec at a time.
+States: `draft` → `approved` → `done`. One open spec at a time. An `idea` has no spec yet.
+
+A later change goes into the spec it changes, `spec.md` first, with new numbers. The numbers of
+requirements (R) and tasks (T) belong to their spec and do not change.
 
 Every requirement (R) has criteria that can be checked. "Works well" cannot; "submitting the
 form without a phone shows the error next to the field" can.

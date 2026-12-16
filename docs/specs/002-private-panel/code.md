@@ -50,6 +50,11 @@ it protects the HTML, not what the link means.
 They are always POST with the CSRF token. The delete link only opens a page that asks: some
 browsers open links in advance, and a link that deleted would do it without anyone clicking.
 
+**Long names on a phone.** A company name typed without spaces is one long word, and on the delete
+page it made the whole page scroll sideways. `overflow-wrap: anywhere` on `.panel-main` lets the
+browser break it, and everything inside the panel inherits it. `break-word` looks the same but is
+not enough inside a grid or a flex row: only `anywhere` also lets those shrink.
+
 In the local database, the user of the site can only change the `status` column:
 `GRANT UPDATE (status)`. Permissions can be given column by column. On the free host there is a
 single user with every permission.

@@ -12,9 +12,13 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L]
 
 <IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "DENY"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # Every file that is not PHP: images, CSS, JS and fonts. The pages already get these from
+    # PHP, and on some hosts setting them here too sends each one twice.
+    <FilesMatch "(?<!\.php)$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set X-Frame-Options "DENY"
+        Header set Referrer-Policy "strict-origin-when-cross-origin"
+    </FilesMatch>
     # validation.js is loaded by form.js without a version, so the browser must always ask
     <FilesMatch "\.js$">
         Header set Cache-Control "no-cache"

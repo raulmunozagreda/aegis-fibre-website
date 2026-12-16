@@ -108,5 +108,10 @@ return [
     },
     'the phone link keeps only what is dialled' => function () {
         same('tel:+442012345678', phoneHref('+44 (0)20 1234 5678'));
+        same('tel:00442012345678', phoneHref('0044 (0)20 1234 5678'), '00 is a prefix too:');
+    },
+    'without a prefix, the 0 in brackets is dialled' => function () {
+        same('tel:02012345678', phoneHref('(0)20 1234 5678'));
+        same('tel:02012345678', phoneHref('(0) 20 1234-5678'));
     },
 ];

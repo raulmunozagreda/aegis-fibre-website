@@ -4,33 +4,35 @@ Each feature with its tasks, and the decisions taken along the way.
 
 ## Features
 
-**Spec 002 · private panel** · [spec](docs/specs/002-private-panel/spec.md) ·
-[plan](docs/specs/002-private-panel/plan.md) · [tasks](docs/specs/002-private-panel/tasks.md) ·
-[code explained](docs/specs/002-private-panel/code.md)
+**Spec 001 · public site and contact form** · [spec](docs/specs/001-public-site/spec.md) · [plan](docs/specs/001-public-site/plan.md) ·
+[tasks](docs/specs/001-public-site/tasks.md) · [code explained](docs/specs/001-public-site/code.md)
 
-- [x] T1 · Login, with a limit of attempts
-- [x] T2 · List with filters, and each message
-- [x] T3 · Change the status and delete
-- [x] T4 · Security review
-
-**Spec 001 · public site and contact form** · [spec](docs/specs/001-public-site/spec.md) ·
-[plan](docs/specs/001-public-site/plan.md) · [tasks](docs/specs/001-public-site/tasks.md) ·
-[code explained](docs/specs/001-public-site/code.md)
-
-- [x] T1 · Skeleton in English and Spanish
+- [x] T1 · Skeleton
 - [x] T2 · Visual base and logo
 - [x] T3 · Fixed menu and footer
-- [x] T4 · Photos, with their credits
+- [x] T4 · Photos
 - [x] T5 · Home page
 - [x] T6 · Server validation and protection
 - [x] T7 · Live validation with JS
 - [x] T8 · Store in MySQL
 - [x] T9 · Dynamic parts
 - [x] T10 · Privacy and legal information
-- [x] T12 · Change of audience to fibre contractors
+- [x] T12 · Change of audience
 - [x] T11 · Review
-- [x] T13 · HTTPS and security headers
-- [x] T14 · Limit of the contact form
+- [x] T15 · About us and company tone
+- [x] T16 · Look of the shield
+- [x] T17 · Photos of rodding and splicing
+- [x] T18 · Test version
+- [x] T13 · HTTPS and headers
+- [x] T14 · Limit of the form
+
+**Spec 002 · private panel** · [spec](docs/specs/002-private-panel/spec.md) · [plan](docs/specs/002-private-panel/plan.md) ·
+[tasks](docs/specs/002-private-panel/tasks.md) · [code explained](docs/specs/002-private-panel/code.md)
+
+- [x] T1 · Login
+- [x] T2 · List and message
+- [x] T3 · Status and delete
+- [x] T4 · Review and upload
 
 ## Decisions
 

@@ -70,6 +70,24 @@ return [
     'views escape everything they print' => function () {
         same([], findBreaches('app/views', 'linesUnescaped'));
     },
+    // Reads the rule only: no Apache runs in the tests
+    '001 R14: .htaccess adds its headers to files, and leaves the pages to PHP' => function () {
+        $htaccess = file_get_contents(dirname(__DIR__) . '/public/.htaccess');
+        $headers = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy'];
+        foreach ($headers as $header) {
+            same(1, substr_count($htaccess, "Header set $header "), "$header:");
+        }
+        $block = '/<FilesMatch "([^"]+)">\s*' . implode('', array_map(fn ($header) => "Header set $header [^\\n]*\\s*", $headers)) . '<\/FilesMatch>/';
+        same(1, preg_match($block, $htaccess, $found), 'the three together, inside a FilesMatch:');
+
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(dirname(__DIR__) . '/public', FilesystemIterator::SKIP_DOTS));
+        foreach ($files as $file) {
+            if ($file->getFilename() === '.htaccess') {
+                continue;
+            }
+            same($file->getExtension() !== 'php', preg_match("#{$found[1]}#", $file->getFilename()) === 1, $file->getFilename() . ':');
+        }
+    },
     'config.php, the one with the keys, is out of git' => function () {
         $lines = file(dirname(__DIR__) . '/.gitignore', FILE_IGNORE_NEW_LINES);
         same(true, in_array('config/config.php', array_map('trim', $lines), true));

@@ -17,7 +17,8 @@
 /* It changes something, so it must be a button, but it reads as one more link */
 .link-button { padding: 0; border: 0; background: none; color: var(--teal-dark); font: inherit; text-decoration: underline; cursor: pointer; }
 
-.panel-main { width: 100%; max-width: calc(1000px + 2 * var(--gutter)); margin: 0 auto; padding: 32px var(--gutter) 64px; }
+/* anywhere: a long name without spaces is broken instead of widening the page on a phone */
+.panel-main { width: 100%; max-width: calc(1000px + 2 * var(--gutter)); margin: 0 auto; padding: 32px var(--gutter) 64px; overflow-wrap: anywhere; }
 .panel-main .notice { margin-bottom: 24px; }
 .notice--good { border-left-color: var(--right); background: #eaf5ee; color: #12522d; }
 
