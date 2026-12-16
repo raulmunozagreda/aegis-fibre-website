@@ -13,7 +13,7 @@ RewriteRule ^ index.php [L]
 
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Frame-Options "DENY"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
     # validation.js is loaded by form.js without a version, so the browser must always ask
     <FilesMatch "\.js$">

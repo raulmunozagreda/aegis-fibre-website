@@ -98,6 +98,13 @@ $read = function () use ($find, $name): array {
     return $find->fetchAll();
 };
 
+// Messages sent by hand from this computer in the last hour would count for the limit
+try {
+    (new FormAttempt())->deleteFrom('127.0.0.1');
+} catch (PDOException) {
+    // The table is missing. It is reported at the end, under Limits
+}
+
 echo 'Form', PHP_EOL;
 $visitor = new Visitor();
 $visitor->get('/es')->post('/es/contacto', $form);
@@ -172,6 +179,27 @@ $tryAfter = function (array $minutesAgo) use ($db, $guesser): int {
 check('the block lasts 15 minutes from the last attempt', $tryAfter([27, 26, 25, 24, 14]) === 429);
 check('and then it ends', $tryAfter([27, 26, 25, 24, 16]) === 422);
 (new LoginAttempt())->deleteFrom('127.0.0.1');
+
+try {
+    (new FormAttempt())->deleteFrom('127.0.0.1');
+} catch (PDOException) {
+    check('the table of the form limit exists (run sql/004-form-limit.sql)', false);
+}
+$sendAfter = function (int $sent, int $minutesAgo) use ($db, $form): int {
+    (new FormAttempt())->deleteFrom('127.0.0.1');
+    for ($i = 0; $i < $sent; $i++) {
+        $db->exec("INSERT INTO form_attempts (ip, created_at) VALUES ('127.0.0.1', NOW() - INTERVAL $minutesAgo MINUTE)");
+    }
+    $sender = new Visitor();
+    return $sender->get('/es')->post('/es/contacto', $form)->status;
+};
+$deleteMessage = $db->prepare('DELETE FROM contact_requests WHERE name = ?');
+check('the sixth message in an hour is not stored', $sendAfter(5, 1) === 429 && count($read()) === 0);
+check('the fifth one is', $sendAfter(4, 1) === 303 && count($read()) === 1);
+$deleteMessage->execute([$name]);
+check('after an hour it can be sent again', $sendAfter(5, 61) === 303 && count($read()) === 1);
+$deleteMessage->execute([$name]);
+(new FormAttempt())->deleteFrom('127.0.0.1');
 
 // On the user's computer the site has its own database user. A host usually has a single one
 if (str_starts_with($db->query('SELECT CURRENT_USER()')->fetchColumn(), 'aegis_web@')) {
