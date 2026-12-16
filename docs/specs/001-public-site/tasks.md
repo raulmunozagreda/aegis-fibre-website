@@ -30,7 +30,8 @@ never change: tests and `code.md` use them.
       test of their own.
 - [x] **T7 · Live validation with JS.** *(R12)*
       Done when: its seven criteria are met, and PHP and JS pass the same cases.
-      The screen reader criterion has not been tried with one.
+      The screen reader criterion was checked in Chrome's accessibility tree, not with a screen
+      reader.
 - [x] **T8 · Store in MySQL.** The user creates the database in Workbench with the script and
       puts their password in `config/config.php`. *(R3, R4)*
       Done when: `tests/submit.php` finds the request in the table, and with MySQL badly
@@ -46,9 +47,8 @@ never change: tests and `code.md` use them.
 - [x] **T11 · Review.** Every R and the security.
       Done when: the review ends with `VERDICT: APPROVED`.
       Outcome: approved on 16/12/2026, in a second round. The first asked for fixes to the mobile
-      menu, the packaging script and several statements in `code.md`. Still to be tried by hand:
-      the screen reader and the animation. The call from the phone number, the form and the panel
-      work on a mobile.
+      menu, the packaging script and several statements in `code.md`. On a mobile, the call from
+      the phone number, the animation, the form and the panel work.
 
 ## Changes after the first build (14/12/2026)
 

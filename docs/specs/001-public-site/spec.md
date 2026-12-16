@@ -67,7 +67,7 @@ working area and the form.
 - [x] Phone and email can be clicked (`tel:` and `mailto:`).
 
 **R9 · Dynamic page with JS.** No libraries.
-- [ ] On the home page, the bands of the shield slide in from under the navy. (They replace the
+- [x] On the home page, the bands of the shield slide in from under the navy. (They replace the
       fibre line first drawn over the photo, 14/12/2026.)
 - [x] Sections appear smoothly as they are reached.
 - [x] The menu marks the section being viewed.
@@ -96,7 +96,8 @@ are the company's own.
 - [x] The message says how to fix it, in the page's language, and does not rely on colour
       alone.
 - [x] Submitting with errors does not send, and the cursor goes to the first wrong field.
-- [ ] A screen reader reads the error of each field.
+- [x] A screen reader reads the error of each field. (Checked in Chrome's accessibility tree:
+      each field is exposed as invalid, with its message. Not tried with a screen reader.)
 - [x] JS and the server accept and reject the same things.
 
 **R14 · HTTPS and headers** (asked by the user, 16/12/2026).
