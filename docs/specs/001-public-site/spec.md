@@ -16,7 +16,7 @@ gets in touch. Every message is stored in the database. The company does not wor
 
 **R1 · Home page.** Explains what the company does and leads to the form.
 - [x] At 375 px, the "Contact us" button is visible without scrolling.
-- [ ] The phone number is a `tel:` link that starts the call on a mobile.
+- [x] The phone number is a `tel:` link that starts the call on a mobile.
 
 **R13 · About us.** Who the company is, after the first screen (asked by the user, 14/12/2026).
 - [x] It comes after the first screen, in both languages, and the menu leads to it.

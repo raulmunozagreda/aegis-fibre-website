@@ -51,7 +51,7 @@ without Workbench or phpMyAdmin. One single user: the owner.
 - [x] If something fails, a plain page is shown, with no technical details.
 
 **R7 · Use.** For a phone too, in the languages of the rest of the site.
-- [ ] At 375 px every panel page can be used without scrolling sideways.
+- [x] At 375 px every panel page can be used without scrolling sideways.
 - [x] Everything can be done with the keyboard.
 - [x] Everything works with JS disabled.
 - [x] Every page and notice is in English and Spanish, and switching language keeps the page.

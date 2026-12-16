@@ -47,7 +47,8 @@ never change: tests and `code.md` use them.
       Done when: the review ends with `VERDICT: APPROVED`.
       Outcome: approved on 16/12/2026, in a second round. The first asked for fixes to the mobile
       menu, the packaging script and several statements in `code.md`. Still to be tried by hand:
-      the screen reader, the animation, the call from the phone number and the panel at 375 px.
+      the screen reader and the animation. The call from the phone number, the form and the panel
+      work on a mobile.
 
 ## Changes after the first build (14/12/2026)
 
