@@ -14,7 +14,7 @@ foreach (['company_required', 'company_long', 'name_required', 'name_long', 'pho
 <form class="contact-form" id="form" method="post" action="<?= e(url('contact')) ?>#form" data-messages="<?= e(json_encode($messages)) ?>">
   <h3><?= e(t('form.title')) ?></h3>
 <?php if ($notice !== null): ?>
-  <p class="notice" role="alert"><?= e(t($notice)) ?><?php if ($notice === 'form.not_saved'): ?> <a href="<?= e(phoneHref(company('phone'))) ?>"><?= e(company('phone')) ?></a><?php endif ?></p>
+  <p class="notice" role="alert"><?= e(t($notice)) ?><?php if (in_array($notice, ['form.not_saved', 'form.too_many'], true)): ?> <a href="<?= e(phoneHref(company('phone'))) ?>"><?= e(company('phone')) ?></a><?php endif ?></p>
 <?php endif ?>
   <?= csrfField() ?>
 

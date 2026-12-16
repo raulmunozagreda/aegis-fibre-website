@@ -8,6 +8,15 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 // Error details are for the developer. On a real host they only go to the log.
 ini_set('display_errors', PHP_SAPI === 'cli-server' ? '1' : '0');
 
+array_map('header', securityHeaders($_SERVER));
+
+// Before the session, so that its cookie never travels without HTTPS. 308 keeps a POST as POST.
+$secure = httpsRedirect($_SERVER, PHP_SAPI);
+if ($secure !== null) {
+    header("Location: $secure", true, 308);
+    exit;
+}
+
 session_start([
     'cookie_httponly' => true, // JS cannot read the cookie
     'cookie_samesite' => 'Lax',

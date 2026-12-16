@@ -11,12 +11,6 @@ abstract class PrivateController extends Controller
     {
         parent::__construct($page);
 
-        // PHP's own server, the one used on the user's computer, has no HTTPS
-        if (PHP_SAPI !== 'cli-server' && !isHttps($_SERVER)) {
-            $this->redirect('https://' . parse_url(company('site_url'), PHP_URL_HOST) . url('panel'));
-            exit;
-        }
-
         header('Cache-Control: no-store'); // the Back button shows nothing after logging out
         header('X-Robots-Tag: noindex, nofollow');
 

@@ -129,6 +129,34 @@ function isHttps(array $server): bool
         || ($server['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 }
 
+// Where to send a visit that came without HTTPS, or null if it can be answered.
+function httpsRedirect(array $server, string $sapi): ?string
+{
+    // PHP's own server, the one used while developing, has no HTTPS
+    if ($sapi === 'cli-server' || isHttps($server)) {
+        return null;
+    }
+    // The host comes from company.php, never from the request: the visitor writes that one
+    $path = '/' . ltrim($server['REQUEST_URI'] ?? '', '/');
+    return 'https://' . parse_url(company('site_url'), PHP_URL_HOST) . $path;
+}
+
+// Sent from PHP so that they do not depend on how the host has set up Apache.
+function securityHeaders(array $server): array
+{
+    $headers = [
+        'X-Frame-Options: DENY', // no other site can put ours in a frame and steal clicks
+        "Content-Security-Policy: frame-ancestors 'none'", // the same, for current browsers
+        'X-Content-Type-Options: nosniff',
+        'Referrer-Policy: strict-origin-when-cross-origin',
+    ];
+    // HSTS: for a year the browser goes straight to HTTPS. Browsers ignore it over HTTP.
+    if (isHttps($server)) {
+        $headers[] = 'Strict-Transport-Security: max-age=31536000';
+    }
+    return $headers;
+}
+
 // Type of work in the panel. The form calls the last one 'Several of these', after the others.
 function workName(string $service): string
 {

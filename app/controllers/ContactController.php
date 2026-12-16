@@ -32,6 +32,12 @@ final class ContactController extends Controller
             return;
         }
 
+        // Only now: a form with mistakes is not a message and does not use up the limit
+        if (!FormLimit::allow($_SERVER['REMOTE_ADDR'])) {
+            $this->showForm($data, [], 'form.too_many', 429);
+            return;
+        }
+
         try {
             (new ContactRequest())->save($data, lang());
         } catch (Throwable $error) {

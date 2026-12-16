@@ -239,3 +239,29 @@ while any text still has a `[PENDING`.
 used while developing, ignores them, so they were tested with a temporary Apache.
 
 On a free host the database has a single user with every permission, not our limited one.
+
+## HTTPS and headers
+
+`index.php` does both before starting the session. A visit over HTTP is answered with a 308 to
+HTTPS. 308 and not 301 because it keeps a POST as a POST.
+
+**The trap:** the address to go to is not taken from the `Host` header of the request, which the
+visitor writes, but from `company.php`. Otherwise someone could make our site redirect to theirs.
+
+**HSTS** tells the browser to go straight to HTTPS for a year. It is hard to take back: if the
+certificate failed, those browsers would not open the site over HTTP.
+
+The headers come from PHP because not every host has the Apache module that `.htaccess` needs.
+Images and CSS do not go through PHP, so they get neither the headers nor the redirect.
+
+## The limit of the form: `FormLimit` and `FormAttempt`
+
+Five messages an hour from the same address. Only a form that is about to be saved counts. As in
+the login, the attempt is written down **before** counting, so requests sent at the same time see
+each other.
+
+If the check itself fails, the message goes through: losing a customer is worse than some spam.
+The login does the opposite. The catch is that without the table there is no limit and only the
+error log says so.
+
+An IP address is personal data, which is why the privacy policy mentions it.

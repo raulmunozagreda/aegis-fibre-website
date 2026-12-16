@@ -10,12 +10,12 @@ require_once __DIR__ . '/form.test.php';
 const PANEL_HASH = '$2y$04$abcdefghijklmnopqrstuuMDyOYJVcXmqSmYWxgqMHPdYzHBhm2Wa'; // of no password
 
 // Returns [status, location, html, headers].
-function visit(string $path, ?array $post = null): array
+function visit(string $path, ?array $post = null, array $send = []): array
 {
     startTestServer();
     $headers = '';
     $curl = curl_init(TEST_URL . $path);
-    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HEADERFUNCTION => function ($curl, $line) use (&$headers) {
+    curl_setopt_array($curl, [CURLOPT_HTTPHEADER => $send, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HEADERFUNCTION => function ($curl, $line) use (&$headers) {
         $headers .= $line;
         return strlen($line);
     }]);
@@ -88,6 +88,24 @@ return [
         foreach ([[], ['HTTPS' => ''], ['HTTPS' => 'off'], ['HTTP_X_FORWARDED_PROTO' => 'http']] as $server) {
             same(false, isHttps($server));
         }
+    },
+    '001 R14: a visit without HTTPS is sent to the host of company.php, with its path' => function () {
+        $host = parse_url(company('site_url'), PHP_URL_HOST);
+        $request = ['REQUEST_URI' => '/es/privacidad?a=1', 'HTTP_HOST' => 'evil.example'];
+        same("https://$host/es/privacidad?a=1", httpsRedirect($request, 'apache2handler'));
+        same("https://$host/evil.example", httpsRedirect(['REQUEST_URI' => '//evil.example'], 'apache2handler'));
+        same(null, httpsRedirect(['HTTPS' => 'on'] + $request, 'apache2handler'));
+        same(null, httpsRedirect($request, 'cli-server'));
+    },
+    '001 R14: every page has the security headers, and HSTS only over HTTPS' => function () {
+        foreach (['/', '/es/contacto', '/panel/login', '/panel', '/nope'] as $path) {
+            $headers = visit($path)[3];
+            foreach (securityHeaders([]) as $header) {
+                same(true, str_contains($headers, "$header\r\n"), "$path $header:");
+            }
+            same(false, str_contains($headers, 'Strict-Transport-Security'), "$path:");
+        }
+        same(true, str_contains(visit('/', send: ['X-Forwarded-Proto: https'])[3], 'Strict-Transport-Security: max-age='));
     },
     'R6: no public page links to the panel' => function () {
         foreach (['/', '/es', '/privacy', '/legal', '/thank-you', '/nope'] as $path) {

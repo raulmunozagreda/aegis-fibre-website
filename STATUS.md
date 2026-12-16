@@ -29,6 +29,8 @@ Each feature with its tasks, and the decisions taken along the way.
 - [x] T10 · Privacy and legal information
 - [x] T12 · Change of audience to fibre contractors
 - [x] T11 · Review
+- [x] T13 · HTTPS and security headers
+- [x] T14 · Limit of the contact form
 
 ## Decisions
 

@@ -9,7 +9,7 @@ In the order it runs. To try it: `http://localhost:8000/es/panel`.
 is added and the check is forgotten, that page would be open to everybody. A test visits every
 panel address without a session to make sure.
 
-`PrivateController` also does what the login and the panel share: HTTPS, telling the browser not to
+`PrivateController` also does what the login and the panel share: telling the browser not to
 keep copies, and catching any failure without showing technical details.
 
 ## The password: `tools/panel-password.php` and `Auth`

@@ -90,6 +90,18 @@ are the company's own.
 - [ ] A screen reader reads the error of each field.
 - [ ] JS and the server accept and reject the same things.
 
+**R14 · HTTPS and headers** (asked by the user, 16/12/2026).
+- [ ] A visit without HTTPS is sent to HTTPS, at the host written in `company.php`, except with
+      PHP's own server.
+- [ ] Over HTTPS, pages send HSTS.
+- [ ] Every page sends from PHP headers that stop framing and type guessing, and limit the
+      referrer.
+
+**R15 · Limit of the form** (asked by the user, 16/12/2026).
+- [ ] At most 5 messages an hour from the same connection. The next one is not stored and the
+      phone number is shown.
+- [ ] Forms with mistakes do not count, and the privacy policy says the address is kept.
+
 ## Out of scope
 
 Quotes, and anything aimed at households.

@@ -36,6 +36,11 @@ date.
 - [x] **T11 · Review.** The `reviewer` goes through every R and the security.
       Done when: `VERDICT: APPROVED`.
 
+- [x] **T13 · HTTPS and headers.** *(R14)*
+      Done when: the tests pass.
+- [x] **T14 · Limit of the form.** *(R15)*
+      Done when: `tests/submit.php` passes.
+
 | R | Tasks | | R | Tasks |
 |---|---|---|---|---|
 | 1 | T2, T5 | | 7 | T3 |
@@ -44,3 +49,4 @@ date.
 | 4 | T6, T8 | | 10 | T1, T3 |
 | 5 | T6 | | 11 | T4 |
 | 6 | T3, T6, T10 | | 12 | T7 |
+| 14 | T13 | | 15 | T14 |
