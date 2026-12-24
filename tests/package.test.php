@@ -27,6 +27,7 @@ function packageCopy(array $details, string $text = 'Hello', bool $public = true
     $said = stream_get_contents($pipes[1]) . stream_get_contents($pipes[2]);
     proc_close($process);
     $made = is_dir("$root/dist");
+    $tables = $made ? file_get_contents("$root/dist/tables.sql") : '';
 
     $inside = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($inside as $item) {
@@ -34,10 +35,16 @@ function packageCopy(array $details, string $text = 'Hello', bool $public = true
     }
     rmdir($root);
 
-    return [$said, $made];
+    return [$said, $made, $tables];
 }
 
 return [
+    '004 R9: the tables of the upload name no database, references included' => function () {
+        [, , $tables] = packageCopy(MADE_UP_DETAILS);
+        same(false, str_contains($tables, 'aegis_web.'), 'no database name:');
+        same(substr_count($tables, 'CREATE TABLE'), substr_count($tables, 'ENGINE=InnoDB'), 'all InnoDB:');
+        same(true, strpos($tables, 'EXISTS clients') < strpos($tables, 'EXISTS jobs'), 'parents first:');
+    },
     '001 R16: with everything filled in, it can be prepared as public' => function () {
         [$said, $made] = packageCopy(MADE_UP_DETAILS);
         same(true, $made && str_contains($said, 'dist/ is ready') && !str_contains($said, 'TEST version'), $said);

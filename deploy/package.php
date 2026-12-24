@@ -74,12 +74,13 @@ file_put_contents("$dist/htdocs/.htaccess", $htaccess);
 
 // The host creates the database and its user, so only the tables are needed. The ones
 // that are already there stay as they are. The collation
-// is one that both MySQL and MariaDB have.
+// is one that both MySQL and MariaDB have. The database of the host has another name, so
+// references lose it too, and they only work between InnoDB tables.
 preg_match_all('/CREATE TABLE.*?\n\);/s', file_get_contents("$root/sql/schema.sql"), $found);
 $tables = array_map(fn ($sql) => replaceOnce(
-    replaceOnce($sql, 'CREATE TABLE aegis_web.', 'CREATE TABLE IF NOT EXISTS '),
+    str_replace('REFERENCES aegis_web.', 'REFERENCES ', replaceOnce($sql, 'CREATE TABLE aegis_web.', 'CREATE TABLE IF NOT EXISTS ')),
     "\n);",
-    "\n) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n"
+    "\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n"
 ), $found[0]);
 file_put_contents("$dist/tables.sql", implode("\n", $tables));
 
