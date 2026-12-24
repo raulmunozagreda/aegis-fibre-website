@@ -156,10 +156,12 @@ function configFile(string $name): string
     return $name === 'config.php' ? $config : dirname($config) . "/$name";
 }
 
-// The demo is on only where this file exists (spec 006): made-up data and no password.
+// The demo is on only where this file says so (spec 006): made-up data and no password. An upload
+// does not delete old files, so turning it off has to be written down, not left out.
 function isDemo(): bool
 {
-    return is_file(configFile('demo.php'));
+    $file = configFile('demo.php');
+    return is_file($file) && (require $file) === true;
 }
 
 // Some hosts receive the HTTPS visit in another machine, which passes it on with a header.

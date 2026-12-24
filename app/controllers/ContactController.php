@@ -41,6 +41,10 @@ final class ContactController extends Controller
         try {
             // Before saving: a restore that was due would otherwise wipe this message right after
             DemoData::restoreIfDue();
+            if (DemoData::isFull('contact_requests')) {
+                $this->showForm($data, [], 'demo.full', 429);
+                return;
+            }
             $id = (new ContactRequest())->save($data, lang());
         } catch (Throwable $error) {
             // The class says what failed. The message could carry customer data.

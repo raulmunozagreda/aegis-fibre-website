@@ -6,6 +6,8 @@ declare(strict_types=1);
 final class DemoData
 {
     public const SECONDS = 3600;
+    // Per table. Anyone can write in the demo, and the host is small
+    public const MAX_ROWS = 200;
 
     private const COMPANIES = ['Northline Fibre', 'Brightway Networks', 'Thames Duct Services', 'Harbour Telecom',
         'Elmstead Connect', 'Redbridge Cabling', 'Kestrel Broadband', 'Oakfield Utilities'];
@@ -20,6 +22,10 @@ final class DemoData
     public static function restoreIfDue(): void
     {
         if (!isDemo()) {
+            // So that switching the demo on again restores at once, and shows no real data
+            if (is_file(configFile('demo-restored'))) {
+                unlink(configFile('demo-restored'));
+            }
             return;
         }
         $stamp = fopen(configFile('demo-restored'), 'c+');
@@ -35,6 +41,12 @@ final class DemoData
         } finally {
             fclose($stamp);
         }
+    }
+
+    // True if the demo takes no more rows in that table. The real site has no such limit.
+    public static function isFull(string $table): bool
+    {
+        return isDemo() && (new Demo())->count($table) >= self::MAX_ROWS;
     }
 
     // Dates hang from $now, so that the demo never looks old.

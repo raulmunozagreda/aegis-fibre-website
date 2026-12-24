@@ -291,6 +291,7 @@ return [
     'home.kicker' => 'Subcontractor for fibre contractors',
     'cta.title' => 'Have a fibre project?',
     'cta.button' => 'Let’s talk',
+    'demo.full' => 'The demo is full. It goes back to the start within an hour.',
     'demo.notice' => 'Demo: all the data is made up.',
     'demo.try' => 'Private panel demo',
     'demo.enter' => 'Enter the demo',

@@ -42,6 +42,12 @@ final class ConvertController extends OwnerController
             return;
         }
 
+        if (DemoData::isFull('jobs') || ($mode === 'new' && DemoData::isFull('clients'))) {
+            $this->flash('demo.full');
+            $this->showForm($message, $mode, $job, $client, [], 429);
+            return;
+        }
+
         $result = ConvertMessage::run($message['id'], $mode === 'existing' ? (int) $job['client_id'] : null, $client, $job);
         if ($result === null) {
             $this->gone('panel', 'panel.not_found');

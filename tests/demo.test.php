@@ -11,6 +11,27 @@ return [
         DemoData::restoreIfDue(); // the database of the tests does not exist: trying it would throw
         same(false, is_file(configFile('demo-restored')));
     },
+    'R1: the demo is on only if demo.php returns true' => function () {
+        $before = getenv('APP_CONFIG');
+        $folder = sys_get_temp_dir() . '/aegis-demo-' . bin2hex(random_bytes(4));
+        mkdir($folder);
+        putenv("APP_CONFIG=$folder/config.php");
+        try {
+            file_put_contents("$folder/demo.php", '<?php return false;');
+            same(false, isDemo());
+            file_put_contents("$folder/demo-restored", (string) time());
+            DemoData::restoreIfDue();
+            same(false, is_file("$folder/demo-restored"), 'the old stamp goes:');
+            same(false, DemoData::isFull('clients'), 'no limit on the real site:');
+            file_put_contents("$folder/demo.php", '<?php return true;');
+            clearstatcache();
+            same(true, isDemo());
+        } finally {
+            putenv($before === false ? 'APP_CONFIG' : "APP_CONFIG=$before");
+            array_map('unlink', glob("$folder/*"));
+            rmdir($folder);
+        }
+    },
     'R3: the made-up data cannot reach anyone' => function () {
         $rows = DemoData::rows(time());
         foreach ([...$rows['contact_requests'], ...$rows['clients']] as $row) {

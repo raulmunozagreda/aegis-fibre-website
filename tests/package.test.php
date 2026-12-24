@@ -7,7 +7,7 @@ declare(strict_types=1);
 const MADE_UP_DETAILS = ['name' => 'Example Ltd', 'phone' => '+44 7700 900123', 'vat_number' => 'GB 000 0000 00', 'site_url' => 'http://localhost:8000'];
 
 // Returns [what the script said, whether it made dist/].
-function packageCopy(array $details, string $text = 'Hello', bool $public = true): array
+function packageCopy(array $details, string $text = 'Hello', bool $public = true, bool $demo = false): array
 {
     $root = sys_get_temp_dir() . '/aegis-package-' . bin2hex(random_bytes(4));
     foreach (['app/lang', 'config', 'deploy', 'public', 'sql'] as $folder) {
@@ -22,12 +22,14 @@ function packageCopy(array $details, string $text = 'Hello', bool $public = true
     file_put_contents("$root/config/config.example.php", '<?php return [];');
     file_put_contents("$root/config/company.php", '<?php return ' . var_export($details, true) . ';');
 
-    $command = [PHP_BINARY, "$root/deploy/package.php", 'https://example.test', ...($public ? ['--public'] : [])];
+    $command = [PHP_BINARY, "$root/deploy/package.php", 'https://example.test', ...($public ? ['--public'] : []), ...($demo ? ['--demo'] : [])];
     $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $said = stream_get_contents($pipes[1]) . stream_get_contents($pipes[2]);
     proc_close($process);
     $made = is_dir("$root/dist");
     $tables = $made ? file_get_contents("$root/dist/tables.sql") : '';
+
+    $switch = $made ? require "$root/dist/htdocs/config/demo.php" : null;
 
     $inside = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($inside as $item) {
@@ -35,7 +37,7 @@ function packageCopy(array $details, string $text = 'Hello', bool $public = true
     }
     rmdir($root);
 
-    return [$said, $made, $tables];
+    return [$said, $made, $tables, $switch];
 }
 
 return [
@@ -44,6 +46,10 @@ return [
         same(false, str_contains($tables, 'aegis_web.'), 'no database name:');
         same(substr_count($tables, 'CREATE TABLE'), substr_count($tables, 'ENGINE=InnoDB'), 'all InnoDB:');
         same(true, strpos($tables, 'EXISTS clients') < strpos($tables, 'EXISTS jobs'), 'parents first:');
+    },
+    '006 R1: every package says if the demo is on, so that an upload can turn it off' => function () {
+        same(false, packageCopy(MADE_UP_DETAILS)[3]);
+        same(true, packageCopy(MADE_UP_DETAILS, demo: true)[3]);
     },
     '001 R16: with everything filled in, it can be prepared as public' => function () {
         [$said, $made] = packageCopy(MADE_UP_DETAILS);

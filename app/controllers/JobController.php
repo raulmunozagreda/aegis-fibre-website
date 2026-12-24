@@ -46,6 +46,11 @@ final class JobController extends OwnerController
             $this->showForm(null, $data, $errors, $status);
             return;
         }
+        if (DemoData::isFull('jobs')) {
+            $this->flash('demo.full');
+            $this->showForm(null, $data, [], 429);
+            return;
+        }
         $id = (new Job())->create($data);
         $this->flash('panel.job_saved');
         $this->redirect(pageUrl('panel_job', ['id' => $id]));
@@ -107,6 +112,11 @@ final class JobController extends OwnerController
         $error = $body === '' ? 'note_required' : (mb_strlen($body, 'UTF-8') > self::NOTE_LENGTH ? 'note_long' : null);
         if (!$valid || $error !== null) {
             $this->showJob($job, $body, $error, $valid ? 422 : 403);
+            return;
+        }
+        if (DemoData::isFull('job_notes')) {
+            $this->flash('demo.full');
+            $this->showJob($job, $body, null, 429);
             return;
         }
         (new JobNote())->add($job['id'], $body);

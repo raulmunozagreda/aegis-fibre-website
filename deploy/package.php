@@ -63,9 +63,8 @@ $company = file_get_contents("$root/config/company.php");
 file_put_contents("$dist/htdocs/config/company.php", replaceOnce($company, "'http://localhost:8000'", "'$url'"));
 
 // Made-up data and a panel without password (spec 006)
-if ($isDemo) {
-    file_put_contents("$dist/htdocs/config/demo.php", "<?php\nreturn true;\n");
-}
+// Written in both cases, so that an upload replaces what the host had
+file_put_contents("$dist/htdocs/config/demo.php", '<?php return ' . var_export($isDemo, true) . ";\n");
 
 // Second lock, in case the rules of the main .htaccess ever stop working
 foreach (['app', 'config'] as $folder) {

@@ -8,6 +8,15 @@ final class Demo
     // Children first, so that no foreign key stops the deletion
     private const TABLES = ['job_notes', 'job_phases', 'jobs', 'clients', 'contact_requests'];
 
+    public function count(string $table): int
+    {
+        // A table name cannot be a placeholder: only the ones of the list
+        if (!in_array($table, self::TABLES, true)) {
+            throw new InvalidArgumentException('table');
+        }
+        return (int) Database::connection()->query("SELECT COUNT(*) FROM $table")->fetchColumn();
+    }
+
     // $rows: table => list of rows. Saved whole, or not at all.
     public function replace(array $rows): void
     {

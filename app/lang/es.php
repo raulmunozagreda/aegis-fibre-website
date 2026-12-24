@@ -291,6 +291,7 @@ return [
     'home.kicker' => 'Subcontrata para contratistas de fibra',
     'cta.title' => '¿Tienes un proyecto de fibra?',
     'cta.button' => 'Hablemos',
+    'demo.full' => 'La demo está llena. Vuelve al principio en menos de una hora.',
     'demo.notice' => 'Demo: todos los datos son inventados.',
     'demo.try' => 'Demo del panel privado',
     'demo.enter' => 'Entrar a la demo',

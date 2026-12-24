@@ -34,6 +34,11 @@ final class ClientController extends OwnerController
             $this->showForm(null, $data, $errors, $valid ? 422 : 403);
             return;
         }
+        if (DemoData::isFull('clients')) {
+            $this->flash('demo.full');
+            $this->showForm(null, $data, [], 429);
+            return;
+        }
         $id = (new Client())->create($data);
         $this->flash('panel.client_saved');
         $this->redirect(pageUrl('panel_client', ['id' => $id]));
