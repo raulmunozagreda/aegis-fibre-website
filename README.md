@@ -84,6 +84,9 @@ to ensure everything functioned properly.
 
 ## Tests
 
+GitHub Actions runs the PHP tests, on PHP 8.2, and the JavaScript tests on every push and pull
+request.
+
 ```bash
 php tests/run.php      # PHP, no database needed
 node --test            # JavaScript validation
