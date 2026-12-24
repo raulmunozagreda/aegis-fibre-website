@@ -292,7 +292,7 @@ return [
     'cta.title' => 'Have a fibre project?',
     'cta.button' => 'Let’s talk',
     'demo.notice' => 'Demo: all the data is made up.',
-    'demo.try' => 'Try the private panel',
+    'demo.try' => 'Private panel demo',
     'demo.enter' => 'Enter the demo',
     'demo.warning' => 'No password needed. Please do not type real data: other visitors can see it. Everything goes back to the start every hour.',
 ];

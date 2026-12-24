@@ -33,7 +33,7 @@
   </nav>
 <?php endif ?>
   <main id="main" class="panel-main">
-<?php if (isDemo()): $layoutName = 'panel'; require __DIR__ . '/partials/demo-bar.php'; endif ?>
+<?php if (isDemo()): require __DIR__ . '/partials/demo-bar.php'; endif ?>
 <?php if ($notice !== null): ?>
     <p class="notice<?php if (in_array($notice, GOOD_NOTICES, true)): ?> notice--good<?php endif ?>" role="alert"><?= e(t($notice)) ?></p>
 <?php endif ?>

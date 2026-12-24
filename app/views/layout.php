@@ -24,7 +24,6 @@
   <a class="skip-link" href="#main"><?= e(t('nav.skip')) ?></a>
 <?php require __DIR__ . '/partials/header.php' ?>
   <main id="main">
-<?php if (isDemo()): $layoutName = 'public'; require __DIR__ . '/partials/demo-bar.php'; endif ?>
 <?= $content ?>
   </main>
 <?php require __DIR__ . '/partials/footer.php' ?>
