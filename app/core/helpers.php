@@ -155,6 +155,12 @@ function configFile(string $name): string
     return $name === 'config.php' ? $config : dirname($config) . "/$name";
 }
 
+// The demo is on only where this file exists (spec 006): made-up data and no password.
+function isDemo(): bool
+{
+    return is_file(configFile('demo.php'));
+}
+
 // Some hosts receive the HTTPS visit in another machine, which passes it on with a header.
 function isHttps(array $server): bool
 {

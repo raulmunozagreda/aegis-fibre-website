@@ -393,3 +393,7 @@ img { max-width: 100%; }
 .prose a { overflow-wrap: anywhere; }
 .prose dt { color: var(--navy); font-weight: 700; }
 .prose dd { margin: 0 0 1rem; }
+
+/* Demo notice (spec 006), under the header of both the site and the panel */
+.demo-bar { margin: 0; padding: 10px var(--gutter); background: var(--navy); color: #fff; font-size: 0.9rem; text-align: center; }
+.demo-bar a { margin-left: 8px; color: #fff; font-weight: 700; }

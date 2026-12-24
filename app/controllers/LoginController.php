@@ -25,6 +25,7 @@ final class LoginController extends PrivateController
             $this->showForm($error, $error === 'panel.blocked' ? 429 : 422);
             return;
         }
+        DemoData::restoreIfDue();
         $this->redirect(Auth::destination($_GET['id'] ?? null));
     }
 

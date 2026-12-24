@@ -10,3 +10,7 @@ Thumbs.db
 
 # Made by deploy/package.php
 dist/
+
+# Demo mode (spec 006): switched on by hand, never by default
+config/demo.php
+config/demo-restored

@@ -2,6 +2,7 @@
 // Prepares dist/ with what has to be uploaded to the host:
 //   C:/xampp/php/php.exe deploy/package.php https://the-address-of-the-site
 //
+// With --demo the panel opens without password and its data is made up and restored every hour.
 // Search engines are told not to list the site. Only when it is really published, add --public
 //
 // dist/htdocs/    goes inside the host's htdocs folder
@@ -15,10 +16,11 @@ declare(strict_types=1);
 $root = dirname(__DIR__);
 $dist = "$root/dist";
 $url = rtrim($argv[1] ?? '', '/');
-$isPublic = ($argv[2] ?? '') === '--public';
+$isPublic = in_array('--public', $argv, true);
+$isDemo = in_array('--demo', $argv, true);
 
 if (!preg_match('#^https?://[a-z0-9.-]+(:\d+)?$#i', $url)) {
-    exit("Usage: php deploy/package.php https://the-address-of-the-site [--public]\n");
+    exit("Usage: php deploy/package.php https://the-address-of-the-site [--public] [--demo]\n");
 }
 if (file_exists($dist)) {
     exit("dist/ already exists. Delete it first, so no old files are left inside.\n");
@@ -59,6 +61,11 @@ mkdir("$dist/htdocs/config");
 copy("$root/config/config.example.php", "$dist/htdocs/config/config.example.php");
 $company = file_get_contents("$root/config/company.php");
 file_put_contents("$dist/htdocs/config/company.php", replaceOnce($company, "'http://localhost:8000'", "'$url'"));
+
+// Made-up data and a panel without password (spec 006)
+if ($isDemo) {
+    file_put_contents("$dist/htdocs/config/demo.php", "<?php\nreturn true;\n");
+}
 
 // Second lock, in case the rules of the main .htaccess ever stop working
 foreach (['app', 'config'] as $folder) {

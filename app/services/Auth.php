@@ -11,6 +11,14 @@ final class Auth
     // Returns null when the password is right, or the key of the message to show.
     public static function logIn(string $password, string $address): ?string
     {
+        // Anyone may enter the demo: there is nothing real in it
+        if (isDemo()) {
+            session_regenerate_id(true);
+            $_SESSION = [];
+            self::open(self::passwordHash(), time());
+            return null;
+        }
+
         $hash = self::passwordHash();
         if ($hash === null) {
             return 'panel.no_password';
@@ -72,6 +80,9 @@ final class Auth
     // null while tools/panel-password.php has not been run.
     public static function passwordHash(): ?string
     {
+        if (isDemo()) {
+            return 'demo';
+        }
         $file = configFile('panel.php');
         return is_file($file) ? (require $file)['password_hash'] : null;
     }

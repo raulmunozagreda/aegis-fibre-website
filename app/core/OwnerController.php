@@ -16,6 +16,10 @@ abstract class OwnerController extends PrivateController
             $this->redirect(pageUrl('panel_login', $id > 0 ? ['id' => $id] : []));
             exit;
         }
+        // Never on a change, which the restore would wipe before it is made
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            DemoData::restoreIfDue();
+        }
     }
 
     // What was looked for does not exist or has been deleted: back to its list.
