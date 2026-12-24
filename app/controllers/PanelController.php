@@ -11,7 +11,10 @@ final class PanelController extends PrivateController
     {
         parent::__construct($page);
         if (!Auth::isLoggedIn(Auth::passwordHash(), time())) {
-            $this->redirect(url('panel_login'));
+            // The link of the email notice: the login remembers which message it was, as a number
+            // only, so that no address can send the owner somewhere else
+            $id = $page === 'panel_message' ? wholeNumber($_GET['id'] ?? null) : 0;
+            $this->redirect(pageUrl('panel_login', $id > 0 ? ['id' => $id] : []));
             exit;
         }
     }
@@ -27,7 +30,7 @@ final class PanelController extends PrivateController
 
         $total = $status === null ? array_sum($counts) : $counts[$status];
         $pages = max(1, (int) ceil($total / self::PER_PAGE));
-        $number = min($pages, max(1, self::number($_GET['p'] ?? null)));
+        $number = min($pages, max(1, wholeNumber($_GET['p'] ?? null)));
 
         $this->view('panel/list', [
             'title' => t('panel.messages'),
@@ -90,18 +93,12 @@ final class PanelController extends PrivateController
     // The message, or back to the list if it does not exist or has been deleted.
     private function find(mixed $id): array
     {
-        $message = (new ContactRequest())->find(self::number($id));
+        $message = (new ContactRequest())->find(wholeNumber($id));
         if ($message === null) {
             $this->flash('panel.not_found');
             $this->redirect(url('panel'));
             exit;
         }
         return $message;
-    }
-
-    // What comes in the address is text, or even a list. Anything odd becomes 0.
-    private static function number(mixed $value): int
-    {
-        return is_string($value) && preg_match('/^[0-9]{1,9}$/D', $value) ? (int) $value : 0;
     }
 }

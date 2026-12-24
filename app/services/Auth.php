@@ -37,6 +37,13 @@ final class Auth
         return null;
     }
 
+    // Where the login leads: the message of that number, or the list. Never anywhere else.
+    public static function destination(mixed $id): string
+    {
+        $number = wholeNumber($id);
+        return $number > 0 ? pageUrl('panel_message', ['id' => $number]) : url('panel');
+    }
+
     public static function open(string $hash, int $now): void
     {
         $_SESSION['panel'] = ['seen' => $now, 'key' => self::key($hash)];

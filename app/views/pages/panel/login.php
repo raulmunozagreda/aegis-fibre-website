@@ -1,4 +1,4 @@
-<form class="login" method="post" action="<?= e(url('panel_enter')) ?>">
+<form class="login" method="post" action="<?= e(pageUrl('panel_enter', $query)) ?>">
   <h1><?= e(t('panel.log_in')) ?></h1>
   <?= csrfField() ?>
 

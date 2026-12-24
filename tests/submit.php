@@ -142,6 +142,16 @@ check('the right one does', [$owner->status, $owner->location] === [303, '/es/pa
 check('the session number changes', $owner->sessionId() !== $before);
 check('the wrong attempts are forgotten', (int) $db->query("SELECT COUNT(*) FROM login_attempts WHERE ip = '127.0.0.1'")->fetchColumn() === 0);
 
+echo 'Link of the notice', PHP_EOL;
+$reader = new Visitor();
+check('without a session it leads to the login', $reader->get("/panel/message?id=$id")->location === "/panel/login?id=$id");
+$reader->get("/panel/login?id=$id")->post("/panel/login?id=$id", ['password' => 'wrong']);
+check('after a wrong password it is still remembered', str_contains($reader->html, "/panel/login?id=$id"));
+$reader->post("/panel/login?id=$id", ['password' => PASSWORD], 'expired');
+check('and after an expired page', $reader->status === 403 && str_contains($reader->html, "/panel/login?id=$id"));
+check('the right password leads to the message', $reader->post("/panel/login?id=$id", ['password' => PASSWORD])->location === "/panel/message?id=$id");
+check('a deleted one leads to the list', $reader->get('/panel/message?id=999999999')->location === '/panel');
+
 echo 'Panel', PHP_EOL;
 $owner->get('/es/panel');
 check('the list shows it, with its HTML as text', $owner->status === 200 && str_contains($owner->html, e($name)) && str_contains($owner->html, e($form['company'])) && !str_contains($owner->html, '<b>Example'));

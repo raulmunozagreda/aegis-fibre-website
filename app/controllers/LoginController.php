@@ -7,7 +7,7 @@ final class LoginController extends PrivateController
     public function form(): void
     {
         if (Auth::isLoggedIn(Auth::passwordHash(), time())) {
-            $this->redirect(url('panel'));
+            $this->redirect(Auth::destination($_GET['id'] ?? null));
             return;
         }
         $this->showForm($_SESSION['flash'] ?? null, 200);
@@ -25,7 +25,7 @@ final class LoginController extends PrivateController
             $this->showForm($error, $error === 'panel.blocked' ? 429 : 422);
             return;
         }
-        $this->redirect(url('panel'));
+        $this->redirect(Auth::destination($_GET['id'] ?? null));
     }
 
     public function leave(): void
@@ -40,6 +40,12 @@ final class LoginController extends PrivateController
     private function showForm(?string $notice, int $status): void
     {
         $this->page = 'panel_login'; // the language switch cannot lead to a POST address
-        $this->view('panel/login', ['title' => t('panel.log_in'), 'notice' => $notice], $status);
+        // The message the owner was going to, kept while the password is typed
+        $id = wholeNumber($_GET['id'] ?? null);
+        $this->view('panel/login', [
+            'title' => t('panel.log_in'),
+            'notice' => $notice,
+            'query' => $id > 0 ? ['id' => $id] : [],
+        ], $status);
     }
 }

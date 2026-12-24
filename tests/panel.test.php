@@ -35,11 +35,26 @@ return [
             }
             foreach (['en', 'es'] as $lang) {
                 [$status, $location, $html] = visit($route[$lang] . '?id=1', $route['method'] === 'POST' ? ['id' => '1', 'status' => 'closed'] : null);
-                same([303, TEST_URL . url('panel_login', $lang), ''], [$status, $location, $html], "$name $lang:");
+                // Only the address of a message is remembered through the login
+                $back = $name === 'panel_message' ? '?id=1' : '';
+                same([303, TEST_URL . url('panel_login', $lang) . $back, ''], [$status, $location, $html], "$name $lang:");
                 $checked++;
             }
         }
         same(10, $checked);
+    },
+    '003 R3: the login leads to a message or to the list, never elsewhere' => function () {
+        same('/panel/message?id=7', Auth::destination('7'));
+        foreach ([null, '', '0', '-1', '7a', ['7'], 'https://evil.example', '//evil.example', "7\n"] as $odd) {
+            same('/panel', Auth::destination($odd), var_export($odd, true));
+        }
+    },
+    '003 R3: the login form keeps the number of the message, and nothing else' => function () {
+        [, , $html] = visit('/panel/login?id=7');
+        same(true, str_contains($html, 'action="/panel/login?id=7"'));
+        same(true, str_contains($html, 'href="/es/panel/entrar?id=7"'), 'also in the other language:');
+        [, , $html] = visit('/panel/login?id=//evil.example&next=//evil.example');
+        same(false, str_contains($html, 'evil.example'));
     },
     'R1: every page that starts with /panel is private' => function () {
         foreach (routes() as $name => $route) {

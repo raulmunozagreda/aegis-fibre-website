@@ -112,6 +112,12 @@ function londonTime(string $date): string
         ->setTimezone(new DateTimeZone('Europe/London'))->format('d/m/Y H:i');
 }
 
+// What comes in the address is text, or even a list. Anything that is not a whole number is 0.
+function wholeNumber(mixed $value): int
+{
+    return is_string($value) && preg_match('/^[0-9]{1,9}$/D', $value) ? (int) $value : 0;
+}
+
 // Address of a page with its parameters: pageUrl('panel_message', ['id' => 3]).
 function pageUrl(string $page, array $query, ?string $lang = null): string
 {
