@@ -1,16 +1,14 @@
 <header class="site-header">
   <div class="site-header__bar">
     <a class="site-header__logo" href="<?= e(url('home')) ?>" aria-label="<?= e(company('name') . ' · ' . t('nav.home')) ?>">
-      <picture>
-        <source media="(max-width: 359px)" srcset="<?= e(asset('img/shield.svg')) ?>">
-        <img src="<?= e(asset('img/logo.svg')) ?>" alt="" width="530" height="176">
-      </picture>
+<?php require __DIR__ . '/brand.php' ?>
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="<?= e(t('nav.label')) ?>">
       <a href="<?= e(url('home')) ?>#about"><?= e(t('nav.about')) ?></a>
       <a href="<?= e(url('home')) ?>#services"><?= e(t('nav.services')) ?></a>
       <a href="<?= e(url('home')) ?>#how-we-work"><?= e(t('nav.how')) ?></a>
+      <a class="site-nav__contact" href="<?= e(url('home')) ?>#contact"><?= e(t('contact.label')) ?></a>
       <a href="<?= e(url($page, otherLang())) ?>" lang="<?= e(otherLang()) ?>" hreflang="<?= e(otherLang()) ?>" aria-label="<?= e(t('nav.switch_label')) ?>"><?= e(t('nav.switch')) ?></a>
     </nav>
 
