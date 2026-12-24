@@ -295,4 +295,5 @@ return [
     'demo.try' => 'Private panel demo',
     'demo.enter' => 'Enter the demo',
     'demo.warning' => 'No password needed. Please do not type real data: other visitors can see it. Everything goes back to the start every hour.',
+    'demo.form_note' => 'This message will be visible in the public demo panel. Please use made-up details.',
 ];

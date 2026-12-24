@@ -295,4 +295,5 @@ return [
     'demo.try' => 'Demo del panel privado',
     'demo.enter' => 'Entrar a la demo',
     'demo.warning' => 'No hace falta contraseña. No escribas datos reales: otros visitantes pueden verlos. Todo vuelve al principio cada hora.',
+    'demo.form_note' => 'Este mensaje se verá en el panel de demostración, que es público. Usa datos inventados.',
 ];

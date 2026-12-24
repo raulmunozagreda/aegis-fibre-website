@@ -47,5 +47,8 @@ foreach (['company_required', 'company_long', 'name_required', 'name_long', 'pho
   </div>
 <?php endforeach ?>
 
+<?php if (isDemo()): ?>
+  <p><small><?= e(t('demo.form_note')) ?></small></p>
+<?php endif ?>
   <button class="button button--large" type="submit"><?= e(t('form.send')) ?></button>
 </form>

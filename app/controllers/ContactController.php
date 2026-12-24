@@ -32,12 +32,6 @@ final class ContactController extends Controller
             return;
         }
 
-        // The demo thanks and keeps nothing, so no real data gets in
-        if (isDemo()) {
-            $this->redirect(url('thanks'));
-            return;
-        }
-
         // Only now: a form with mistakes is not a message and does not use up the limit
         if (!FormLimit::allow($_SERVER['REMOTE_ADDR'])) {
             $this->showForm($data, [], 'form.too_many', 429);
@@ -45,6 +39,8 @@ final class ContactController extends Controller
         }
 
         try {
+            // Before saving: a restore that was due would otherwise wipe this message right after
+            DemoData::restoreIfDue();
             $id = (new ContactRequest())->save($data, lang());
         } catch (Throwable $error) {
             // The class says what failed. The message could carry customer data.
@@ -54,7 +50,9 @@ final class ContactController extends Controller
         }
 
         // Stored first: whatever happens with the email, the message is in the panel
-        Notice::send($id, $data['company'], $data['service']);
+        if (!isDemo()) {
+            Notice::send($id, $data['company'], $data['service']);
+        }
 
         $this->redirect(url('thanks'));
     }

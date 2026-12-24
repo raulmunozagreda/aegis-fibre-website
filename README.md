@@ -6,8 +6,8 @@ cabling, splicing and customer installations.
 **Website:** https://aegisfibre.great-site.net/
 
 **Try the private panel:** the link at the foot of the website opens a demo of it, with a button and
-no password. Its data is made up and goes back to the start every hour, so the contact form of this
-install stores nothing.
+no password. Its data is made up and goes back to the start every hour, and a message sent
+through the contact form shows up there until then. No email is sent.
 
 ## Features
 
