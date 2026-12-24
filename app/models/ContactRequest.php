@@ -62,6 +62,14 @@ final class ContactRequest
         return $statement->fetch() ?: null;
     }
 
+    // Keeps the message for this transaction only. False if it is not there.
+    public function lock(int $id): bool
+    {
+        $statement = Database::connection()->prepare('SELECT id FROM contact_requests WHERE id = ? FOR UPDATE');
+        $statement->execute([$id]);
+        return $statement->fetchColumn() !== false;
+    }
+
     public function setStatus(int $id, string $status): void
     {
         Database::connection()

@@ -15,12 +15,26 @@ const WORK_TYPES = [...SERVICES, 'several'];
 const STATUSES = ['new', 'contacted', 'closed'];
 
 // Notices of the panel that tell that something went well.
-const GOOD_NOTICES = ['panel.status_saved', 'panel.deleted', 'panel.logged_out', 'panel.client_saved', 'panel.client_deleted'];
+const GOOD_NOTICES = ['panel.status_saved', 'panel.deleted', 'panel.logged_out', 'panel.client_saved', 'panel.client_deleted', 'panel.job_saved', 'panel.job_deleted', 'panel.note_saved', 'panel.note_deleted', 'panel.converted'];
 
 // The entry of the panel menu that a page belongs to.
 function panelSection(string $page): string
 {
-    return str_starts_with($page, 'panel_client') ? 'panel_clients' : 'panel';
+    return match (true) {
+        str_starts_with($page, 'panel_client') => 'panel_clients',
+        str_starts_with($page, 'panel_job'), str_starts_with($page, 'panel_note') => 'panel_jobs',
+        default => 'panel',
+    };
+}
+
+// What can happen to a job, and the phases it can go through, in order.
+const JOB_STATUSES = ['planned', 'in_progress', 'on_hold', 'done', 'cancelled'];
+const PHASES = ['survey', 'trr', 'a55', 'cabling', 'splicing', 'installation'];
+
+// A date without time, as the panel shows it. A dash if there is none.
+function day(?string $date): string
+{
+    return $date === null ? '—' : (new DateTimeImmutable($date))->format('d/m/Y');
 }
 
 // Makes a value safe to print in HTML: <script> becomes text.

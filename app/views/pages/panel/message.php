@@ -15,6 +15,12 @@
   <div class="details__wide"><dt><?= e(t('panel.message')) ?></dt><dd class="details__text"><?= e($message['message'] ?? t('panel.no_message')) ?></dd></div>
 </dl>
 
+<?php if ($jobId === null): ?>
+<p><a class="button button--quiet" href="<?= e(pageUrl('panel_convert', ['id' => $message['id']])) ?>"><?= e(t('panel.convert')) ?></a></p>
+<?php else: ?>
+<p><a href="<?= e(pageUrl('panel_job', ['id' => $jobId])) ?>"><?= e(t('panel.see_job')) ?></a></p>
+<?php endif ?>
+
 <form class="status-form" method="post" action="<?= e(url('panel_status')) ?>">
   <?= csrfField() ?>
 

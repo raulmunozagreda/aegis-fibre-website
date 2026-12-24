@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__) . '/app/bootstrap.php';
+require __DIR__ . '/visitor.php';
 
 const URL = 'http://127.0.0.1:8098';
 const PASSWORD = 'only for this test';
@@ -53,51 +54,6 @@ $server = proc_open([PHP_BINARY, '-S', '127.0.0.1:8098', '-t', dirname(__DIR__) 
 register_shutdown_function(fn () => proc_terminate($server));
 for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', 8098); $i++) {
     usleep(100_000);
-}
-
-// A browser: keeps its cookies and the last token it has seen.
-final class Visitor
-{
-    public int $status;
-    public string $location;
-    public string $html;
-    private string $token = '';
-    private CurlHandle $curl;
-
-    public function __construct()
-    {
-        $this->curl = curl_init();
-        curl_setopt_array($this->curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => '', CURLOPT_TIMEOUT => 20]);
-    }
-
-    public function get(string $path): self
-    {
-        curl_setopt($this->curl, CURLOPT_HTTPGET, true);
-        return $this->send($path);
-    }
-
-    public function post(string $path, array $data, ?string $token = null): self
-    {
-        curl_setopt($this->curl, CURLOPT_POSTFIELDS, http_build_query($data + ['csrf' => $token ?? $this->token]));
-        return $this->send($path);
-    }
-
-    private function send(string $path): self
-    {
-        curl_setopt($this->curl, CURLOPT_URL, URL . $path);
-        $this->html = (string) curl_exec($this->curl);
-        $this->status = curl_getinfo($this->curl, CURLINFO_RESPONSE_CODE);
-        $this->location = str_replace(URL, '', (string) curl_getinfo($this->curl, CURLINFO_REDIRECT_URL));
-        if (preg_match('/name="csrf" value="(\w+)"/', $this->html, $found)) {
-            $this->token = $found[1];
-        }
-        return $this;
-    }
-
-    public function sessionId(): string
-    {
-        return implode(' ', curl_getinfo($this->curl, CURLINFO_COOKIELIST));
-    }
 }
 
 // Accents, quotes and HTML on purpose: they are what breaks when something is badly set up

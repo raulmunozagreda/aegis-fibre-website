@@ -41,7 +41,7 @@ return [
                 $checked++;
             }
         }
-        same(26, $checked);
+        same(52, $checked);
     },
     '003 R3: the login leads to a message or to the list, never elsewhere' => function () {
         same('/panel/message?id=7', Auth::destination('7'));

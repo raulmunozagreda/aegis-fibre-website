@@ -8,4 +8,12 @@
 </dl>
 <p><a class="button button--quiet" href="<?= e(pageUrl('panel_client_edit', ['id' => $client['id']])) ?>"><?= e(t('panel.client_edit')) ?></a></p>
 
+<h2><?= e(t('panel.jobs')) ?></h2>
+<p><a class="button" href="<?= e(pageUrl('panel_job_new', ['client' => $client['id']])) ?>"><?= e(t('panel.job_new')) ?></a></p>
+<?php if ($jobs === []): ?>
+<p><?= e(t('panel.client_no_jobs')) ?></p>
+<?php else: ?>
+<?php require dirname(__DIR__, 2) . '/partials/job-list.php'; ?>
+<?php endif ?>
+
 <p class="panel-danger"><a href="<?= e(pageUrl('panel_client_delete', ['id' => $client['id']])) ?>"><?= e(t('panel.client_delete')) ?></a></p>

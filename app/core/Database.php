@@ -33,4 +33,23 @@ final class Database
         }
         return self::$pdo;
     }
+
+    // Everything that $work writes is saved together, or nothing is. Called inside another one, it
+    // joins it.
+    public static function transaction(callable $work): mixed
+    {
+        $db = self::connection();
+        if ($db->inTransaction()) {
+            return $work($db);
+        }
+        $db->beginTransaction();
+        try {
+            $result = $work($db);
+            $db->commit();
+            return $result;
+        } catch (Throwable $error) {
+            $db->rollBack();
+            throw $error;
+        }
+    }
 }

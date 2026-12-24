@@ -36,6 +36,7 @@ final class PanelController extends OwnerController
         $this->view('panel/message', [
             'title' => $message['company'],
             'message' => $message,
+            'jobId' => (new Job())->idFromMessage($message['id']),
             'query' => ['id' => $message['id']],
         ]);
     }

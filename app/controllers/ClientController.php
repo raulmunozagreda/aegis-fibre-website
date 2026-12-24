@@ -15,6 +15,7 @@ final class ClientController extends OwnerController
         $this->view('panel/client', [
             'title' => $client['company'],
             'client' => $client,
+            'jobs' => (new Job())->ofClient($client['id']),
             'query' => ['id' => $client['id']],
         ]);
     }
