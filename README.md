@@ -1,12 +1,27 @@
 # Aegis Fibre Networks website
 
 Website of Aegis Fibre Networks Ltd, a UK company that works for fibre contractors: duct rodding,
-cabling, splicing and customer installations. It has a public site in English and Spanish, a
-contact form, and a private panel to manage the messages received, the clients and their jobs: phases,
-notes, search and filters, and turning a message into a job. Each new message is also notified by
-email.
+cabling, splicing and customer installations.
 
 **Website:** https://aegisfibre.great-site.net/
+
+## Features
+
+**Public site**
+
+- English and Spanish, designed for phones first
+- Services, the way of working and a contact form, validated while typing and again on the server
+- Privacy policy and legal information
+
+**Private panel**
+
+- Messages received: status and delete
+- Clients and their jobs: phases, notes, search and filters
+- A message can be turned into a job, with its client
+
+**Email notice**
+
+- Each new message is notified by email, sent with a small SMTP client of its own, with no library
 
 ## Stack
 
@@ -53,7 +68,8 @@ to ensure everything functioned properly.
 1. Run `sql/schema.sql` as root in MySQL Workbench.
 2. Copy `config/config.example.php` to `config/config.php` and write the generated password.
 3. For the panel, run `php tools/panel-password.php`.
-4. Run `php -S localhost:8000 -t public` and open http://localhost:8000
+4. Optional: fill in the `mail` block of `config/config.php` to get the email notice.
+5. Run `php -S localhost:8000 -t public` and open http://localhost:8000
 
 ## Tests
 
