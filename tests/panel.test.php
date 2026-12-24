@@ -30,7 +30,7 @@ return [
     'R1: without a session, every panel page leads to the login' => function () {
         $checked = 0;
         foreach (routes() as $name => $route) {
-            if (!str_starts_with($route['action'], 'PanelController@')) {
+            if (!is_subclass_of(explode('@', $route['action'])[0], OwnerController::class)) {
                 continue;
             }
             foreach (['en', 'es'] as $lang) {
@@ -41,7 +41,7 @@ return [
                 $checked++;
             }
         }
-        same(10, $checked);
+        same(26, $checked);
     },
     '003 R3: the login leads to a message or to the list, never elsewhere' => function () {
         same('/panel/message?id=7', Auth::destination('7'));

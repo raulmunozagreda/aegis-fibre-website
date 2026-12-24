@@ -14,6 +14,15 @@ const WORK_TYPES = [...SERVICES, 'several'];
 // What can happen to a message in the panel, in order.
 const STATUSES = ['new', 'contacted', 'closed'];
 
+// Notices of the panel that tell that something went well.
+const GOOD_NOTICES = ['panel.status_saved', 'panel.deleted', 'panel.logged_out', 'panel.client_saved', 'panel.client_deleted'];
+
+// The entry of the panel menu that a page belongs to.
+function panelSection(string $page): string
+{
+    return str_starts_with($page, 'panel_client') ? 'panel_clients' : 'panel';
+}
+
 // Makes a value safe to print in HTML: <script> becomes text.
 function e(string|int|null $value): string
 {

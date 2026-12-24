@@ -22,8 +22,16 @@
 .panel-main .notice { margin-bottom: 24px; }
 .notice--good { border-left-color: var(--right); background: #eaf5ee; color: #12522d; }
 
+.panel-menu { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0 max(var(--gutter), (100% - 1000px) / 2); border-bottom: 1px solid var(--line); background: #fff; }
+.panel-menu a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 3px solid transparent; color: var(--navy); text-decoration: none; }
+.panel-menu a[aria-current] { border-bottom-color: var(--teal); font-weight: 700; }
+
+.panel-form { display: grid; gap: 16px; max-width: 560px; }
+.panel-form .button { justify-self: start; }
 .panel label { color: var(--navy); font-weight: 650; }
 .panel :is(input, select) { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #7a8d9b; border-radius: var(--radius); background: #fff; color: var(--navy); font: inherit; }
+
+.panel input:is([type='checkbox'], [type='radio']) { width: 24px; min-height: 24px; margin: 0; accent-color: var(--teal-dark); }
 
 .login { display: grid; gap: 12px; max-width: 360px; margin: 8vh auto 0; }
 
@@ -68,6 +76,7 @@
 @media (min-width: 760px) {
   .inbox__row { grid-template-columns: 2fr 1.4fr 1.8fr 10rem 8.5rem; align-items: center; }
   .inbox__status { margin-top: 0; }
+  .inbox__row--client { grid-template-columns: 2fr 1.5fr 8rem; }
   .details { grid-template-columns: 1fr 1fr; padding: 28px; }
   .details__wide { grid-column: 1 / -1; }
 }

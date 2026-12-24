@@ -2,22 +2,9 @@
 
 declare(strict_types=1);
 
-final class PanelController extends PrivateController
+final class PanelController extends OwnerController
 {
     private const PER_PAGE = 20;
-
-    // The check is here, and not in each page, so that a new page cannot forget it.
-    public function __construct(string $page)
-    {
-        parent::__construct($page);
-        if (!Auth::isLoggedIn(Auth::passwordHash(), time())) {
-            // The link of the email notice: the login remembers which message it was, as a number
-            // only, so that no address can send the owner somewhere else
-            $id = $page === 'panel_message' ? wholeNumber($_GET['id'] ?? null) : 0;
-            $this->redirect(pageUrl('panel_login', $id > 0 ? ['id' => $id] : []));
-            exit;
-        }
-    }
 
     public function list(): void
     {

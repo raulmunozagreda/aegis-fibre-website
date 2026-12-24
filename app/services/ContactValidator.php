@@ -16,15 +16,20 @@ final class ContactValidator
     {
         $data = [];
         foreach (self::FIELDS as $field) {
-            $value = $post[$field] ?? '';
-            $value = is_string($value) ? mb_scrub($value, 'UTF-8') : '';
-            // Browsers send line breaks as two characters, but count them as one
-            $value = str_replace("\r\n", "\n", $value);
-            // ++ never gives back what it has taken, and (?<!...) only starts at the first space
-            // of a run. Without them a long run of spaces takes too long, or returns null.
-            $data[$field] = preg_replace('/^[\t\n\x0B\f\r\x{FEFF}\p{Z}]++|(?<![\t\n\x0B\f\r\x{FEFF}\p{Z}])[\t\n\x0B\f\r\x{FEFF}\p{Z}]++$/Du', '', $value);
+            $data[$field] = self::text($post[$field] ?? '');
         }
         return $data;
+    }
+
+    // What was typed in one field, as trimmed text. The panel forms use it too.
+    public static function text(mixed $value): string
+    {
+        $value = is_string($value) ? mb_scrub($value, 'UTF-8') : '';
+        // Browsers send line breaks as two characters, but count them as one
+        $value = str_replace("\r\n", "\n", $value);
+        // ++ never gives back what it has taken, and (?<!...) only starts at the first space
+        // of a run. Without them a long run of spaces takes too long, or returns null.
+        return preg_replace('/^[\t\n\x0B\f\r\x{FEFF}\p{Z}]++|(?<![\t\n\x0B\f\r\x{FEFF}\p{Z}])[\t\n\x0B\f\r\x{FEFF}\p{Z}]++$/Du', '', $value);
     }
 
     // ['phone' => 'phone_short', ...]. Empty when everything is fine.

@@ -25,9 +25,16 @@
     </form>
 <?php endif ?>
   </header>
+<?php if ($page !== 'panel_login'): ?>
+  <nav class="panel-menu" aria-label="<?= e(t('panel.menu')) ?>">
+<?php foreach (['panel' => 'panel.messages', 'panel_clients' => 'panel.clients'] as $target => $text): ?>
+    <a href="<?= e(url($target)) ?>"<?php if (panelSection($page) === $target): ?> aria-current="page"<?php endif ?>><?= e(t($text)) ?></a>
+<?php endforeach ?>
+  </nav>
+<?php endif ?>
   <main id="main" class="panel-main">
 <?php if ($notice !== null): ?>
-    <p class="notice<?php if (in_array($notice, ['panel.status_saved', 'panel.deleted', 'panel.logged_out'], true)): ?> notice--good<?php endif ?>" role="alert"><?= e(t($notice)) ?></p>
+    <p class="notice<?php if (in_array($notice, GOOD_NOTICES, true)): ?> notice--good<?php endif ?>" role="alert"><?= e(t($notice)) ?></p>
 <?php endif ?>
 <?= $content ?>
   </main>
