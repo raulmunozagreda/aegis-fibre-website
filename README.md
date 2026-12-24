@@ -5,6 +5,9 @@ cabling, splicing and customer installations.
 
 **Website:** https://aegisfibre.great-site.net/
 
+The site is a demo: the private panel opens with a button, without password, and its data is made
+up and goes back to the start every hour. The contact form stores nothing.
+
 ## Features
 
 **Public site**
@@ -22,6 +25,11 @@ cabling, splicing and customer installations.
 **Email notice**
 
 - Each new message is notified by email, sent with a small SMTP client of its own, with no library
+  (off in the demo)
+
+**Demo mode**
+
+- Switched on only by a file that the upload script writes; never by default
 
 ## Stack
 
