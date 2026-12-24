@@ -101,7 +101,7 @@ return [
     'error.privacy_required' => 'Tick the box to confirm that you have read the privacy policy.',
 
     'privacy.title' => 'Privacy policy',
-    'privacy.updated' => 'Last updated: 16 December 2026',
+    'privacy.updated' => 'Last updated: 24 December 2026',
     'privacy.who.title' => 'Who looks after your details',
     'privacy.who.text' => 'We do. For anything in this policy, write to us or call us:',
     'privacy.what.title' => 'What we collect',
@@ -113,7 +113,7 @@ return [
     'privacy.why.title' => 'Why we use it',
     'privacy.why.text' => 'To reply to you and talk about the work you propose. The law calls this our legitimate interest: answering the companies that contact us. Without your company, name, phone, email and type of work we cannot do it. We do not send advertising or make automatic decisions about you.',
     'privacy.share.title' => 'Who else sees it',
-    'privacy.share.text' => 'We do not sell your details. The company that hosts this website, InfinityFree, stores them for us. If the job needs another company, for example for civils, we will tell you before we pass on your details.',
+    'privacy.share.text' => 'We do not sell your details. The company that hosts this website, InfinityFree, stores them for us. If the job needs another company, for example for civils, we will tell you before we pass on your details. When your message arrives, we send ourselves a short email with your company name, the type of work and the date. It goes through Google (Gmail), which may handle it outside the United Kingdom. We delete it when we delete your message.',
     'privacy.keep.title' => 'How long we keep it',
     'privacy.keep.text' => 'If we do not end up working together, we delete your message after 12 months. If we do, we keep what the law asks us to keep for our accounts.',
     'privacy.cookies.title' => 'Cookies',

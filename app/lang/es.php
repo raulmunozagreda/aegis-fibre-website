@@ -101,7 +101,7 @@ return [
     'error.privacy_required' => 'Marca la casilla para confirmar que has leído la política de privacidad.',
 
     'privacy.title' => 'Política de privacidad',
-    'privacy.updated' => 'Última actualización: 16 de diciembre de 2026',
+    'privacy.updated' => 'Última actualización: 24 de diciembre de 2026',
     'privacy.who.title' => 'Quién cuida tus datos',
     'privacy.who.text' => 'Nosotros. Para cualquier cosa de esta política, escríbenos o llámanos:',
     'privacy.what.title' => 'Qué recogemos',
@@ -113,7 +113,7 @@ return [
     'privacy.why.title' => 'Para qué lo usamos',
     'privacy.why.text' => 'Para responderte y hablar del trabajo que nos propones. La ley lo llama interés legítimo: contestar a las empresas que nos contactan. Sin tu empresa, nombre, teléfono, email y tipo de trabajo no podemos hacerlo. No enviamos publicidad ni tomamos decisiones automáticas sobre ti.',
     'privacy.share.title' => 'Quién más lo ve',
-    'privacy.share.text' => 'No vendemos tus datos. La empresa que aloja esta web, InfinityFree, los guarda por nosotros. Si el trabajo necesita a otra empresa, por ejemplo para la obra civil, te avisaremos antes de pasarle tus datos.',
+    'privacy.share.text' => 'No vendemos tus datos. La empresa que aloja esta web, InfinityFree, los guarda por nosotros. Si el trabajo necesita a otra empresa, por ejemplo para la obra civil, te avisaremos antes de pasarle tus datos. Cuando llega tu mensaje, nos enviamos un correo corto con el nombre de tu empresa, el tipo de trabajo y la fecha. Pasa por Google (Gmail), que puede tratarlo fuera del Reino Unido. Lo borramos cuando borramos tu mensaje.',
     'privacy.keep.title' => 'Cuánto tiempo lo guardamos',
     'privacy.keep.text' => 'Si al final no trabajamos juntos, borramos tu mensaje a los 12 meses. Si trabajamos juntos, guardamos lo que la ley nos exige para la contabilidad.',
     'privacy.cookies.title' => 'Cookies',
