@@ -88,11 +88,12 @@ return [
         same(true, str_contains($body, 'Company Person Typed') && str_contains($body, 'Service: Several'), $body);
     },
     'R4: a failure does not throw, and the log names only the step' => function () {
-        [$port, , $finish] = pretendServer('refuse-login');
-        $log = sendNotice(['host' => '127.0.0.1', 'port' => $port, 'timeout' => 3] + NOTICE_MAIL);
-        $finish();
-        same(true, str_contains($log, 'Notice not sent: tls'), $log);
-        foreach ([MAIL_PASSWORD, MAIL_FROM, 'Company Person Typed', company('email')] as $secret) {
+        [$port, $trusted, $finish] = pretendServer('refuse-login');
+        $log = sendNotice(['host' => '127.0.0.1', 'port' => $port, 'cafile' => $trusted, 'timeout' => 3] + NOTICE_MAIL);
+        // The password did reach the server: the log must not repeat it
+        same(true, str_contains($finish(), base64_encode(MAIL_PASSWORD)), 'it got as far as the login:');
+        same(true, str_contains($log, 'Notice not sent: password 535'), $log);
+        foreach ([MAIL_PASSWORD, base64_encode(MAIL_PASSWORD), MAIL_FROM, 'Company Person Typed', company('email')] as $secret) {
             same(false, str_contains($log, $secret), "log has $secret:");
         }
     },
