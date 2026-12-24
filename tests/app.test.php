@@ -87,7 +87,7 @@ return [
         $_GET = [];
     },
     'every photo has its credits' => function () {
-        $credits = file_get_contents(dirname(__DIR__) . '/docs/brand/photo-credits.md');
+        $credits = file_get_contents(dirname(__DIR__) . '/docs/brand/photo-credits.txt');
         $photos = array_map('basename', glob(dirname(__DIR__) . '/public/img/photos/*'));
         same([], array_values(array_filter($photos, fn ($photo) => !str_contains($credits, "`$photo`"))));
     },

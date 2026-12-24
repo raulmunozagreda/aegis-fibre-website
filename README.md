@@ -2,7 +2,9 @@
 
 Website of Aegis Fibre Networks Ltd, a UK company that works for fibre contractors: duct rodding,
 cabling, splicing and customer installations. It has a public site in English and Spanish, a
-contact form, and a private panel to manage the messages received.
+contact form, and a private panel to manage the messages received, the clients and their jobs: phases,
+notes, search and filters, and turning a message into a job. Each new message is also notified by
+email.
 
 **Website:** https://aegisfibre.great-site.net/
 
@@ -59,10 +61,11 @@ to ensure everything functioned properly.
 php tests/run.php      # PHP, no database needed
 node --test            # JavaScript validation
 php tests/submit.php   # whole trip against the database, leaves nothing behind
+php tests/jobs.php     # the same for jobs and clients
 ```
 
 ## Credits
 
-Photo authors and licences are in [`docs/brand/photo-credits.md`](docs/brand/photo-credits.md).
+Photo authors and licences are in [`docs/brand/photo-credits.txt`](docs/brand/photo-credits.txt).
 The font is Figtree, with its licence in `public/fonts/`. The name and logo belong to
 Aegis Fibre Networks Ltd.
