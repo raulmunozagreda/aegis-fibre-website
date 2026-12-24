@@ -43,6 +43,52 @@ through the contact form shows up there until then. No email is sent.
 Only `public/` is meant to be reached from the browser. `app/` holds routes, controllers,
 services, models and views.
 
+## Database
+
+```mermaid
+erDiagram
+    clients ||--o{ jobs : has
+    contact_requests |o--o| jobs : "can become"
+    jobs ||--o{ job_phases : ticks
+    jobs ||--o{ job_notes : has
+
+    contact_requests {
+        int id PK
+        string company
+        string email
+        enum service
+        enum status
+    }
+    clients {
+        int id PK
+        string company
+        string contact_name
+    }
+    jobs {
+        int id PK
+        int client_id FK
+        int message_id FK, UK "optional"
+        string title
+        enum service
+        date starts_on
+        date ends_on
+        enum status
+        enum phase
+    }
+    job_phases {
+        int job_id PK, FK
+        enum phase PK
+    }
+    job_notes {
+        int id PK
+        int job_id FK
+        text body
+    }
+```
+
+Only the main columns are shown. Two more tables, `login_attempts` and `form_attempts`, limit
+wrong passwords and repeated messages. The full definition is in [`sql/schema.sql`](sql/schema.sql).
+
 ## Security
 
 - SQL only in `app/models/`, with prepared statements
