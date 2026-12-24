@@ -55,6 +55,14 @@ return [
         $filters = JobFilters::fromQuery(['q' => ' rod ', 'status' => 'done', 'order' => 'title']);
         same(['q' => 'rod', 'status' => 'done', 'order' => 'title', 'p' => 3], JobFilters::toQuery($filters, 3));
     },
+    '004 R4: searching for the word newest is kept too' => function () {
+        same(['q' => 'newest'], JobFilters::toQuery(JobFilters::fromQuery(['q' => 'newest', 'order' => 'newest'])));
+    },
+    '004 R2: the forms with dates let the browser stop a half typed one, which it sends as empty' => function () {
+        foreach (['job-form', 'convert'] as $view) {
+            same(false, str_contains(file_get_contents(dirname(__DIR__) . "/app/views/pages/panel/$view.php"), 'novalidate'), "$view:");
+        }
+    },
     '004 R4: % and _ typed in the search are only characters' => function () {
         same('%50\\% of\\_it \\\\%', JobFilters::like('50% of_it \\'));
     },

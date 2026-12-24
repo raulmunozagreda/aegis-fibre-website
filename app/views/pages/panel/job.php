@@ -44,7 +44,7 @@
 <?php foreach ($notes as $item): ?>
   <li>
     <p class="details__text"><?= e($item['body']) ?></p>
-    <p class="notes__foot"><span><?= e(londonTime($item['created_at'])) ?></span> <a href="<?= e(pageUrl('panel_note_delete', ['id' => $item['id']])) ?>"><?= e(t('panel.note_delete')) ?></a></p>
+    <p class="notes__foot"><span><?= e(londonTime($item['created_at'])) ?></span> <a href="<?= e(pageUrl('panel_note_delete', ['id' => $item['id']])) ?>" aria-label="<?= e(t('panel.note_delete') . ' · ' . londonTime($item['created_at'])) ?>"><?= e(t('panel.note_delete')) ?></a></p>
   </li>
 <?php endforeach ?>
 </ul>

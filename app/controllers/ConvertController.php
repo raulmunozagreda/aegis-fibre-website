@@ -32,6 +32,10 @@ final class ConvertController extends OwnerController
         // missing here. Phone and email are checked again in case the owner changed them.
         if ($mode === 'new') {
             $errors += ClientValidator::errors($client);
+            // Chosen in the list but not marked above: making a new client could repeat one
+            if ($job['client_id'] !== '') {
+                $errors['client_id'] = 'client_which';
+            }
         }
         if (!$valid || $errors !== []) {
             $this->showForm($message, $mode, $job, $client, $errors, $valid ? 422 : 403);

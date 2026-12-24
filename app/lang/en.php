@@ -279,4 +279,5 @@ return [
     'panel.converted' => 'The job has been created from the message.',
     'panel.already_converted' => 'That message already has its job.',
     'panel.see_job' => 'See its job',
+    'error.client_which' => 'You chose a client from the list. Mark “A client that exists”, or leave the list empty.',
 ];

@@ -140,6 +140,9 @@ $owner->post('/panel/message/convert', ['title' => "$mark from message"] + $conv
 check('sending it again leads to the same job', $numberIn($owner->location) === $made && $clients() === $before + 1);
 check('the message links to it', str_contains($owner->get("/panel/message?id=$messageId")->html, "panel/job?id=$made\""));
 $second = $send("$mark Second");
+$count = $clients();
+$owner->get("/panel/message/convert?id=$second")->post('/panel/message/convert', ['client_id' => $clientId, 'id' => $second, 'title' => "$mark second"] + $convert);
+check('a client chosen but not marked makes nothing', $owner->status === 422 && $clients() === $count && (new Job())->idFromMessage($second) === null);
 $owner->get("/panel/message/convert?id=$second")->post('/panel/message/convert', ['id' => $second, 'client_mode' => 'existing', 'client_id' => $clientId, 'title' => "$mark second", 'service' => 'ducts', 'status' => 'planned']);
 check('with a client that exists, no other is made', $clients() === $before + 1 && (new Job())->find($numberIn($owner->location))['client_id'] === $clientId);
 $again = ConvertMessage::run($messageId, $clientId, [], ['title' => 'x']);

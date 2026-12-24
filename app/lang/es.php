@@ -279,4 +279,5 @@ return [
     'panel.converted' => 'El trabajo se ha creado desde el mensaje.',
     'panel.already_converted' => 'Ese mensaje ya tiene su trabajo.',
     'panel.see_job' => 'Ver su trabajo',
+    'error.client_which' => 'Has elegido un cliente de la lista. Marca «Un cliente que ya existe» o deja la lista sin elegir.',
 ];

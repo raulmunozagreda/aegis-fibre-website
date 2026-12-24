@@ -23,7 +23,10 @@ final class JobFilters
     // Only what differs from the start, to write short addresses.
     public static function toQuery(array $filters, int $number = 1): array
     {
-        $query = array_filter($filters, fn ($value) => $value !== '' && $value !== 'newest');
+        $query = array_filter($filters, fn ($value) => $value !== '');
+        if (($query['order'] ?? null) === 'newest') {
+            unset($query['order']);
+        }
         return $number > 1 ? $query + ['p' => $number] : $query;
     }
 

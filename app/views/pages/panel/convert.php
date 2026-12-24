@@ -1,7 +1,7 @@
 <p><a href="<?= e(pageUrl('panel_message', ['id' => $message['id']])) ?>">← <?= e(t('panel.cancel')) ?></a></p>
 <h1><?= e($title) ?></h1>
 
-<form class="panel-form" method="post" action="<?= e(url('panel_converted')) ?>" novalidate>
+<form class="panel-form" method="post" action="<?= e(url('panel_converted')) ?>">
   <?= csrfField() ?>
 
   <input type="hidden" name="id" value="<?= e($message['id']) ?>">
@@ -24,7 +24,7 @@
 
   <h2><?= e(t('panel.client_new')) ?></h2>
 <?php
-foreach (['company' => [t('form.company'), 'text'], 'contact_name' => [t('panel.person'), 'text'], 'phone' => [t('form.phone'), 'tel'], 'email' => [t('form.email'), 'email']] as $field => [$label, $type]) {
+foreach (['company' => [t('form.company'), 'text'], 'contact_name' => [t('panel.person'), 'text'], 'phone' => [t('form.phone'), 'tel'], 'email' => [t('form.email'), 'text']] as $field => [$label, $type]) {
     $value = $client[$field];
     $error = $errors[$field] ?? null;
     require dirname(__DIR__, 2) . '/partials/field.php';

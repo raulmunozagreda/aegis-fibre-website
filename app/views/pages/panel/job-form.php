@@ -5,7 +5,7 @@
 <p><?= e(t('panel.need_client')) ?></p>
 <p><a class="button" href="<?= e(url('panel_client_new')) ?>"><?= e(t('panel.client_new')) ?></a></p>
 <?php else: ?>
-<form class="panel-form" method="post" action="<?= e(url($id === null ? 'panel_job_create' : 'panel_job_update')) ?>" novalidate>
+<form class="panel-form" method="post" action="<?= e(url($id === null ? 'panel_job_create' : 'panel_job_update')) ?>">
   <?= csrfField() ?>
 
 <?php if ($id !== null): ?>
