@@ -22,7 +22,18 @@ function check(string $what, bool $ok): void
 // The real database, but with another password for the panel: nobody has to know the real one
 $folder = sys_get_temp_dir() . '/aegis-' . bin2hex(random_bytes(4));
 mkdir($folder);
-file_put_contents("$folder/config.php", '<?php return require ' . var_export(configFile('config.php'), true) . ';');
+// The mail goes to a port of this computer that only counts who knocks: nothing can be sent
+$mailbox = stream_socket_server('tcp://127.0.0.1:0');
+$mail = ['host' => '127.0.0.1', 'port' => (int) substr(strrchr(stream_socket_get_name($mailbox, false), ':'), 1),
+    'user' => 'web@example.com', 'password' => 'made up', 'timeout' => 1];
+file_put_contents("$folder/config.php", '<?php return [\'mail\' => ' . var_export($mail, true) . '] + require '
+    . var_export(configFile('config.php'), true) . ';');
+// How many notices have been tried since the last time it was asked
+$notices = function () use ($mailbox): int {
+    for ($count = 0; @stream_socket_accept($mailbox, 0) !== false; $count++) {
+    }
+    return $count;
+};
 file_put_contents("$folder/panel.php", "<?php return ['password_hash' => '" . password_hash(PASSWORD, PASSWORD_BCRYPT) . "'];");
 putenv("APP_CONFIG=$folder/config.php");
 register_shutdown_function(function () use ($folder) {
@@ -111,6 +122,9 @@ $visitor->get('/es')->post('/es/contacto', $form);
 check('the form leads to the thank-you page', [$visitor->status, $visitor->location] === [303, '/es/gracias']);
 $rows = $read();
 check('there is exactly one row', count($rows) === 1);
+check('one notice is tried, and its failure does not show', $notices() === 1);
+$visitor->get('/es/gracias');
+check('reloading the thank-you page tries no other', $notices() === 0);
 $row = $rows[0];
 $id = $row['id'];
 check('every field is the one sent', array_intersect_key($row, $form) === array_intersect_key($form, $row));
@@ -194,7 +208,9 @@ $sendAfter = function (int $sent, int $minutesAgo) use ($db, $form): int {
     return $sender->get('/es')->post('/es/contacto', $form)->status;
 };
 $deleteMessage = $db->prepare('DELETE FROM contact_requests WHERE name = ?');
+$notices();
 check('the sixth message in an hour is not stored', $sendAfter(5, 1) === 429 && count($read()) === 0);
+check('and no notice is tried for it', $notices() === 0);
 check('the fifth one is', $sendAfter(4, 1) === 303 && count($read()) === 1);
 $deleteMessage->execute([$name]);
 check('after an hour it can be sent again', $sendAfter(5, 61) === 303 && count($read()) === 1);

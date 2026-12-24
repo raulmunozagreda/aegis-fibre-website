@@ -39,13 +39,16 @@ final class ContactController extends Controller
         }
 
         try {
-            (new ContactRequest())->save($data, lang());
+            $id = (new ContactRequest())->save($data, lang());
         } catch (Throwable $error) {
             // The class says what failed. The message could carry customer data.
             error_log('Contact request not saved: ' . $error::class . ' ' . $error->getCode());
             $this->showForm($data, [], 'form.not_saved', 503);
             return;
         }
+
+        // Stored first: whatever happens with the email, the message is in the panel
+        Notice::send($id, $data['company'], $data['service']);
 
         $this->redirect(url('thanks'));
     }

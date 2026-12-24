@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 final class ContactRequest
 {
-    // Expects data already checked by ContactValidator.
-    public function save(array $data, string $language): void
+    // Expects data already checked by ContactValidator. Returns the number of the new message.
+    public function save(array $data, string $language): int
     {
         $statement = Database::connection()->prepare(
             'INSERT INTO contact_requests (company, name, phone, email, service, message, language, privacy_accepted_at)
@@ -20,6 +20,7 @@ final class ContactRequest
             'message' => $data['message'] !== '' ? $data['message'] : null,
             'language' => $language,
         ]);
+        return (int) Database::connection()->lastInsertId();
     }
 
     // ['new' => 3, 'contacted' => 0, 'closed' => 12]
