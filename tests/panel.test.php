@@ -41,12 +41,12 @@ return [
                 $checked++;
             }
         }
-        same(52, $checked);
+        same(54, $checked);
     },
     '003 R3: the login leads to a message or to the list, never elsewhere' => function () {
         same('/panel/message?id=7', Auth::destination('7'));
         foreach ([null, '', '0', '-1', '7a', ['7'], 'https://evil.example', '//evil.example', "7\n"] as $odd) {
-            same('/panel', Auth::destination($odd), var_export($odd, true));
+            same('/panel/summary', Auth::destination($odd), var_export($odd, true));
         }
     },
     '003 R3: the login form keeps the number of the message, and nothing else' => function () {

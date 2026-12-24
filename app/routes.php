@@ -38,5 +38,7 @@ return [
     'panel_note_delete' => ['method' => 'GET', 'action' => 'JobController@confirmDeleteNote', 'en' => '/panel/job/note/delete', 'es' => '/es/panel/trabajo/nota/borrar'],
     'panel_note_remove' => ['method' => 'POST', 'action' => 'JobController@deleteNote', 'en' => '/panel/job/note/delete', 'es' => '/es/panel/trabajo/nota/borrar'],
     'panel_convert' => ['method' => 'GET', 'action' => 'ConvertController@form', 'en' => '/panel/message/convert', 'es' => '/es/panel/mensaje/convertir'],
+    'panel_summary' => ['method' => 'GET', 'action' => 'SummaryController@show', 'en' => '/panel/summary', 'es' => '/es/panel/resumen'],
+    'panel_summary_data' => ['method' => 'GET', 'action' => 'SummaryDataController@send', 'en' => '/panel/summary/data', 'es' => '/es/panel/resumen/datos'],
     'panel_converted' => ['method' => 'POST', 'action' => 'ConvertController@save', 'en' => '/panel/message/convert', 'es' => '/es/panel/mensaje/convertir'],
 ];

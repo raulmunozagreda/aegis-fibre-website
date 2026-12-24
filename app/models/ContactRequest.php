@@ -32,6 +32,25 @@ final class ContactRequest
         return array_map('intval', $found) + array_fill_keys(STATUSES, 0);
     }
 
+    // ['2026-12' => 4]: only the months with messages
+    public function countByMonth(string $since): array
+    {
+        $query = Database::connection()->prepare(
+            'SELECT DATE_FORMAT(created_at, \'%Y-%m\') AS month, COUNT(*) FROM contact_requests
+             WHERE created_at >= ? GROUP BY month'
+        );
+        $query->execute([$since]);
+        return $query->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    // The most requested first
+    public function countByService(): array
+    {
+        return Database::connection()
+            ->query('SELECT service, COUNT(*) AS total FROM contact_requests GROUP BY service ORDER BY total DESC')
+            ->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
     // Newest first. $status null means all of them.
     public function page(?string $status, int $limit, int $offset): array
     {

@@ -94,7 +94,7 @@ $before = $owner->sessionId();
 $owner->post('/es/panel/entrar', ['password' => 'wrong']);
 check('a wrong password does not get in', $owner->status === 422 && $owner->get('/es/panel')->location === '/es/panel/entrar');
 $owner->get('/es/panel/entrar')->post('/es/panel/entrar', ['password' => PASSWORD]);
-check('the right one does', [$owner->status, $owner->location] === [303, '/es/panel']);
+check('the right one does', [$owner->status, $owner->location] === [303, '/es/panel/resumen']);
 check('the session number changes', $owner->sessionId() !== $before);
 check('the wrong attempts are forgotten', (int) $db->query("SELECT COUNT(*) FROM login_attempts WHERE ip = '127.0.0.1'")->fetchColumn() === 0);
 

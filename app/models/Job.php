@@ -42,6 +42,13 @@ final class Job
         return $statement->fetchAll();
     }
 
+    public function countByStatus(): array
+    {
+        return Database::connection()
+            ->query('SELECT status, COUNT(*) FROM jobs GROUP BY status')
+            ->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
     public function count(array $filters): int
     {
         [$where, $values] = $this->where($filters);

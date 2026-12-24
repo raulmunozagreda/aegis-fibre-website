@@ -296,4 +296,11 @@ return [
     'demo.enter' => 'Entrar a la demo',
     'demo.warning' => 'No hace falta contraseña. No escribas datos reales: otros visitantes pueden verlos. Todo vuelve al principio cada hora.',
     'demo.form_note' => 'Este mensaje se verá en el panel de demostración, que es público. Usa datos inventados.',
+    'summary.title' => 'Resumen',
+    'summary.months' => 'Mensajes por mes',
+    'summary.jobs' => 'Trabajos por estado',
+    'summary.services' => 'Servicios más pedidos',
+    'summary.loading' => 'Cargando la gráfica…',
+    'summary.error' => 'No se pudo cargar la gráfica. Las cifras están debajo.',
+    'summary.empty' => 'Todavía no hay nada que mostrar.',
 ];

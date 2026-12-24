@@ -27,7 +27,7 @@
   </header>
 <?php if ($page !== 'panel_login'): ?>
   <nav class="panel-menu" aria-label="<?= e(t('panel.menu')) ?>">
-<?php foreach (['panel' => 'panel.messages', 'panel_jobs' => 'panel.jobs', 'panel_clients' => 'panel.clients'] as $target => $text): ?>
+<?php foreach (['panel_summary' => 'summary.title', 'panel' => 'panel.messages', 'panel_jobs' => 'panel.jobs', 'panel_clients' => 'panel.clients'] as $target => $text): ?>
     <a href="<?= e(url($target)) ?>"<?php if (panelSection($page) === $target): ?> aria-current="page"<?php endif ?>><?= e(t($text)) ?></a>
 <?php endforeach ?>
   </nav>

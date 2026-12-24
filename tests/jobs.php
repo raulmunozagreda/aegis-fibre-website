@@ -56,7 +56,7 @@ $numberIn = fn (string $location) => (int) (preg_match('/id=(\d+)/', $location, 
 
 $owner = new Visitor();
 $owner->get('/panel/login')->post('/panel/login', ['password' => PASSWORD]);
-check('the owner gets in', $owner->location === '/panel');
+check('the owner gets in', $owner->location === '/panel/summary');
 
 echo 'Clients', PHP_EOL;
 $client = ['company' => "$mark <b>Fibre</b> D'Águila", 'contact_name' => 'Example Person', 'phone' => '', 'email' => ''];

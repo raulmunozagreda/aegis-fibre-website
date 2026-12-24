@@ -19,6 +19,8 @@ through the contact form shows up there until then. No email is sent.
 
 **Private panel**
 
+- Summary with charts: messages per month, jobs by status and most requested services, drawn in
+  SVG with plain JavaScript from a JSON address, with tables when there is no JavaScript
 - Messages received: status and delete
 - Clients and their jobs: phases, notes, search and filters
 - A message can be turned into a job, with its client

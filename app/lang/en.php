@@ -296,4 +296,11 @@ return [
     'demo.enter' => 'Enter the demo',
     'demo.warning' => 'No password needed. Please do not type real data: other visitors can see it. Everything goes back to the start every hour.',
     'demo.form_note' => 'This message will be visible in the public demo panel. Please use made-up details.',
+    'summary.title' => 'Summary',
+    'summary.months' => 'Messages per month',
+    'summary.jobs' => 'Jobs by status',
+    'summary.services' => 'Most requested services',
+    'summary.loading' => 'Loading the chart…',
+    'summary.error' => 'The chart could not be loaded. The figures are below.',
+    'summary.empty' => 'Nothing to show yet.',
 ];

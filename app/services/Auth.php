@@ -45,11 +45,11 @@ final class Auth
         return null;
     }
 
-    // Where the login leads: the message of that number, or the list. Never anywhere else.
+    // Where the login leads: the message of that number, or the summary. Never anywhere else.
     public static function destination(mixed $id): string
     {
         $number = wholeNumber($id);
-        return $number > 0 ? pageUrl('panel_message', ['id' => $number]) : url('panel');
+        return $number > 0 ? pageUrl('panel_message', ['id' => $number]) : url('panel_summary');
     }
 
     public static function open(string $hash, int $now): void

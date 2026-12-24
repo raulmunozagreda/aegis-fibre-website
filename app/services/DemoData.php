@@ -47,6 +47,9 @@ final class DemoData
         $phone = fn (int $i) => sprintf('07700 900%03d', $i);
         $email = fn (string $company) => 'works@' . strtolower(str_replace(' ', '', $company)) . '.example.com';
 
+        // The newest six a few hours apart, the rest further and further back: about ten months
+        $age = fn (int $i) => $i <= 6 ? $i * 20 : $i * $i * 11;
+
         $rows = ['contact_requests' => [], 'clients' => [], 'jobs' => [], 'job_phases' => [], 'job_notes' => []];
 
         foreach (range(1, 26) as $i) {
@@ -57,7 +60,7 @@ final class DemoData
                 'message' => 'We need a team in ' . $pick(self::AREAS, $i) . ' next month. Are you available?',
                 'language' => $i % 5 === 0 ? 'es' : 'en',
                 'status' => $i <= 6 ? 'new' : ($i % 2 === 0 ? 'contacted' : 'closed'),
-                'privacy_accepted_at' => $moment($i * 20), 'created_at' => $moment($i * 20),
+                'privacy_accepted_at' => $moment($age($i)), 'created_at' => $moment($age($i)),
             ];
         }
 
@@ -80,7 +83,8 @@ final class DemoData
                 'message_id' => $i <= 10 ? $i + 10 : null,
                 'title' => self::TITLES[$service] . ", $area", 'service' => $service, 'area' => $area,
                 'starts_on' => $day($start), 'ends_on' => $day($start + 14), 'status' => $status,
-                'phase' => $phase, 'created_at' => $moment($i * 30),
+                'phase' => $phase, // A converted job is a little newer than its message
+                'created_at' => $moment($i <= 10 ? $age($i + 10) - 5 : $i * 30),
             ];
             if ($phase !== null) {
                 foreach (array_unique(['survey', $phase]) as $ticked) {

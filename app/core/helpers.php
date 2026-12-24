@@ -23,6 +23,7 @@ function panelSection(string $page): string
     return match (true) {
         str_starts_with($page, 'panel_client') => 'panel_clients',
         str_starts_with($page, 'panel_job'), str_starts_with($page, 'panel_note') => 'panel_jobs',
+        str_starts_with($page, 'panel_summary') => 'panel_summary',
         default => 'panel',
     };
 }
